@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.rest.common;
+package es.udc.bjjapp.backend.rest.common;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -37,6 +37,11 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.POST, "/users/loginFromServiceToken").permitAll()
 						.requestMatchers(HttpMethod.PUT, "/users/*").hasRole("USER")
 						.requestMatchers(HttpMethod.POST, "/users/*/changePassword").hasRole("USER")
+						// Swagger / OpenAPI — acceso público
+						.requestMatchers("/swagger-ui/**", "/swagger-ui.html",
+								"/v3/api-docs/**", "/v3/api-docs")
+						.permitAll()
+						.requestMatchers("/error").permitAll()
 						.anyRequest().denyAll());
 
 		return http.build();

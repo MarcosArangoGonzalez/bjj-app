@@ -1,40 +1,57 @@
-package es.udc.bjj_app.backend.model.entities;
+package es.udc.bjjapp.backend.model.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "Users")
 public class User {
 
 	public enum RoleType {
 		USER, PROFESSOR, ADMIN
-	};
+	}
 
+	public enum BeltType {
+		WHITE, BLUE, PURPLE, BROWN, BLACK
+	}
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+
+	@Column(name = "username", nullable = false, length = 60)
 	private String userName;
+
+	@Column(name = "password", nullable = false, length = 60)
 	private String password;
+
+	@Column(name = "firstname", nullable = false, length = 60)
 	private String firstName;
+
+	@Column(name = "lastname", nullable = false, length = 60)
 	private String lastName;
+
+	@Column(name = "email", nullable = false, length = 60)
 	private String email;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "belt", nullable = false)
+	private BeltType belt = BeltType.WHITE;
+
+	@Column(name = "role", nullable = false)
 	private RoleType role;
 
 	public User() {
 	}
 
-	public User(String userName, String password, String firstName, String lastName, String email) {
-
+	public User(String userName, String password, String firstName, String lastName, String email, BeltType belt) {
 		this.userName = userName;
 		this.password = password;
 		this.firstName = firstName;
 		this.lastName = lastName;
 		this.email = email;
-
+		this.belt = belt != null ? belt : BeltType.WHITE;
 	}
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	public Long getId() {
 		return id;
 	}
@@ -89,6 +106,14 @@ public class User {
 
 	public void setRole(RoleType role) {
 		this.role = role;
+	}
+
+	public BeltType getBelt() {
+		return belt;
+	}
+
+	public void setBelt(BeltType belt) {
+		this.belt = belt;
 	}
 
 }

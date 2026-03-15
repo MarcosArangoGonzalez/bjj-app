@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.rest.common;
+package es.udc.bjjapp.backend.rest.common;
 
 import java.util.Date;
 

@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.model.services;
+package es.udc.bjjapp.backend.model.services;
 
 import java.util.Optional;
 
@@ -7,12 +7,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.udc.bjj_app.backend.model.entities.User;
-import es.udc.bjj_app.backend.model.entities.UserDao;
-import es.udc.bjj_app.backend.model.exceptions.DuplicateInstanceException;
-import es.udc.bjj_app.backend.model.exceptions.IncorrectLoginException;
-import es.udc.bjj_app.backend.model.exceptions.IncorrectPasswordException;
-import es.udc.bjj_app.backend.model.exceptions.InstanceNotFoundException;
+import es.udc.bjjapp.backend.model.entities.User;
+import es.udc.bjjapp.backend.model.entities.UserDao;
+import es.udc.bjjapp.backend.model.exceptions.DuplicateInstanceException;
+import es.udc.bjjapp.backend.model.exceptions.IncorrectLoginException;
+import es.udc.bjjapp.backend.model.exceptions.IncorrectPasswordException;
+import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
 
 @Service
 @Transactional
@@ -32,6 +32,10 @@ public class UserServiceImpl implements UserService {
 
 		if (userDao.existsByUserName(user.getUserName())) {
 			throw new DuplicateInstanceException("project.entities.user", user.getUserName());
+		}
+
+		if (userDao.existsByEmail(user.getEmail())) {
+			throw new DuplicateInstanceException("project.entities.user.email", user.getEmail());
 		}
 
 		user.setPassword(passwordEncoder.encode(user.getPassword()));
@@ -66,7 +70,7 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public User updateProfile(Long id, String firstName, String lastName, String email)
+	public User updateProfile(Long id, String firstName, String lastName, String email, User.BeltType belt)
 			throws InstanceNotFoundException {
 
 		User user = permissionChecker.checkUser(id);
@@ -74,6 +78,9 @@ public class UserServiceImpl implements UserService {
 		user.setFirstName(firstName);
 		user.setLastName(lastName);
 		user.setEmail(email);
+		if (belt != null) {
+			user.setBelt(belt);
+		}
 
 		return user;
 

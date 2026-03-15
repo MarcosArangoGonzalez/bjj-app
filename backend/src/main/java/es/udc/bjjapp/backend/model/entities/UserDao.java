@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.model.entities;
+package es.udc.bjjapp.backend.model.entities;
 
 import java.util.Optional;
 
@@ -8,6 +8,7 @@ public interface UserDao extends CrudRepository<User, Long> {
 
 	boolean existsByUserName(String userName);
 
-	Optional<User> findByUserName(String userName);
+	boolean existsByEmail(String email);
 
+	Optional<User> findByUserName(String userName);
 }

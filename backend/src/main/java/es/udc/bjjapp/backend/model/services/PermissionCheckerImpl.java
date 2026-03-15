@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.model.services;
+package es.udc.bjjapp.backend.model.services;
 
 import java.util.Optional;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import es.udc.bjj_app.backend.model.entities.User;
-import es.udc.bjj_app.backend.model.entities.UserDao;
-import es.udc.bjj_app.backend.model.exceptions.InstanceNotFoundException;
+import es.udc.bjjapp.backend.model.entities.User;
+import es.udc.bjjapp.backend.model.entities.UserDao;
+import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
 
 @Service
 @Transactional(readOnly = true)

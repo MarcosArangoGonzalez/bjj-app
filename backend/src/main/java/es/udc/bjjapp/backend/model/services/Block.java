@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.model.services;
+package es.udc.bjjapp.backend.model.services;
 
 import java.util.List;
 

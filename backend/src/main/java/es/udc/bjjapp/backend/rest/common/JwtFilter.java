@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.rest.common;
+package es.udc.bjjapp.backend.rest.common;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -48,8 +48,7 @@ public class JwtFilter extends HttpFilter {
 			configureSecurityContext(jwtInfo.getRole());
 
 		} catch (Exception e) {
-			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-			return;
+			// Do nothing, just continue. Security context will be empty.
 		}
 
 		filterChain.doFilter(request, response);

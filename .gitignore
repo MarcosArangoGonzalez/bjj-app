@@ -79,3 +79,22 @@ Thumbs.db
 .vscode/
 .idea/
 .DS_Store
+
+# --- Non-code files ---
+*.md
+*.rules
+.cursorrules
+AGENTS.md
+context_sprint1.md
+project_context.md
+gemini.md
+
+# --- Frontend generated/scaffold dirs ---
+frontend/bjj-platform/
+
+# --- Test scripts ---
+backend/test_signup.js
+
+# --- Docker (optional, remove if you want to track) ---
+# Dockerfile
+# docker-compose.yml

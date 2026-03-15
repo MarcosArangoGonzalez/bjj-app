@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.rest.dtos;
+package es.udc.bjjapp.backend.rest.dtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

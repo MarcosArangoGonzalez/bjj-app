@@ -1,0 +1,164 @@
+[
+  {
+    "id": 1,
+    "category": "Leg Locks",
+    "title": "Craig Jones Inside Heel Hook",
+    "description": "Mecánicas del inside heel hook entrando desde la posición de saddle (4/11).",
+    "videoUrl": "https://www.youtube.com/embed/5U_wzWk8N7s",
+    "status": "COMPLETED",
+    "tags": ["leg_lock", "heel_hook", "inside_heel_hook", "saddle", "craig_jones", "nogi"]
+  },
+  {
+    "id": 2,
+    "category": "Leg Locks",
+    "title": "Gordon Ryan Outside Heel Hook",
+    "description": "Detalles de Gordon Ryan para finalizar el outside heel hook desde ashi garami estándar.",
+    "videoUrl": "https://www.youtube.com/embed/8b51d7c3-jY",
+    "status": "COMPLETED",
+    "tags": ["leg_lock", "heel_hook", "outside_heel_hook", "ashi_garami", "gordon_ryan", "nogi"]
+  },
+  {
+    "id": 3,
+    "category": "Leg Locks",
+    "title": "Mikey Musumeci Aoki Lock",
+    "description": "Transición de straight ankle lock a Aoki lock demostrada por Mikey.",
+    "videoUrl": "https://www.youtube.com/embed/7VdG0pB-ZQA",
+    "status": "COMPLETED",
+    "tags": ["leg_lock", "foot_lock", "aoki_lock", "mikey_musumeci", "gi"]
+  },
+  {
+    "id": 4,
+    "category": "Arm Locks",
+    "title": "Mica Galvao Flying Armbar",
+    "description": "Entrada explosiva a flying armbar desde los agarres de pie.",
+    "videoUrl": "https://www.youtube.com/embed/3A-3zG_kOQs",
+    "status": "COMPLETED",
+    "tags": ["arm_lock", "armbar", "flying_armbar", "mica_galvao", "nogi", "standing"]
+  },
+  {
+    "id": 5,
+    "category": "Arm Locks",
+    "title": "Roger Gracie Mounted Armbar",
+    "description": "Armbar clásica desde la montada con control de muñeca y cadera.",
+    "videoUrl": "https://www.youtube.com/embed/9oF_G4Q9gZc",
+    "status": "COMPLETED",
+    "tags": ["arm_lock", "armbar", "mount", "roger_gracie", "gi"]
+  },
+  {
+    "id": 6,
+    "category": "Arm Locks",
+    "title": "Ffion Davies Armbar from Guard",
+    "description": "Armbar desde guardia cerrada con detalles de agarre y ángulo.",
+    "videoUrl": "https://www.youtube.com/embed/4_Q_E9yX_Hw",
+    "status": "PROCESSING",
+    "tags": ["arm_lock", "armbar", "guard", "ffion_davies", "gi"]
+  },
+  {
+    "id": 7,
+    "category": "Chokes",
+    "title": "Gordon Ryan Rear Naked Choke",
+    "description": "Cómo esconder la mano de estrangulación y asegurar los ganchos en la espalda.",
+    "videoUrl": "https://www.youtube.com/embed/2_X_X3B-oA8",
+    "status": "COMPLETED",
+    "tags": ["choke", "rnc", "back_control", "hooks", "gordon_ryan", "nogi"]
+  },
+  {
+    "id": 8,
+    "category": "Chokes",
+    "title": "Roger Gracie Cross Collar Choke",
+    "description": "El estrangulamiento clásico de cross collar desde la montada.",
+    "videoUrl": "https://www.youtube.com/embed/5_R_G4m3_Tc",
+    "status": "COMPLETED",
+    "tags": ["choke", "cross_collar", "lapel_choke", "mount", "roger_gracie", "gi"]
+  },
+  {
+    "id": 9,
+    "category": "Chokes",
+    "title": "Marcelo Garcia High Elbow Guillotine",
+    "description": "La famosa Marcelotine. Detalles del codo alto para evitar la defensa.",
+    "videoUrl": "https://www.youtube.com/embed/1_L_P9rJ8vI",
+    "status": "COMPLETED",
+    "tags": ["choke", "guillotine", "high_elbow", "marcelo_garcia", "nogi"]
+  },
+  {
+    "id": 10,
+    "category": "Sweeps",
+    "title": "Marcelo Garcia Butterfly Sweep",
+    "description": "Elevación usando el gancho de mariposa y control de brazo y cabeza.",
+    "videoUrl": "https://www.youtube.com/embed/6_W_Q2tZ_Ek",
+    "status": "COMPLETED",
+    "tags": ["sweep", "butterfly_sweep", "butterfly_guard", "butterfly_hook", "marcelo_garcia", "nogi"]
+  },
+  {
+    "id": 11,
+    "category": "Sweeps",
+    "title": "Lucas Leite Coyote Half Guard",
+    "description": "Uso del underhook profundo y torque de rodilla desde media guardia.",
+    "videoUrl": "https://www.youtube.com/embed/8_X_V3nB_Mc",
+    "status": "COMPLETED",
+    "tags": ["sweep", "half_guard", "coyote_sweep", "underhook", "lucas_leite", "gi"]
+  },
+  {
+    "id": 12,
+    "category": "Sweeps",
+    "title": "John Danaher Ashi Garami Sweep",
+    "description": "Barrido técnico desde ashi garami con control de talón.",
+    "videoUrl": "https://www.youtube.com/embed/9_Z_C5vM_Hw",
+    "status": "COMPLETED",
+    "tags": ["sweep", "ashi_garami", "leg_lock", "danaher", "nogi"]
+  },
+  {
+    "id": 13,
+    "category": "Takedowns",
+    "title": "Jordan Burroughs Double Leg",
+    "description": "Cambio de nivel (level change) explosivo para el double leg.",
+    "videoUrl": "https://www.youtube.com/embed/0_A_B4nX_Xo",
+    "status": "COMPLETED",
+    "tags": ["takedown", "wrestling", "double_leg", "level_change", "penetration_step", "jordan_burroughs", "nogi", "standing"]
+  },
+  {
+    "id": 14,
+    "category": "Takedowns",
+    "title": "Shohei Ono Uchi Mata",
+    "description": "Desequilibrio y uso del collar grip para un uchi mata demoledor.",
+    "videoUrl": "https://www.youtube.com/embed/2_C_D3mP_Zq",
+    "status": "COMPLETED",
+    "tags": ["takedown", "judo", "uchi_mata", "collar_grip", "shohei_ono", "gi", "standing"]
+  },
+  {
+    "id": 15,
+    "category": "Takedowns",
+    "title": "Gordon Ryan Body Lock Takedown",
+    "description": "Derribo con body lock desde el clinch controlando las caderas.",
+    "videoUrl": "https://www.youtube.com/embed/1_F_R6tK_Po",
+    "status": "COMPLETED",
+    "tags": ["takedown", "body_lock", "wrestling", "gordon_ryan", "nogi", "standing"]
+  },
+  {
+    "id": 16,
+    "category": "Guard Passes",
+    "title": "Lucas Lepri Knee Cut Pass",
+    "description": "Pase de presión usando la rodilla cruzada y ganando el underhook vital.",
+    "videoUrl": "https://www.youtube.com/embed/3_E_F7oH_Rn",
+    "status": "COMPLETED",
+    "tags": ["guard_pass", "pressure_passing", "knee_cut", "underhook", "lucas_lepri", "gi"]
+  },
+  {
+    "id": 17,
+    "category": "Guard Passes",
+    "title": "Gordon Ryan Bodylock Pass",
+    "description": "Inmovilización de caderas y pase en trípode desde el body lock.",
+    "videoUrl": "https://www.youtube.com/embed/4_G_H8pI_Sq",
+    "status": "COMPLETED",
+    "tags": ["guard_pass", "pressure_passing", "body_lock", "tripod", "gordon_ryan", "nogi"]
+  },
+  {
+    "id": 18,
+    "category": "Guard Passes",
+    "title": "Leandro Lo Toreando Pass",
+    "description": "Pase suelto (loose passing) de lado a lado desgastando los agarres de piernas.",
+    "videoUrl": "https://www.youtube.com/embed/5_I_J9qK_Tu",
+    "status": "COMPLETED",
+    "tags": ["guard_pass", "loose_passing", "toreando", "side_to_side", "leandro_lo", "gi"]
+  }
+]

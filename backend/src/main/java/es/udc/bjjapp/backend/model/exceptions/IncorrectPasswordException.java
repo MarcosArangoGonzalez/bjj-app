@@ -1,4 +1,5 @@
-package es.udc.paproject.backend.model.exceptions;
+package es.udc.bjjapp.backend.model.exceptions;
 
 @SuppressWarnings("serial")
-public class IncorrectPasswordException extends Exception {}
+public class IncorrectPasswordException extends Exception {
+}

@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend.rest.dtos;
+package es.udc.bjjapp.backend.rest.dtos;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
@@ -19,11 +19,13 @@ public class UserDto {
 	private String lastName;
 	private String email;
 	private String role;
+	private String belt;
 
 	public UserDto() {
 	}
 
-	public UserDto(Long id, String userName, String firstName, String lastName, String email, String role) {
+	public UserDto(Long id, String userName, String firstName, String lastName, String email, String role,
+			String belt) {
 
 		this.id = id;
 		this.userName = userName != null ? userName.trim() : null;
@@ -31,6 +33,7 @@ public class UserDto {
 		this.lastName = lastName.trim();
 		this.email = email.trim();
 		this.role = role;
+		this.belt = belt;
 
 	}
 
@@ -49,11 +52,11 @@ public class UserDto {
 	}
 
 	public void setUserName(String userName) {
-		this.userName = userName.trim();
+		this.userName = userName != null ? userName.trim() : null;
 	}
 
 	@NotNull(groups = { AllValidations.class })
-	@Size(min = 1, max = 60, groups = { AllValidations.class })
+	@Size(min = 6, max = 60, groups = { AllValidations.class })
 	public String getPassword() {
 		return password;
 	}
@@ -69,7 +72,7 @@ public class UserDto {
 	}
 
 	public void setFirstName(String firstName) {
-		this.firstName = firstName.trim();
+		this.firstName = firstName != null ? firstName.trim() : null;
 	}
 
 	@NotNull(groups = { AllValidations.class, UpdateValidations.class })
@@ -79,7 +82,7 @@ public class UserDto {
 	}
 
 	public void setLastName(String lastName) {
-		this.lastName = lastName.trim();
+		this.lastName = lastName != null ? lastName.trim() : null;
 	}
 
 	@NotNull(groups = { AllValidations.class, UpdateValidations.class })
@@ -90,7 +93,7 @@ public class UserDto {
 	}
 
 	public void setEmail(String email) {
-		this.email = email.trim();
+		this.email = email != null ? email.trim() : null;
 	}
 
 	public String getRole() {
@@ -99,6 +102,15 @@ public class UserDto {
 
 	public void setRole(String role) {
 		this.role = role;
+	}
+
+	@NotNull(groups = { AllValidations.class, UpdateValidations.class })
+	public String getBelt() {
+		return belt;
+	}
+
+	public void setBelt(String belt) {
+		this.belt = belt;
 	}
 
 }

@@ -1,4 +1,4 @@
-package es.udc.bjj_app.backend;
+package es.udc.bjjapp.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

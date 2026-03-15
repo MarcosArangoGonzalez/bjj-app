@@ -1,8 +1,8 @@
-package es.udc.bjj_app.backend.rest.controllers;
+package es.udc.bjjapp.backend.rest.controllers;
 
-import static es.udc.bjj_app.backend.rest.dtos.UserConversor.toAuthenticatedUserDto;
-import static es.udc.bjj_app.backend.rest.dtos.UserConversor.toUser;
-import static es.udc.bjj_app.backend.rest.dtos.UserConversor.toUserDto;
+import static es.udc.bjjapp.backend.rest.dtos.UserConversor.toAuthenticatedUserDto;
+import static es.udc.bjjapp.backend.rest.dtos.UserConversor.toUser;
+import static es.udc.bjjapp.backend.rest.dtos.UserConversor.toUserDto;
 
 import java.net.URI;
 import java.util.Locale;
@@ -19,32 +19,31 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import es.udc.bjj_app.backend.model.entities.User;
-import es.udc.bjj_app.backend.model.exceptions.DuplicateInstanceException;
-import es.udc.bjj_app.backend.model.exceptions.IncorrectLoginException;
-import es.udc.bjj_app.backend.model.exceptions.IncorrectPasswordException;
-import es.udc.bjj_app.backend.model.exceptions.InstanceNotFoundException;
-import es.udc.bjj_app.backend.model.exceptions.PermissionException;
-import es.udc.bjj_app.backend.model.services.UserService;
-import es.udc.bjj_app.backend.rest.common.ErrorsDto;
-import es.udc.bjj_app.backend.rest.common.JwtGenerator;
-import es.udc.bjj_app.backend.rest.common.JwtInfo;
-import es.udc.bjj_app.backend.rest.dtos.AuthenticatedUserDto;
-import es.udc.bjj_app.backend.rest.dtos.ChangePasswordParamsDto;
-import es.udc.bjj_app.backend.rest.dtos.LoginParamsDto;
-import es.udc.bjj_app.backend.rest.dtos.UserDto;
+import es.udc.bjjapp.backend.model.entities.User;
+import es.udc.bjjapp.backend.model.exceptions.DuplicateInstanceException;
+import es.udc.bjjapp.backend.model.exceptions.IncorrectLoginException;
+import es.udc.bjjapp.backend.model.exceptions.IncorrectPasswordException;
+import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
+import es.udc.bjjapp.backend.model.exceptions.PermissionException;
+import es.udc.bjjapp.backend.model.services.UserService;
+import es.udc.bjjapp.backend.rest.common.ErrorsDto;
+import es.udc.bjjapp.backend.rest.common.JwtGenerator;
+import es.udc.bjjapp.backend.rest.common.JwtInfo;
+import es.udc.bjjapp.backend.rest.dtos.AuthenticatedUserDto;
+import es.udc.bjjapp.backend.rest.dtos.ChangePasswordParamsDto;
+import es.udc.bjjapp.backend.rest.dtos.LoginParamsDto;
+import es.udc.bjjapp.backend.rest.dtos.UserDto;
 
 @RestController
 @RequestMapping("/users")
 public class UserController {
 
-	private final static String INCORRECT_LOGIN_EXCEPTION_CODE = "project.exceptions.IncorrectLoginException";
-	private final static String INCORRECT_PASSWORD_EXCEPTION_CODE = "project.exceptions.IncorrectPasswordException";
+	private static final String INCORRECT_LOGIN_EXCEPTION_CODE = "project.exceptions.IncorrectLoginException";
+	private static final String INCORRECT_PASSWORD_EXCEPTION_CODE = "project.exceptions.IncorrectPasswordException";
 
 	@Autowired
 	private MessageSource messageSource;
@@ -57,7 +56,6 @@ public class UserController {
 
 	@ExceptionHandler(IncorrectLoginException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
-	@ResponseBody
 	public ErrorsDto handleIncorrectLoginException(IncorrectLoginException exception, Locale locale) {
 
 		String errorMessage = messageSource.getMessage(INCORRECT_LOGIN_EXCEPTION_CODE, null,
@@ -69,11 +67,23 @@ public class UserController {
 
 	@ExceptionHandler(IncorrectPasswordException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
-	@ResponseBody
 	public ErrorsDto handleIncorrectPasswordException(IncorrectPasswordException exception, Locale locale) {
 
 		String errorMessage = messageSource.getMessage(INCORRECT_PASSWORD_EXCEPTION_CODE, null,
 				INCORRECT_PASSWORD_EXCEPTION_CODE, locale);
+
+		return new ErrorsDto(errorMessage);
+
+	}
+
+	@ExceptionHandler(DuplicateInstanceException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ErrorsDto handleDuplicateInstanceException(DuplicateInstanceException exception, Locale locale) {
+
+		String nameMessage = messageSource.getMessage(exception.getName(), null, exception.getName(), locale);
+		String errorMessage = messageSource.getMessage("project.exceptions.DuplicateInstanceException",
+				new Object[] { nameMessage, exception.getKey() }, "project.exceptions.DuplicateInstanceException",
+				locale);
 
 		return new ErrorsDto(errorMessage);
 
@@ -125,8 +135,17 @@ public class UserController {
 			throw new PermissionException();
 		}
 
+		User.BeltType belt = User.BeltType.WHITE;
+		if (userDto.getBelt() != null) {
+			try {
+				belt = User.BeltType.valueOf(userDto.getBelt().toUpperCase());
+			} catch (IllegalArgumentException e) {
+				belt = User.BeltType.WHITE;
+			}
+		}
+
 		return toUserDto(userService.updateProfile(id, userDto.getFirstName(), userDto.getLastName(),
-				userDto.getEmail()));
+				userDto.getEmail(), belt));
 
 	}
 
