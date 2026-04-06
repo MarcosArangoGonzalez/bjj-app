@@ -28,7 +28,8 @@ class UserServiceTest {
 
 	@Container
 	@ServiceConnection
-	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
+	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("pgvector/pgvector:pg16")
+			.withInitScript("init-pgvector.sql");
 
 	private final Long NON_EXISTENT_ID = Long.valueOf(-1);
 

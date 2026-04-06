@@ -1,293 +1,388 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowRight, Eye, EyeOff, Loader2, Shield } from "lucide-react";
 import { login, signUp } from "@/lib/userService";
 import { useAuthStore } from "@/store/authStore";
 
+const BELTS = ["WHITE", "BLUE", "PURPLE", "BROWN", "BLACK"] as const;
+
+const BELT_COLORS: Record<string, string> = {
+  WHITE:  "bg-[#e5e1e4]",
+  BLUE:   "bg-[#3b6fd4]",
+  PURPLE: "bg-[#7e3fa0]",
+  BROWN:  "bg-[#6b3f1f]",
+  BLACK:  "bg-[#1a1a1a] border border-[#3d4943]",
+};
+
 export default function LoginPage() {
-    const router = useRouter();
-    const { user, setAuth } = useAuthStore();
-    const [mode, setMode] = useState<"login" | "signup">("login");
-    const [showPassword, setShowPassword] = useState(false);
-    const [error, setError] = useState("");
-    const [mounted, setMounted] = useState(false);
+  const router = useRouter();
+  const { user, setAuth } = useAuthStore();
+  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [mounted, setMounted] = useState(false);
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+  const [form, setForm] = useState({
+    userName: "",
+    firstName: "",
+    lastName: "",
+    email: "",
+    belt: "WHITE" as (typeof BELTS)[number],
+    password: "",
+  });
 
-    const [form, setForm] = useState({
-        userName: "",
-        fullName: "",
-        email: "",
-        password: "",
-        belt: "WHITE",
-    });
+  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { if (mounted && user) router.replace("/"); }, [mounted, user, router]);
 
-    const authMutation = useMutation({
-        mutationFn: async () => {
-            if (mode === "login") {
-                return login({ userName: form.userName, password: form.password });
-            }
+  const authMutation = useMutation({
+    mutationFn: async () => {
+      if (mode === "login") {
+        return login({ userName: form.userName, password: form.password });
+      } else {
+        return signUp({
+          userName: form.userName,
+          firstName: form.firstName,
+          lastName: form.lastName,
+          email: form.email,
+          belt: form.belt,
+          password: form.password,
+        });
+      }
+    },
+    onSuccess: (data) => {
+      setAuth(data.serviceToken, data.user);
+      localStorage.setItem("serviceToken", data.serviceToken);
+      router.replace("/");
+    },
+    onError: (err: unknown) => {
+      const msg = (err as { response?: { data?: { message?: string } } })
+        ?.response?.data?.message;
+      setError(msg || (mode === "login" ? "Invalid credentials" : "Registration failed"));
+    },
+  });
 
-            const parts = form.fullName.trim().split(/\s+/).filter(Boolean);
-            const firstName = parts[0] ?? "User";
-            const lastName = parts.slice(1).join(" ") || "BJJ";
-            const fallbackUserName = form.email.split("@")[0] || `user${Date.now()}`;
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    if (form.password.length < 6) { setError("Password must be at least 6 characters"); return; }
+    authMutation.mutate();
+  };
 
-            return signUp({
-                userName:
-                    mode === "signup"
-                        ? form.userName.trim()
-                        : form.userName.trim() || fallbackUserName,
-                password: form.password,
-                firstName,
-                lastName,
-                email: form.email,
-                belt: form.belt,
-            });
-        },
-        onSuccess: (data) => {
-            localStorage.setItem("serviceToken", data.serviceToken);
-            setAuth(data.serviceToken, data.user);
-            router.replace("/");
-        },
-        onError: (error: any) => {
-            let errorMsg = mode === "login"
-                ? "Credenciales incorrectas."
-                : "No se pudo crear la cuenta. Revisa tus datos.";
+  const field = (key: keyof typeof form, value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
 
-            // Catch Axios backend validation errors
-            if (error.response?.status === 400) {
-                const data = error.response.data;
-                if (data?.globalError) {
-                    errorMsg = data.globalError;
-                } else if (data?.fieldErrors) {
-                    errorMsg = "Revisa los datos introducidos. Faltan campos o son inválidos.";
-                } else {
-                    errorMsg = "Error 400: El nombre de usuario ya existe o los datos son inválidos.";
-                }
-            }
+  if (!mounted) return null;
 
-            setError(errorMsg);
-        },
-    });
+  return (
+    <div
+      className="min-h-screen flex flex-col"
+      style={{ background: "#131315", color: "#e5e1e4" }}
+    >
+      {/* Top nav */}
+      <nav
+        className="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16"
+        style={{ background: "rgba(19,19,21,0.75)", backdropFilter: "blur(12px)" }}
+      >
+        <span className="material-symbols-outlined cursor-pointer" style={{ color: "#68dbae" }}>
+          menu
+        </span>
+        <h1
+          style={{
+            fontFamily: "'Space Grotesk', sans-serif",
+            fontWeight: 700,
+            letterSpacing: "0.2em",
+            color: "#e5e1e4",
+            fontSize: "1.1rem",
+          }}
+        >
+          SILENT DOJO
+        </h1>
+        <div style={{ width: 24 }} />
+      </nav>
 
-    const canSubmit = useMemo(() => {
-        if (mode === "login") {
-            return form.userName.trim().length > 0 && form.password.length > 0;
-        }
-        return form.fullName.trim().length > 0 && form.userName.trim().length > 0 && form.email.trim().length > 0 && form.password.length >= 6;
-    }, [form, mode]);
+      {/* Main */}
+      <main
+        className="flex-grow flex items-center justify-center px-6 pt-20 pb-12"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(19,19,21,0.88),rgba(19,19,21,0.88)), url(https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000&auto=format&fit=crop)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        {/* Card */}
+        <div
+          className="w-full max-w-md overflow-hidden shadow-2xl"
+          style={{ background: "#1b1b1d", border: "1px solid rgba(61,73,67,0.3)" }}
+        >
+          {/* Tabs */}
+          <div style={{ display: "flex", borderBottom: "1px solid rgba(61,73,67,0.2)" }}>
+            {(["login", "signup"] as const).map((m) => (
+              <button
+                key={m}
+                onClick={() => { setMode(m); setError(""); }}
+                style={{
+                  flex: 1,
+                  padding: "1.2rem",
+                  fontSize: "0.625rem",
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontWeight: 700,
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: mode === m ? "#68dbae" : "#87948c",
+                  borderBottom: mode === m ? "2px solid #68dbae" : "2px solid transparent",
+                  background: "transparent",
+                  cursor: "pointer",
+                  transition: "color 0.2s",
+                }}
+              >
+                {m === "login" ? "Log In" : "Create Account"}
+              </button>
+            ))}
+          </div>
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!canSubmit) return;
-        setError("");
-        authMutation.mutate();
-    };
-
-    useEffect(() => {
-        if (mounted && user) {
-            router.replace("/");
-        }
-    }, [mounted, user, router]);
-
-    if (!mounted || user) {
-        return null;
-    }
-
-    return (
-        <main className="relative min-h-screen overflow-hidden bg-[#060606] px-4">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.16),transparent_48%)]" />
-
-            <header className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between">
-                <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-md bg-amber-400">
-                        <Shield className="h-4 w-4 text-zinc-950" />
-                    </div>
-                    <div>
-                        <p className="text-xs font-semibold tracking-[0.2em] text-amber-200 uppercase">
-                            Alpha Wolf Pack
-                        </p>
-                        <p className="text-[11px] text-zinc-500">Jiu-Jitsu Academy</p>
-                    </div>
+          {/* Form */}
+          <form onSubmit={handleSubmit} style={{ padding: "2rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
+            {/* Signup extra fields */}
+            {mode === "signup" && (
+              <>
+                <LabelInput
+                  label="First Name"
+                  type="text"
+                  value={form.firstName}
+                  onChange={(v) => field("firstName", v)}
+                  placeholder="John"
+                  required
+                />
+                <LabelInput
+                  label="Last Name"
+                  type="text"
+                  value={form.lastName}
+                  onChange={(v) => field("lastName", v)}
+                  placeholder="Danaher"
+                  required
+                />
+                <LabelInput
+                  label="Email Address"
+                  type="email"
+                  value={form.email}
+                  onChange={(v) => field("email", v)}
+                  placeholder="practitioner@silentdojo.com"
+                  required
+                />
+                {/* Belt selector */}
+                <div>
+                  <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", marginBottom: "0.75rem" }}>
+                    Belt Rank
+                  </label>
+                  <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                    {BELTS.map((b) => (
+                      <button
+                        key={b}
+                        type="button"
+                        onClick={() => field("belt", b)}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "0.4rem",
+                          padding: "0.4rem 0.75rem",
+                          borderRadius: "0.125rem",
+                          background: form.belt === b ? "rgba(104,219,174,0.15)" : "transparent",
+                          border: form.belt === b ? "1px solid rgba(104,219,174,0.5)" : "1px solid rgba(61,73,67,0.4)",
+                          color: form.belt === b ? "#68dbae" : "#87948c",
+                          fontSize: "0.625rem",
+                          fontFamily: "'Manrope', sans-serif",
+                          fontWeight: 700,
+                          textTransform: "uppercase",
+                          letterSpacing: "0.1em",
+                          cursor: "pointer",
+                          transition: "all 0.15s",
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 8,
+                            height: 8,
+                            borderRadius: "50%",
+                            display: "inline-block",
+                            background: b === "WHITE" ? "#e5e1e4" : b === "BLUE" ? "#3b6fd4" : b === "PURPLE" ? "#7e3fa0" : b === "BROWN" ? "#6b3f1f" : "#1a1a1a",
+                            border: b === "BLACK" ? "1px solid #3d4943" : undefined,
+                          }}
+                        />
+                        {b}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <p className="text-[11px] tracking-[0.18em] text-zinc-500 uppercase">Área privada</p>
-            </header>
+              </>
+            )}
 
-            <div className="relative z-10 flex min-h-[calc(100vh-4rem)] w-full items-center justify-center py-10">
-                <div className="w-full max-w-md shrink-0 rounded-xl border border-zinc-800 bg-[#0f0f10] p-6 shadow-[0_20px_80px_rgba(0,0,0,0.65)]">
-                    <h1 className="text-center text-3xl font-bold text-zinc-100">Bienvenido a la manada</h1>
-                    <p className="mt-2 text-center text-sm text-zinc-500">
-                        Accede a tu cuenta o crea una nueva para empezar.
-                    </p>
+            {/* Username */}
+            <LabelInput
+              label="Username"
+              type="text"
+              value={form.userName}
+              onChange={(v) => field("userName", v)}
+              placeholder="your_username"
+              required
+            />
 
-                    <div className="mt-6 flex rounded-md border border-zinc-800 bg-zinc-900/70 p-0.5">
-                        {(["login", "signup"] as const).map((item) => (
-                            <button
-                                key={item}
-                                type="button"
-                                onClick={() => {
-                                    setMode(item);
-                                    setError("");
-                                }}
-                                className={`flex-1 rounded-sm py-2 text-sm font-semibold transition-colors ${mode === item ? "bg-amber-400 text-zinc-950" : "text-zinc-500 hover:text-zinc-200"
-                                    }`}
-                            >
-                                {item === "login" ? "Iniciar sesión" : "Crear cuenta"}
-                            </button>
-                        ))}
-                    </div>
-
-                    <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
-                        {mode === "signup" && (
-                            <div className="flex flex-col gap-1.5">
-                                <label htmlFor="fullName" className="text-sm font-medium text-zinc-300">Nombre completo</label>
-                                <input
-                                    id="fullName"
-                                    type="text"
-                                    required
-                                    value={form.fullName}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, fullName: e.target.value }))}
-                                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
-                                    placeholder="Tu nombre"
-                                />
-                            </div>
-                        )}
-
-                        {mode === "signup" && (
-                            <div className="flex flex-col gap-1.5">
-                                <label htmlFor="userName" className="text-sm font-medium text-zinc-300">Usuario</label>
-                                <input
-                                    id="userName"
-                                    type="text"
-                                    required
-                                    value={form.userName}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, userName: e.target.value }))}
-                                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
-                                    placeholder="tu_usuario"
-                                />
-                            </div>
-                        )}
-
-                        <div className="flex flex-col gap-1.5">
-                            <label htmlFor="emailOrUser" className="text-sm font-medium text-zinc-300">
-                                {mode === "login" ? "Usuario" : "Correo electrónico"}
-                            </label>
-                            <input
-                                id="emailOrUser"
-                                type={mode === "login" ? "text" : "email"}
-                                autoComplete={mode === "login" ? "username" : "email"}
-                                required
-                                value={mode === "login" ? form.userName : form.email}
-                                onChange={(e) =>
-                                    setForm((prev) => ({
-                                        ...prev,
-                                        [mode === "login" ? "userName" : "email"]: e.target.value,
-                                    }))
-                                }
-                                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
-                                placeholder={mode === "login" ? "tu_usuario" : "tu@email.com"}
-                            />
-                        </div>
-
-                        {mode === "signup" && (
-                            <div className="flex flex-col gap-1.5">
-                                <label htmlFor="belt" className="text-sm font-medium text-zinc-300">Cinturón BJJ</label>
-                                <select
-                                    id="belt"
-                                    value={form.belt}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, belt: e.target.value }))}
-                                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors focus:border-amber-400/70"
-                                >
-                                    <option value="WHITE">Blanco</option>
-                                    <option value="BLUE">Azul</option>
-                                    <option value="PURPLE">Morado</option>
-                                    <option value="BROWN">Marrón</option>
-                                    <option value="BLACK">Negro</option>
-                                </select>
-                            </div>
-                        )}
-
-                        <div className="flex flex-col gap-1.5">
-                            <div className="flex items-center justify-between">
-                                <label htmlFor="password" className="text-sm font-medium text-zinc-300">Contraseña</label>
-                                {mode === "login" && (
-                                    <button type="button" className="text-xs text-zinc-500 hover:text-amber-300">
-                                        ¿Olvidaste tu contraseña?
-                                    </button>
-                                )}
-                            </div>
-
-                            <div className="relative">
-                                <input
-                                    id="password"
-                                    type={showPassword ? "text" : "password"}
-                                    autoComplete={mode === "login" ? "current-password" : "new-password"}
-                                    required
-                                    value={form.password}
-                                    onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
-                                    className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 pr-10 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
-                                    placeholder={mode === "signup" ? "Mínimo 6 caracteres" : "••••••••"}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword((prev) => !prev)}
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 hover:text-zinc-200"
-                                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                                >
-                                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                                </button>
-                            </div>
-                        </div>
-
-                        {error && (
-                            <p className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>
-                        )}
-
-                        <button
-                            type="submit"
-                            disabled={!canSubmit || authMutation.isPending}
-                            className="mt-1 flex w-full items-center justify-center gap-2 rounded-md bg-amber-400 py-2.5 text-sm font-semibold text-zinc-950 transition-all hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            {authMutation.isPending ? (
-                                <Loader2 size={16} className="animate-spin" />
-                            ) : (
-                                <>
-                                    {mode === "login" ? "Entrar" : "Crear cuenta"}
-                                    <ArrowRight size={15} />
-                                </>
-                            )}
-                        </button>
-                    </form>
-
-                    <div className="mt-6">
-                        <div className="mb-4 flex items-center gap-3">
-                            <div className="h-px flex-1 bg-zinc-800" />
-                            <span className="text-xs text-zinc-500">o continúa con</span>
-                            <div className="h-px flex-1 bg-zinc-800" />
-                        </div>
-                        <div className="grid grid-cols-2 gap-3">
-                            <button
-                                type="button"
-                                className="rounded-md border border-zinc-800 bg-zinc-900 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
-                            >
-                                Google
-                            </button>
-                            <button
-                                type="button"
-                                className="rounded-md border border-zinc-800 bg-zinc-900 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
-                            >
-                                Apple
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            {/* Password */}
+            <div>
+              <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", marginBottom: "0.5rem" }}>
+                Password
+              </label>
+              <div style={{ position: "relative" }}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={form.password}
+                  onChange={(e) => field("password", e.target.value)}
+                  placeholder="••••••••••••"
+                  required
+                  style={{
+                    width: "100%",
+                    background: "#201f21",
+                    border: "none",
+                    color: "#e5e1e4",
+                    fontFamily: "'Manrope', sans-serif",
+                    fontSize: "0.875rem",
+                    padding: "1rem 3rem 1rem 1rem",
+                    outline: "none",
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  style={{
+                    position: "absolute",
+                    right: "0.75rem",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    background: "none",
+                    border: "none",
+                    color: "#87948c",
+                    cursor: "pointer",
+                    lineHeight: 1,
+                  }}
+                >
+                  <span className="material-symbols-outlined" style={{ fontSize: 18 }}>
+                    {showPassword ? "visibility_off" : "visibility"}
+                  </span>
+                </button>
+              </div>
             </div>
-        </main>
-    );
+
+            {/* Error */}
+            {error && (
+              <p style={{ fontSize: "0.75rem", color: "#ffb4ab", fontFamily: "'Manrope', sans-serif" }}>
+                {error}
+              </p>
+            )}
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={authMutation.isPending}
+              style={{
+                width: "100%",
+                background: "#26a37a",
+                color: "#003121",
+                fontFamily: "'Space Grotesk', sans-serif",
+                fontWeight: 700,
+                fontSize: "0.75rem",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
+                padding: "1.2rem",
+                border: "none",
+                cursor: authMutation.isPending ? "not-allowed" : "pointer",
+                opacity: authMutation.isPending ? 0.7 : 1,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "0.5rem",
+                transition: "all 0.2s",
+              }}
+            >
+              {authMutation.isPending ? (
+                <>
+                  <span className="material-symbols-outlined" style={{ fontSize: 16, animation: "spin 1s linear infinite" }}>
+                    refresh
+                  </span>
+                  {mode === "login" ? "Entering..." : "Creating..."}
+                </>
+              ) : (
+                mode === "login" ? "ENTER THE DOJO" : "JOIN THE DOJO"
+              )}
+            </button>
+          </form>
+
+          {/* Accent line */}
+          <div style={{ height: 3, width: "33%", background: "#68dbae", marginLeft: "auto", opacity: 0.4 }} />
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer style={{ background: "#131315", padding: "2rem 1.5rem" }}>
+        <div style={{ maxWidth: 480, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
+            {["Terms", "Privacy", "Support"].map((link, i) => (
+              <React.Fragment key={link}>
+                {i > 0 && <span style={{ width: 4, height: 4, borderRadius: "50%", background: "#3d4943", display: "inline-block" }} />}
+                <a href="#" style={{ fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.2em", color: "#e5e1e4", textDecoration: "none" }}>
+                  {link}
+                </a>
+              </React.Fragment>
+            ))}
+          </div>
+          <p style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", letterSpacing: "0.15em", color: "#87948c", textTransform: "uppercase" }}>
+            © 2024 Silent Dojo Martial Arts Research
+          </p>
+        </div>
+      </footer>
+
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  );
+}
+
+// ---- Helper component ----
+
+function LabelInput({
+  label, type, value, onChange, placeholder, required,
+}: {
+  label: string;
+  type: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  required?: boolean;
+}) {
+  return (
+    <div>
+      <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", marginBottom: "0.5rem" }}>
+        {label}
+      </label>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        required={required}
+        style={{
+          width: "100%",
+          background: "#201f21",
+          border: "none",
+          color: "#e5e1e4",
+          fontFamily: "'Manrope', sans-serif",
+          fontSize: "0.875rem",
+          padding: "1rem",
+          outline: "none",
+        }}
+        onFocus={(e) => { e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.4)"; }}
+        onBlur={(e) => { e.currentTarget.style.boxShadow = "none"; }}
+      />
+    </div>
+  );
 }

@@ -1,0 +1,372 @@
+package es.udc.bjjapp.backend.rest.controllers;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import es.udc.bjjapp.backend.model.entities.Annotation;
+import es.udc.bjjapp.backend.model.entities.AnnotationDao;
+import es.udc.bjjapp.backend.model.entities.CustomizedPublicationDao;
+import es.udc.bjjapp.backend.model.entities.Publication;
+import es.udc.bjjapp.backend.model.entities.PublicationDao;
+import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
+import es.udc.bjjapp.backend.model.exceptions.PermissionException;
+import es.udc.bjjapp.backend.model.services.Block;
+import es.udc.bjjapp.backend.model.services.PublicationService;
+import es.udc.bjjapp.backend.rest.dtos.AnnotationDto;
+import es.udc.bjjapp.backend.rest.dtos.CreatePublicationDto;
+import es.udc.bjjapp.backend.rest.dtos.PublicationDto;
+import es.udc.bjjapp.backend.rest.dtos.UpdatePublicationDto;
+import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * REST controller for Publication CRUD and search operations.
+ * All endpoints require JWT authentication (USER role) except the search endpoint.
+ */
+@RestController
+@RequestMapping("/api/v1/publications")
+public class PublicationController {
+
+    private static final Logger logger = LoggerFactory.getLogger(PublicationController.class);
+
+    @Value("${project.storage.videos-dir:/tmp/storage/videos}")
+    private String videosStorageDir;
+
+    @Autowired
+    private PublicationService publicationService;
+
+    @Autowired
+    private AnnotationDao annotationDao;
+
+    @Autowired
+    private PublicationDao publicationDao;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    // -------------------------------------------------------------------------
+    // Mappers
+    // -------------------------------------------------------------------------
+
+    private PublicationDto toDto(Publication p) {
+        PublicationDto dto = new PublicationDto();
+        dto.setId(p.getId());
+        dto.setTitle(p.getTitle());
+        dto.setDescription(p.getDescription());
+        dto.setVideoUrl(p.getVideoUrl());
+        dto.setStatus(p.getStatus());
+        dto.setPublished(p.isPublished());
+        dto.setPrimaryDetectedClass(p.getPrimaryDetectedClass());
+        dto.setCreatedAt(p.getCreatedAt());
+        dto.setUpdatedAt(p.getUpdatedAt());
+        if (p.getUser() != null) {
+            dto.setAuthorId(p.getUser().getId());
+            dto.setAuthorName(p.getUser().getFirstName() + " " + p.getUser().getLastName());
+        }
+        if (p.getTags() != null) {
+            dto.setTags(p.getTags().stream()
+                    .map(t -> t.getName())
+                    .collect(Collectors.toList()));
+        }
+        return dto;
+    }
+
+    private AnnotationDto toAnnotationDto(Annotation a) {
+        AnnotationDto dto = new AnnotationDto();
+        dto.setId(a.getId());
+        dto.setFrameIndex(a.getFrameIndex());
+        dto.setTimestampSeconds(a.getTimestampSeconds());
+        dto.setDetectedClass(a.getDetectedClass());
+        dto.setConfidence(a.getConfidence());
+        dto.setJointAngles(writeJson(a.getJointAngles()));
+        dto.setFeedback(a.getFeedback());
+        dto.setSuggestedTags(writeJson(a.getSuggestedTags()));
+        dto.setPlayerRole(a.getPlayerRole());
+        dto.setCreatedAt(a.getCreatedAt());
+        return dto;
+    }
+
+    private String writeJson(Object value) {
+        if (value == null) {
+            return null;
+        }
+        try {
+            return objectMapper.writeValueAsString(value);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Failed to serialize annotation JSON field", e);
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Endpoints
+    // -------------------------------------------------------------------------
+
+    /**
+     * Create a new publication (authenticated user becomes the author).
+     * The publication is created with status UPLOADED so it can be analysed.
+     */
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public PublicationDto createPublication(
+            @AuthenticationPrincipal Long userId,
+            @RequestBody @Valid CreatePublicationDto dto) throws InstanceNotFoundException {
+
+        Publication created = publicationService.createPublication(
+                userId,
+                dto.getTitle(),
+                dto.getDescription(),
+                dto.getVideoUrl(),
+                dto.getTags() != null ? dto.getTags() : List.of());
+        return toDto(created);
+    }
+
+    /**
+     * Get all publications belonging to the authenticated user, newest first.
+     */
+    @GetMapping("/mine")
+    public List<PublicationDto> getMyPublications(@AuthenticationPrincipal Long userId) {
+        return publicationDao.findByUserIdOrderByCreatedAtDesc(userId)
+                .stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Lightweight status + annotation count for polling from the frontend.
+     */
+    @GetMapping("/{id}/status")
+    public Map<String, Object> getPublicationStatus(@PathVariable Long id)
+            throws InstanceNotFoundException {
+        Publication pub = publicationService.findPublicationById(id);
+        long count = annotationDao.countByPublication_Id(id);
+        return Map.of(
+                "id", pub.getId(),
+                "status", pub.getStatus().name(),
+                "annotationCount", count
+        );
+    }
+
+    /**
+     * Search / list publications with optional keyword and tag filters.
+     * Supports pagination via page + size query params.
+     */
+    @GetMapping
+    public BlockDto<PublicationDto> findPublications(
+            @RequestParam(required = false) String keywords,
+            @RequestParam(required = false) List<String> tags,
+            @RequestParam(defaultValue = "false") boolean semantic,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size) {
+
+        Block<Publication> block = publicationService.findPublications(
+                keywords, tags, semantic, page, size);
+
+        List<PublicationDto> dtos = block.getItems().stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+
+        return new BlockDto<>(dtos, block.getExistMoreItems());
+    }
+
+    /**
+     * Get a single publication by ID.
+     */
+    @GetMapping("/{id}")
+    public PublicationDto getPublication(@PathVariable Long id)
+            throws InstanceNotFoundException {
+        return toDto(publicationService.findPublicationById(id));
+    }
+
+    /**
+     * Delete a publication. Only the owner can delete it.
+     */
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletePublication(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable Long id) throws InstanceNotFoundException, PermissionException {
+        publicationService.deletePublication(userId, id);
+    }
+
+    /**
+     * Update title, description and/or tags of a publication.
+     * Only the owner can edit it.
+     */
+    @PatchMapping("/{id}")
+    public PublicationDto updatePublication(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable Long id,
+            @RequestBody UpdatePublicationDto dto) throws InstanceNotFoundException, PermissionException {
+        Publication updated = publicationService.updatePublication(
+                userId, id,
+                dto.getTitle(),
+                dto.getDescription(),
+                dto.getTags() != null ? dto.getTags() : List.of());
+        return toDto(updated);
+    }
+
+    /**
+     * Toggle publish state of a publication (makes it visible / hidden in the public feed).
+     * Only the owner can publish, and the publication must be COMPLETED.
+     */
+    @PostMapping("/{id}/publish")
+    public PublicationDto publishPublication(
+            @AuthenticationPrincipal Long userId,
+            @PathVariable Long id) throws InstanceNotFoundException, PermissionException {
+        return toDto(publicationService.publishPublication(userId, id));
+    }
+
+    /**
+     * Get all AI-generated annotations (feedback frames) for a publication.
+     */
+    @GetMapping("/{id}/annotations")
+    public List<AnnotationDto> getAnnotations(@PathVariable Long id)
+            throws InstanceNotFoundException {
+        // Ensure publication exists (throws InstanceNotFoundException if not)
+        publicationService.findPublicationById(id);
+        return annotationDao.findByPublication_IdOrderByFrameIndexAsc(id)
+                .stream()
+                .map(this::toAnnotationDto)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Returns the combat_story timeline for a publication (list of position/technique blocks).
+     * Returns 404 if the publication does not exist, empty list if analysis has not run yet.
+     */
+    @GetMapping("/{id}/story")
+    public Object getCombatStory(@PathVariable Long id)
+            throws InstanceNotFoundException {
+        Publication pub = publicationService.findPublicationById(id);
+        Object story = pub.getCombatStory();
+        return story != null ? story : List.of();
+    }
+
+    /**
+     * Streams a locally uploaded video file for browser playback.
+     * Only applies to publications whose videoUrl uses the local: scheme.
+     */
+    @GetMapping("/{id}/video")
+    public ResponseEntity<Resource> streamLocalVideo(@PathVariable Long id)
+            throws InstanceNotFoundException {
+        Publication pub = publicationService.findPublicationById(id);
+        String videoUrl = pub.getVideoUrl();
+
+        if (videoUrl == null || !videoUrl.startsWith("local:")) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Publication does not reference a local video");
+        }
+
+        String storedName = videoUrl.substring("local:".length()).trim();
+        if (storedName.isBlank() || storedName.contains("/") || storedName.contains("\\") || storedName.contains("..")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid local video reference");
+        }
+
+        Path path = Paths.get(videosStorageDir).resolve(storedName).normalize();
+        Path baseDir = Paths.get(videosStorageDir).normalize();
+        if (!path.startsWith(baseDir) || !Files.exists(path) || !Files.isReadable(path)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Local video file not found");
+        }
+
+        Resource resource = new FileSystemResource(path);
+        MediaType mediaType = MediaTypeFactory.getMediaType(path.getFileName().toString())
+                .orElse(MediaType.APPLICATION_OCTET_STREAM);
+
+        return ResponseEntity.ok()
+                .contentType(mediaType)
+                .contentLength(path.toFile().length())
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + storedName + "\"")
+                .body(resource);
+    }
+
+    /**
+     * Upload a local video file. Returns a {@code local:<uuid>.<ext>} reference
+     * that can be passed as {@code videoUrl} to {@code createPublication}.
+     * The file is stored in the shared volume readable by the AI service.
+     */
+    @PostMapping(value = "/upload", consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
+    public java.util.Map<String, String> uploadVideo(
+            @AuthenticationPrincipal Long userId,
+            @RequestParam("file") MultipartFile file) throws IOException {
+
+        logger.info("[VideoUpload] Request received — userId={}, file={}, size={}",
+                userId, file != null ? file.getOriginalFilename() : "NULL",
+                file != null ? file.getSize() : 0);
+
+        if (file.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Uploaded file is empty");
+        }
+
+        String original = file.getOriginalFilename();
+        String ext = (original != null && original.contains("."))
+                ? original.substring(original.lastIndexOf('.'))
+                : ".mp4";
+        String storedName = UUID.randomUUID() + ext;
+
+        Path dest = Paths.get(videosStorageDir).resolve(storedName);
+        Files.createDirectories(dest.getParent());
+        file.transferTo(dest);
+
+        logger.info("[VideoUpload] userId={} stored '{}' as '{}'", userId, original, dest);
+        return java.util.Map.of("videoUrl", "local:" + storedName);
+    }
+
+    /**
+     * Returns tags that co-occur with the given keywords and/or selected tags
+     * in COMPLETED publications, ordered by frequency descending.
+     * Already-selected tags are excluded from the result.
+     * Useful for progressive tag-based search narrowing in the UI.
+     */
+    @GetMapping("/recommended-tags")
+    public List<TagRecommendationDto> getRecommendedTags(
+            @RequestParam(required = false) String keywords,
+            @RequestParam(required = false) List<String> tags,
+            @RequestParam(defaultValue = "12") int limit) {
+
+        return publicationService.findRecommendedTags(keywords, tags, limit)
+                .stream()
+                .map(r -> new TagRecommendationDto(r.name(), r.supportCount()))
+                .collect(Collectors.toList());
+    }
+
+    public record TagRecommendationDto(String name, long supportCount) {}
+
+    // -------------------------------------------------------------------------
+    // Helper: pagination envelope
+    // -------------------------------------------------------------------------
+
+    public static class BlockDto<T> {
+        private List<T> items;
+        private boolean existMoreItems;
+
+        public BlockDto(List<T> items, boolean existMoreItems) {
+            this.items = items;
+            this.existMoreItems = existMoreItems;
+        }
+
+        public List<T> getItems() { return items; }
+        public boolean isExistMoreItems() { return existMoreItems; }
+    }
+}

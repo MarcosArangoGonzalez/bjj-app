@@ -133,7 +133,7 @@ export function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onClose: ()
                                 <select
                                     id="belt"
                                     value={profileForm.belt}
-                                    onChange={(e) => setProfileForm({ ...profileForm, belt: e.target.value })}
+                                    onChange={(e) => setProfileForm({ ...profileForm, belt: e.target.value as "WHITE" | "BLUE" | "PURPLE" | "BROWN" | "BLACK" })}
                                     className="rounded-lg px-3 py-2 text-sm bg-zinc-900 border border-zinc-800 text-zinc-100 outline-none focus:border-amber-400"
                                 >
                                     <option value="WHITE">Blanco</option>

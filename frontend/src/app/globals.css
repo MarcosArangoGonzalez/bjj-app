@@ -1,48 +1,93 @@
 @import "tailwindcss";
 
+/* ============================================================
+   SILENT DOJO — Design System Tokens
+   Dark Premium Nordic — "The Stoic Professional"
+   ============================================================ */
+
 :root {
-  --background: #0a0f1e;
-  --foreground: #e2e8f0;
-  --card: #111827;
-  --card-border: #1e2d40;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --muted: #64748b;
-  --danger: #ef4444;
+  /* Surfaces — tonal layering, no borders */
+  --background:              #131315;
+  --surface:                 #131315;
+  --surface-dim:             #131315;
+  --surface-bright:          #39393b;
+  --surface-container-lowest:  #0e0e10;
+  --surface-container-low:     #1b1b1d;
+  --surface-container:         #201f21;
+  --surface-container-high:    #2a2a2c;
+  --surface-container-highest: #353437;
+  --surface-variant:           #353437;
 
-  /* Colores BJJ para los Tags (Acentos) */
-  --bjj-white: 0 0% 95%;
-  --bjj-blue: 221 83% 53%;
-  --bjj-purple: 270 67% 45%;
-  --bjj-brown: 35 43% 35%;
-  --bjj-black: 0 0% 10%;
-  --bjj-red: 348 83% 47%;
+  /* Content */
+  --on-background:           #e5e1e4;
+  --on-surface:              #e5e1e4;
+  --on-surface-variant:      #bccac1;
+
+  /* Primary — Deep Teal */
+  --primary:                 #68dbae;
+  --primary-container:       #26a37a;
+  --primary-fixed-dim:       #68dbae;
+  --on-primary:              #003827;
+  --on-primary-container:    #003121;
+
+  /* Tertiary / Alert — Amber */
+  --tertiary:                #ffb95d;
+  --tertiary-container:      #c98100;
+
+  /* Error */
+  --error:                   #ffb4ab;
+  --error-container:         #93000a;
+
+  /* Outline */
+  --outline:                 #87948c;
+  --outline-variant:         #3d4943;
+
+  /* Typography */
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body:     'Manrope', sans-serif;
 }
 
-@layer utilities {
-  .bg-nordic-weave {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-      radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-    background-position: 0 0, 10px 10px;
-    background-size: 20px 20px;
-  }
+/* ============================================================
+   Base reset
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
+body {
+  background-color: #131315;
+  color: #e5e1e4;
+  font-family: 'Manrope', sans-serif;
+  min-height: 100dvh;
   margin: 0;
-}
-
-html,
-body {
-  max-width: 100vw;
-  min-height: 100vh;
   overflow-x: hidden;
-  background: var(--background);
-  color: var(--foreground);
 }
 
-body {
-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+/* ============================================================
+   Scrollbar utility
+   ============================================================ */
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================================
+   Glass nav
+   ============================================================ */
+
+.glass {
+  background: rgba(19, 19, 21, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ============================================================
+   Material Symbols filled variant
+   ============================================================ */
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }

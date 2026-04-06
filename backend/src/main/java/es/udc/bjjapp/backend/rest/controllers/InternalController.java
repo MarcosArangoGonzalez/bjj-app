@@ -1,0 +1,129 @@
+package es.udc.bjjapp.backend.rest.controllers;
+
+import es.udc.bjjapp.backend.model.entities.Publication;
+import es.udc.bjjapp.backend.model.entities.PublicationDao;
+import es.udc.bjjapp.backend.model.entities.Tag;
+import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * Phase 5C: Internal API controller for Data Flywheel integration.
+ *
+ * <p>These endpoints are called by the Python AI service to fetch publications
+ * for vectorization and mark them as vectorized after processing.
+ *
+ * <p>Security: All endpoints validate the {@code X-Internal-Secret} header.
+ * Unauthenticated requests (no JWT required) — internal microservice communication only.
+ */
+@RestController
+@RequestMapping("/api/v1/publications")
+public class InternalController {
+
+    @Autowired
+    private PublicationDao publicationDao;
+
+    @Value("${project.ai-service.internal-secret}")
+    private String internalSecret;
+
+    /**
+     * Returns all publications pending vectorization to ChromaDB.
+     *
+     * <p>Query criteria:
+     * <ul>
+     *   <li>status = COMPLETED (analysis finished)</li>
+     *   <li>vectorized = false (not yet added to ChromaDB)</li>
+     * </ul>
+     *
+     * <p>Response format:
+     * <pre>
+     * [
+     *   {
+     *     "id": 123,
+     *     "title": "Triangle from guard",
+     *     "description": "Basic triangle choke setup from closed guard",
+     *     "primaryDetectedClass": "triangle_choke",
+     *     "tagNames": ["guard", "choke", "beginner"]
+     *   }
+     * ]
+     * </pre>
+     *
+     * @param secret X-Internal-Secret header value
+     * @return List of publication DTOs pending vectorization
+     */
+    @GetMapping("/vectorization-pending")
+    public List<Map<String, Object>> getVectorizationPending(
+            @RequestHeader("X-Internal-Secret") String secret) {
+
+        validateInternalSecret(secret);
+
+        List<Publication> publications = publicationDao
+                .findByVectorizedFalseAndStatus(Publication.PublicationStatus.COMPLETED);
+
+        return publications.stream()
+                .map(this::toPublicationDto)
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * Marks a publication as vectorized after Python adds it to ChromaDB.
+     *
+     * <p>Updates: {@code vectorized = true}
+     *
+     * @param secret X-Internal-Secret header value
+     * @param id     Publication ID to mark as vectorized
+     * @throws ResponseStatusException 404 if publication not found
+     */
+    @PatchMapping("/{id}/vectorized")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Transactional
+    public void markVectorized(
+            @RequestHeader("X-Internal-Secret") String secret,
+            @PathVariable Long id) {
+
+        validateInternalSecret(secret);
+
+        Publication publication = publicationDao.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Publication not found: " + id
+                ));
+
+        publication.setVectorized(true);
+        publicationDao.save(publication);
+    }
+
+    // ---------------------------------------------------------------------------
+    // Private helpers
+    // ---------------------------------------------------------------------------
+
+    private void validateInternalSecret(String secret) {
+        if (secret == null || !internalSecret.equals(secret)) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid or missing X-Internal-Secret header"
+            );
+        }
+    }
+
+    private Map<String, Object> toPublicationDto(Publication pub) {
+        Map<String, Object> dto = new HashMap<>();
+        dto.put("id", pub.getId());
+        dto.put("title", pub.getTitle());
+        dto.put("description", pub.getDescription());
+        dto.put("primaryDetectedClass", pub.getPrimaryDetectedClass());
+        dto.put("tagNames", pub.getTags().stream()
+                .map(Tag::getName)
+                .collect(Collectors.toList()));
+        return dto;
+    }
+}

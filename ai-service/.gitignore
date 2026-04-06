@@ -1,0 +1,12 @@
+.env
+chroma_db/
+knowledge/*.pdf
+models/*.pt
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/

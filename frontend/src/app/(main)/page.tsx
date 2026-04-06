@@ -1,413 +1,441 @@
 "use client";
 
+import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "@/store/authStore";
-import { Search, Grid, List, LogOut, PlayCircle } from "lucide-react";
-import { INITIAL_POSTS } from "@/components/feed/seedPosts";
-import { ProfileModal } from "@/components/profile/ProfileModal";
+import { findPublications, getCombatStory, getRecommendedTags } from "@/lib/publicationService";
+import type { PublicationDto, CombatBlock } from "@/lib/types";
+import Link from "next/link";
 
-// --- Interfaces (TypeScript Estricto) ---
-type BeltRank = 'BRANCA' | 'AZUL' | 'ROXA' | 'MARROM' | 'PRETA';
-
-type BjjLevel = "white" | "blue" | "purple" | "brown" | "black";
-
-function getLevelFromTags(tags: string[]): BjjLevel {
-  const t = tags.join(" ").toLowerCase();
-  if (t.includes("heel_hook") || t.includes("leg_lock")) return "brown";
-  if (t.includes("flying_armbar") || t.includes("mastery")) return "black";
-  if (t.includes("joint_lock") || t.includes("arm_lock")) return "purple";
-  if (t.includes("guard_pass") || t.includes("sweep") || t.includes("choke")) return "blue";
-  if (t.includes("fundamentals")) return "white";
-  return "white";
-}
-
-function bjjLevelToRank(level: BjjLevel): BeltRank {
-  switch (level) {
-    case "white": return 'BRANCA';
-    case "blue": return 'AZUL';
-    case "purple": return 'ROXA';
-    case "brown": return 'MARROM';
-    case "black": return 'PRETA';
-    default: return 'BRANCA';
-  }
-}
-
-interface VideoPost {
-  id: string;
-  title: string;
-  author: string;
-  thumbnail: string;
-  duration: string;
-  beltTag: BeltRank;
-  tags: string[];
-}
-
-interface Suggestion {
-  tag: string;
-  count: number;
-}
-
-// --- Utilidades de Estilo ---
-const getBeltColor = (rank: BeltRank): string => {
-  switch (rank) {
-    case 'BRANCA': return 'bg-slate-200 text-slate-900 border-slate-300';
-    case 'AZUL': return 'bg-blue-600 text-white border-blue-500';
-    case 'ROXA': return 'bg-purple-600 text-white border-purple-500';
-    case 'MARROM': return 'bg-amber-800 text-white border-amber-700';
-    case 'PRETA': return 'bg-slate-900 text-slate-200 border-slate-700';
-    default: return 'bg-slate-800 text-slate-300 border-slate-700';
-  }
+// ── Belt helpers ─────────────────────────────────────────────
+const BELT_COLOR: Record<string, string> = {
+  WHITE:  "#e5e1e4",
+  BLUE:   "#3b6fd4",
+  PURPLE: "#7e3fa0",
+  BROWN:  "#6b3f1f",
+  BLACK:  "#1a1a1a",
 };
 
-// --- Componentes Atómicos ---
-const SkeletonCard = () => (
-  <div className="flex flex-col gap-3 p-3 border border-slate-800/60 rounded-sm bg-slate-900/20 animate-pulse">
-    <div className="w-full aspect-[16/9] bg-slate-800/50 rounded-sm"></div>
-    <div className="space-y-2 mt-2">
-      <div className="h-5 bg-slate-800/50 rounded-sm w-full"></div>
-      <div className="h-4 bg-slate-800/50 rounded-sm w-2/3"></div>
-      <div className="flex gap-2 pt-2">
-        <div className="h-5 w-12 bg-slate-800/50 rounded-sm"></div>
-        <div className="h-5 w-16 bg-slate-800/50 rounded-sm"></div>
-      </div>
+// ── Status badge ─────────────────────────────────────────────
+function StatusBadge({ status }: { status: string }) {
+  const map: Record<string, { label: string; color: string; bg: string }> = {
+    UPLOADED:   { label: "Uploaded",   color: "#87948c", bg: "rgba(135,148,140,0.12)" },
+    PROCESSING: { label: "Analyzing",  color: "#ffb95d", bg: "rgba(255,185,93,0.12)" },
+    COMPLETED:  { label: "Analyzed",   color: "#68dbae", bg: "rgba(104,219,174,0.12)" },
+    ERROR:      { label: "Error",      color: "#ffb4ab", bg: "rgba(255,180,171,0.12)" },
+  };
+  const s = map[status] ?? map.UPLOADED;
+  return (
+    <span style={{
+      fontSize: "0.5625rem",
+      fontFamily: "'Manrope', sans-serif",
+      fontWeight: 700,
+      textTransform: "uppercase",
+      letterSpacing: "0.1em",
+      color: s.color,
+      background: s.bg,
+      padding: "0.2rem 0.5rem",
+      borderRadius: 2,
+    }}>
+      {status === "PROCESSING" && (
+        <span className="material-symbols-outlined" style={{ fontSize: 10, verticalAlign: "middle", marginRight: 2, animation: "spin 1s linear infinite" }}>autorenew</span>
+      )}
+      {s.label}
+    </span>
+  );
+}
+
+// ── MiniTimeline ──────────────────────────────────────────
+const MINI_COLORS: Record<string, string> = {
+  side_control: "#2563eb", mount: "#1d4ed8", back: "#1e40af",
+  closed_guard: "#3b82f6", open_guard: "#60a5fa", half_guard: "#3b82f6",
+  kimura: "#dc2626", armbar: "#b91c1c", rear_naked_choke: "#dc2626",
+  triangle_choke: "#ef4444", heel_hook: "#991b1b",
+  "guard pass": "#ea580c", takedown: "#d97706", sweep: "#f59e0b",
+  scramble: "#6b7280",
+};
+function miniColor(label: string): string {
+  const key = label.toLowerCase();
+  for (const k of Object.keys(MINI_COLORS)) {
+    if (key.includes(k)) return MINI_COLORS[k];
+  }
+  return "#4b5563";
+}
+
+function MiniTimeline({ pubId }: { pubId: number }) {
+  const { data: story } = useQuery<CombatBlock[]>({
+    queryKey: ["story", pubId],
+    queryFn: () => getCombatStory(pubId),
+  });
+
+  if (!story || story.length === 0) return null;
+
+  const lastB = story[story.length - 1];
+  const total = lastB ? (lastB.end ?? ((lastB.start_timestamp ?? 0) + lastB.duration)) : 1;
+  return (
+    <div style={{ display: "flex", height: 5, borderRadius: 2, overflow: "hidden", marginTop: "0.6rem" }}>
+      {story.map((b, i) => (
+        <div
+          key={i}
+          style={{ height: "100%", width: `${(b.duration / total) * 100}%`, background: miniColor(b.technique || b.label) }}
+          title={`${b.technique || b.label} · ${b.duration}s`}
+        />
+      ))}
     </div>
-  </div>
-);
+  );
+}
 
-const VideoCard = ({ post }: { post: VideoPost }) => (
-  <article className="group flex flex-col gap-3 border border-slate-800/40 rounded-sm bg-slate-950/50 hover:bg-slate-900/80 transition-all duration-200 cursor-pointer overflow-hidden pb-3">
-    {/* Thumbnail Container */}
-    <div className="relative w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-800/60">
-      <img 
-        src={post.thumbnail || "https://images.unsplash.com/photo-1564415315949-27bf6cebd3eb?auto=format&fit=crop&q=80&w=600&h=350"} 
-        alt={post.title} 
-        className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
-        loading="lazy"
-      />
-      
-      {/* Duration Badge */}
-      <div className="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 backdrop-blur-md text-[10px] font-bold text-white rounded-sm tracking-wider">
-        {post.duration}
-      </div>
-      
-      {/* Overlay Play */}
-      <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <PlayCircle className="w-12 h-12 text-white/90 drop-shadow-lg" strokeWidth={1.5} />
-      </div>
-    </div>
-
-    {/* Content */}
-    <div className="flex flex-col px-3 space-y-1">
-      <h3 className="text-sm font-semibold text-slate-100 leading-tight line-clamp-2 group-hover:text-amber-400 transition-colors">
-        {post.title}
-      </h3>
-      
-      <p className="text-xs text-slate-400 font-medium">
-        Prof. {post.author}
-      </p>
-
-      {/* Tags & Belt */}
-      <div className="flex flex-wrap items-center gap-2 pt-2">
-        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm border uppercase tracking-wider leading-none ${getBeltColor(post.beltTag)}`}>
-          {post.beltTag}
-        </span>
-        {post.tags.slice(0, 3).map(tag => (
-          <span key={tag} className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </div>
-  </article>
-);
-
-// --- Componente Principal ---
-export default function HomePage() {
-  const { user, clearAuth } = useAuthStore();
+// ── Publication card ─────────────────────────────────────────
+function PublicationCard({ pub }: { pub: PublicationDto }) {
   const router = useRouter();
-  
-  const [query, setQuery] = useState("");
-  const [activeFilters, setActiveFilters] = useState<string[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [activeNav, setActiveNav] = useState('explorar');
+  const isYouTube = pub.videoUrl?.includes("youtube") || pub.videoUrl?.includes("youtu.be");
+  const ytId = isYouTube
+    ? pub.videoUrl.match(/(?:v=|youtu\.be\/)([^&?/]+)/)?.[1]
+    : null;
+
+  const thumb = ytId
+    ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`
+    : null;
+
+  return (
+    <div
+      style={{ background: "#1b1b1d", borderRadius: 6, overflow: "hidden", cursor: "pointer", transition: "background 0.2s" }}
+      onMouseEnter={e => (e.currentTarget.style.background = "#201f21")}
+      onMouseLeave={e => (e.currentTarget.style.background = "#1b1b1d")}
+      onClick={() => router.push(`/analysis/${pub.id}`)}
+    >
+      {/* Thumbnail */}
+      <div style={{ aspectRatio: "16/9", background: "#0e0e10", position: "relative", overflow: "hidden" }}>
+        {thumb ? (
+          <img src={thumb} alt={pub.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : (
+          <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span className="material-symbols-outlined" style={{ fontSize: 40, color: "#353437" }}>video_library</span>
+          </div>
+        )}
+        {/* Gradient overlay */}
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(19,19,21,0.8) 0%, transparent 60%)" }} />
+        {/* Status */}
+        <div style={{ position: "absolute", top: 10, left: 10 }}>
+          <StatusBadge status={pub.status} />
+        </div>
+        {/* Play icon */}
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.85 }}>
+          <span className="material-symbols-outlined icon-filled" style={{ fontSize: 36, color: "#68dbae" }}>play_circle</span>
+        </div>
+        {/* Author */}
+        {pub.authorName && (
+          <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", alignItems: "center", gap: 6 }}>
+            <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#353437", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid #68dbae", fontSize: "0.6rem", fontWeight: 700, color: "#68dbae" }}>
+              {pub.authorName.charAt(0).toUpperCase()}
+            </div>
+            <span style={{ fontSize: "0.6875rem", fontWeight: 700, color: "#e5e1e4" }}>{pub.authorName}</span>
+          </div>
+        )}
+      </div>
+
+      {/* Body */}
+      <div style={{ padding: "1rem" }}>
+        <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#e5e1e4", marginBottom: "0.4rem", lineHeight: 1.3 }}>
+          {pub.title}
+        </h3>
+        <p style={{ fontSize: "0.8125rem", color: "#bccac1", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", marginBottom: "0.75rem" }}>
+          {pub.description}
+        </p>
+        {/* Tags */}
+        {pub.tags?.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+            {pub.tags.slice(0, 3).map(tag => (
+              <span key={tag} style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#68dbae", background: "rgba(104,219,174,0.1)", border: "1px solid rgba(104,219,174,0.2)", padding: "0.15rem 0.4rem", borderRadius: 2 }}>
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+        {/* Primary detected class */}
+        {pub.primaryDetectedClass && (
+          <p style={{ marginTop: "0.5rem", fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#ffb95d" }}>
+            <span className="material-symbols-outlined" style={{ fontSize: 10, verticalAlign: "middle", marginRight: 2 }}>psychology</span>
+            {pub.primaryDetectedClass.replace(/_/g, " ")}
+          </p>
+        )}
+        {/* Mini combat timeline */}
+        {pub.status === "COMPLETED" && <MiniTimeline pubId={pub.id} />}
+      </div>
+    </div>
+  );
+}
+
+// ── Skeleton card ─────────────────────────────────────────────
+function SkeletonCard() {
+  return (
+    <div style={{ background: "#1b1b1d", borderRadius: 6, overflow: "hidden" }}>
+      <div style={{ aspectRatio: "16/9", background: "#201f21", animation: "pulse 1.5s ease-in-out infinite" }} />
+      <div style={{ padding: "1rem", display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ height: 16, background: "#201f21", borderRadius: 2, width: "70%", animation: "pulse 1.5s ease-in-out infinite" }} />
+        <div style={{ height: 12, background: "#201f21", borderRadius: 2, animation: "pulse 1.5s ease-in-out infinite" }} />
+        <div style={{ height: 12, background: "#201f21", borderRadius: 2, width: "50%", animation: "pulse 1.5s ease-in-out infinite" }} />
+      </div>
+    </div>
+  );
+}
+
+// ── Main page ─────────────────────────────────────────────────
+export default function HomePage() {
+  const router = useRouter();
+  const { user, clearAuth } = useAuthStore();
   const [mounted, setMounted] = useState(false);
-  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [activeTags, setActiveTags] = useState<string[]>([]);
+  const [page, setPage] = useState(0);
 
+  useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
-    setMounted(true);
-    const timer = setTimeout(() => setIsLoading(false), 800);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (mounted && !user) {
-      router.replace("/login");
-    }
+    if (mounted && !user) router.replace("/login");
   }, [mounted, user, router]);
 
-  const videos = useMemo(() => {
-    return INITIAL_POSTS.map((post) => ({
-      id: String(post.id),
-      title: post.title,
-      description: post.content,
-      author: post.author,
-      duration: "10:00",
-      beltTag: bjjLevelToRank(getLevelFromTags(post.tags)),
-      tags: post.tags.map((t) => `#${t}`),
-      thumbnail: post.media?.[0]?.type === "youtube"
-          ? `https://img.youtube.com/vi/${post.media[0].embedId}/hqdefault.jpg`
-          : "https://images.unsplash.com/photo-1564415315949-27bf6cebd3eb?auto=format&fit=crop&q=80&w=600&h=350",
-    }));
-  }, []);
+  // Debounce search
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 400);
+    return () => clearTimeout(t);
+  }, [search]);
 
-  const filteredVideos = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return videos.filter((v) => {
-      const textMatch =
-        !q ||
-        v.title.toLowerCase().includes(q) ||
-        v.author.toLowerCase().includes(q) ||
-        v.description.toLowerCase().includes(q) ||
-        v.tags.some((tag) => tag.toLowerCase().includes(q));
-      const tagsMatch = activeFilters.every((f) => v.tags.includes(f));
-      return textMatch && tagsMatch;
-    });
-  }, [videos, query, activeFilters]);
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: ["publications", debouncedSearch, activeTags, page],
+    queryFn: () => findPublications({
+      keywords: debouncedSearch || undefined,
+      tags: activeTags.length > 0 ? activeTags : undefined,
+      page,
+      size: 12,
+    }),
+    enabled: mounted && !!user,
+    placeholderData: (prev) => prev,
+  });
 
-  // Convert array of tags to SUGGESTIONS format based on actual filtered posts frequency
-  const SUGGESTIONS = useMemo(() => {
-    const tagCounts: Record<string, number> = {};
-    filteredVideos.forEach((v) => {
-      v.tags.forEach((t) => {
-        if (!activeFilters.includes(t)) {
-          tagCounts[t] = (tagCounts[t] || 0) + 1;
-        }
-      });
-    });
+  const { data: recommendedTags = [] } = useQuery({
+    queryKey: ["recommended-tags", debouncedSearch, activeTags],
+    queryFn: () => getRecommendedTags({
+      keywords: debouncedSearch || undefined,
+      tags: activeTags.length > 0 ? activeTags : undefined,
+      limit: 12,
+    }),
+    enabled: mounted && !!user,
+  });
 
-    return Object.entries(tagCounts)
-      .map(([tag, count]) => ({ tag, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 7);
-  }, [filteredVideos, activeFilters]);
+  const toggleTag = (tag: string) => {
+    setActiveTags(prev =>
+      prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
+    );
+    setPage(0);
+  };
+
+  const handleSignOut = useCallback(() => {
+    clearAuth();
+    localStorage.removeItem("serviceToken");
+    router.replace("/login");
+  }, [clearAuth, router]);
+
+  const beltColor = user?.belt ? BELT_COLOR[user.belt] : "#87948c";
+  const initials = user
+    ? `${user.firstName?.charAt(0) ?? ""}${user.lastName?.charAt(0) ?? ""}`.toUpperCase()
+    : "?";
 
   if (!mounted || !user) return null;
 
   return (
-    <div className="flex flex-col h-screen bg-slate-950 text-slate-50 font-sans selection:bg-amber-900 selection:text-white overflow-hidden">
-      
-      {/* TOP NAVIGATION BAR */}
-      <header className="flex-shrink-0 h-14 border-b border-slate-800/80 bg-slate-950 flex items-center px-4 md:px-6 z-20">
-        {/* Logo Area */}
-        <div className="w-64 flex-shrink-0 flex items-center gap-3">
-          {/* Contenedor del Logo (Lobo Dorado de Perfil) */}
-          <div className="relative w-11 h-11 flex items-center justify-center flex-shrink-0">
-            <img 
-              src="/imagen.png" 
-              alt="Vanguard BJJ Logo" 
-              className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(234,179,8,0.25)]" 
-            />
+    <div style={{ background: "#131315", minHeight: "100vh", color: "#e5e1e4" }}>
+      {/* ── Top nav ─────────────────────────────────────── */}
+      <header
+        className="glass"
+        style={{ position: "fixed", top: 0, width: "100%", zIndex: 50, borderBottom: "1px solid rgba(61,73,67,0.1)" }}
+      >
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 1.5rem", height: 64 }}>
+          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 900, fontSize: "1.1rem", letterSpacing: "0.2em", color: "#e5e1e4" }}>
+            SILENT DOJO
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            {/* Belt badge */}
+            {user.belt && (
+              <div style={{ display: "flex", alignItems: "center", gap: 6, background: "#2a2a2c", padding: "0.3rem 0.75rem", borderRadius: 4, border: "1px solid rgba(61,73,67,0.15)" }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: beltColor, display: "inline-block", border: user.belt === "BLACK" ? "1px solid #3d4943" : undefined }} />
+                <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
+                  {user.belt} Belt
+                </span>
+              </div>
+            )}
+            {/* Upload shortcut */}
+            <Link href="/studio" style={{ display: "flex", alignItems: "center", gap: 4, background: "#26a37a", color: "#003121", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 14 }}>add_circle</span>
+              New
+            </Link>
+            {/* Avatar / profile */}
+            <Link href="/profile" style={{ width: 36, height: 36, borderRadius: "50%", background: "#353437", display: "flex", alignItems: "center", justifyContent: "center", border: "2px solid rgba(104,219,174,0.3)", fontSize: "0.75rem", fontWeight: 700, color: "#68dbae", textDecoration: "none" }}>
+              {initials}
+            </Link>
           </div>
-          
-          <div className="flex flex-col justify-center mt-0.5">
-            <h1 className="font-bold text-sm tracking-widest uppercase text-slate-100 leading-none mb-1.5">
-              Vanguard <span className="text-yellow-500">BJJ</span>
-            </h1>
-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em] leading-none">
-              Wolf Pack Project
-            </span>
-          </div>
-        </div>
-
-        {/* Search Bar */}
-        <div className="flex-1 max-w-3xl px-4">
-          <div className="relative group">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-slate-500 group-focus-within:text-slate-300 transition-colors" />
-            </div>
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && query.trim()) {
-                  let val = query.trim().toLowerCase();
-                  if (!val.startsWith("#")) {
-                    val = "#" + val;
-                  }
-                  if (!activeFilters.includes(val)) {
-                    setActiveFilters([...activeFilters, val]);
-                  }
-                  setQuery("");
-                }
-              }}
-              placeholder="Buscar técnicas, instructores o tags (pulsa Enter para tag)..."
-              className="w-full bg-slate-900/60 border border-slate-800/80 text-slate-200 text-xs rounded-sm pl-10 pr-4 py-2 focus:outline-none focus:ring-1 focus:ring-slate-600 focus:border-slate-600 transition-all placeholder:text-slate-600"
-            />
-          </div>
-        </div>
-
-        {/* Top Right User Info */}
-        <div className="flex items-center justify-end flex-shrink-0 ml-auto gap-4">
-          <button className="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center hover:bg-slate-800 transition-colors">
-            <span className="text-xs font-bold text-slate-300 uppercase">{user.firstName?.[0] || "U"}</span>
-          </button>
         </div>
       </header>
 
-      <div className="flex flex-1 overflow-hidden relative">
-        {/* Background texture simulation */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-950 pointer-events-none" />
+      {/* ── Main ────────────────────────────────────────── */}
+      <main style={{ maxWidth: 1280, margin: "0 auto", padding: "6rem 1.5rem 6rem", minHeight: "100vh" }}>
 
-        {/* LEFT SIDEBAR */}
-        <aside className="w-56 flex-shrink-0 border-r border-slate-800/60 bg-slate-950/80 backdrop-blur-sm z-10 flex flex-col justify-between hidden md:flex">
-          {/* Nav Links */}
-          <nav className="p-4 space-y-1">
-            {[
-              { id: 'inicio', label: 'Inicio' },
-              { id: 'explorar', label: 'Explorar' },
-              { id: 'biblioteca', label: 'Mi Biblioteca' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveNav(item.id)}
-                className={`w-full text-left px-3 py-2 text-sm rounded-sm transition-colors ${
-                  activeNav === item.id 
-                    ? 'text-slate-100 font-medium bg-slate-800/40' 
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/50'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          {/* Bottom User Profile Profile */}
-          <div className="p-4 border-t border-slate-800/60 bg-slate-950">
-            <div className="mb-4">
-              <button 
-                onClick={() => setShowProfileModal(true)}
-                className="flex items-center gap-3 w-full text-left p-1.5 -ml-1.5 rounded-sm hover:bg-slate-900 transition-colors"
-                title="Editar Perfil"
-              >
-                <div className="w-8 h-8 rounded-sm bg-slate-800 border border-slate-600 flex items-center justify-center flex-shrink-0">
-                  <span className="text-xs font-bold text-slate-300 uppercase">{user.firstName?.[0] || "U"}</span>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="text-xs font-bold text-slate-200 truncate capitalize">{user.firstName} {user.lastName}</h4>
-                  <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">{user.belt}</p>
-                </div>
-              </button>
-            </div>
-            <button 
-              onClick={() => {
-                clearAuth();
-                router.replace("/");
-              }}
-              className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-300 transition-colors uppercase tracking-widest font-semibold w-full"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Cerrar Sesión
-            </button>
-          </div>
-        </aside>
-
-        {/* MAIN CONTENT AREA */}
-        <main className="flex-1 overflow-y-auto z-10 p-6 md:p-8">
-          <div className="max-w-7xl mx-auto">
-            
-            {/* Header / Title */}
-            <div className="mb-6">
-              <h2 className="text-3xl font-bold text-slate-100 tracking-tight">Explorar Técnicas</h2>
-              <p className="text-sm text-slate-400 mt-1 font-medium">Encuentra los mejores vídeos de Jiu-Jitsu Brasileño</p>
-            </div>
-
-            {/* Active Filters Zone */}
-            {activeFilters.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 mb-4 bg-slate-900/50 p-3 rounded-sm border border-slate-800/40">
-                <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mr-2">
-                  Tags Activos:
-                </span>
-                {activeFilters.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => setActiveFilters((prev) => prev.filter((t) => t !== tag))}
-                    className="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 transition-colors"
-                  >
-                    <span className="text-xs font-semibold text-amber-500 group-hover:text-amber-400">{tag}</span>
-                    <span className="text-[10px] text-amber-500/60 font-bold group-hover:text-amber-400">×</span>
-                  </button>
-                ))}
+        {/* Hero / Upload CTA */}
+        <section style={{ marginBottom: "3rem" }}>
+          <div
+            style={{ position: "relative", background: "#1b1b1d", borderRadius: 8, border: "2px solid rgba(104,219,174,0.15)", overflow: "hidden", cursor: "pointer", transition: "border-color 0.4s" }}
+            onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.5)")}
+            onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.15)")}
+            onClick={() => router.push("/studio")}
+          >
+            {/* BG image */}
+            <div style={{ position: "absolute", inset: 0, backgroundImage: "url(https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000&auto=format&fit=crop)", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.07 }} />
+            <div style={{ position: "relative", padding: "2.5rem 3rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <span style={{ fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", color: "#68dbae" }}>
+                AI Engine v2.4
+              </span>
+              <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: 1, textTransform: "uppercase", color: "#e5e1e4" }}>
+                UPLOAD &amp; ANALYZE
+              </h1>
+              <p style={{ color: "#bccac1", fontSize: "1rem", maxWidth: 480, lineHeight: 1.6 }}>
+                Record your rolls. Our computer vision identifies positional errors and missed submission opportunities in seconds.
+              </p>
+              <div style={{ display: "flex", gap: 12, marginTop: "0.5rem" }}>
                 <button
-                  onClick={() => setActiveFilters([])}
-                  className="ml-auto text-[10px] uppercase font-bold text-slate-500 hover:text-slate-300 transition-colors"
+                  onClick={e => { e.stopPropagation(); router.push("/studio"); }}
+                  style={{ display: "flex", alignItems: "center", gap: 8, background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", padding: "0.75rem 1.5rem", border: "none", borderRadius: 4, cursor: "pointer", transition: "background 0.2s" }}
                 >
-                  Limpiar Tags
+                  <span className="material-symbols-outlined" style={{ fontSize: 16 }}>upload_file</span>
+                  Start Analysis
                 </button>
               </div>
-            )}
+            </div>
+          </div>
+        </section>
 
-            {/* Suggestions Bar */}
-            {SUGGESTIONS.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 mb-8 bg-slate-900/30 p-3 rounded-sm border border-slate-800/40">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mr-2">
-                  Sugerencias:
-                </span>
-                {SUGGESTIONS.map((sugg) => (
-                  <button 
-                    key={sugg.tag}
-                    onClick={() => setActiveFilters((prev) => [...prev, sugg.tag])}
-                    className="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-800 hover:border-slate-600 bg-slate-950 transition-colors"
-                  >
-                    <span className="text-xs font-medium text-slate-300 group-hover:text-slate-100">{sugg.tag}</span>
-                    <span className="text-[10px] text-slate-500 font-mono">{sugg.count}</span>
+        {/* Feed header + search */}
+        <div style={{ marginBottom: "2rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.25rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              {user.firstName ? `${user.firstName}'s Library` : "My Library"}
+            </h2>
+            <button onClick={handleSignOut} style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", color: "#87948c", cursor: "pointer", fontSize: "0.75rem", fontFamily: "'Manrope', sans-serif" }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>logout</span>
+              Sign out
+            </button>
+          </div>
+
+          {/* Search bar */}
+          <div style={{ position: "relative" }}>
+            <span className="material-symbols-outlined" style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#87948c", fontSize: 18, pointerEvents: "none" }}>search</span>
+            <input
+              type="text"
+              value={search}
+              onChange={e => { setSearch(e.target.value); setPage(0); }}
+              placeholder="Search techniques, sessions..."
+              style={{ width: "100%", background: "#131315", border: "1px solid #2a2a2f", borderRadius: 8, padding: "0.85rem 1rem 0.85rem 2.75rem", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.875rem", outline: "none" }}
+              onFocus={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.4)")}
+              onBlur={e => (e.currentTarget.style.borderColor = "#2a2a2f")}
+            />
+          </div>
+
+          {/* Tag filters — dynamic from recommended-tags API */}
+          <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+            <button
+              onClick={() => { setActiveTags([]); setPage(0); }}
+              style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: activeTags.length === 0 ? "#68dbae" : "transparent", color: activeTags.length === 0 ? "#003121" : "#87948c", border: activeTags.length === 0 ? "none" : "1px solid rgba(61,73,67,0.6)", transition: "all 0.2s" }}
+            >
+              All
+            </button>
+            {/* Active tags always visible (even if not in current recommendations) */}
+            {activeTags.map(tag => (
+              <button
+                key={`active-${tag}`}
+                onClick={() => toggleTag(tag)}
+                style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: "rgba(104,219,174,0.15)", color: "#68dbae", border: "1px solid rgba(104,219,174,0.3)", transition: "all 0.2s" }}
+              >
+                {tag.replace(/_/g, " ")} ×
+              </button>
+            ))}
+            {/* Recommended tags (excluding already-active ones) */}
+            {recommendedTags
+              .filter(r => !activeTags.includes(r.name))
+              .map(r => (
+                <button
+                  key={r.name}
+                  onClick={() => toggleTag(r.name)}
+                  style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: "transparent", color: "#87948c", border: "1px solid rgba(61,73,67,0.4)", transition: "all 0.2s" }}
+                >
+                  {r.name.replace(/_/g, " ")}
+                </button>
+              ))}
+          </div>
+        </div>
+
+        {/* Grid */}
+        {isLoading ? (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem" }}>
+            {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
+          </div>
+        ) : !data?.items?.length ? (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 320, gap: 16, color: "#87948c" }}>
+            <span className="material-symbols-outlined" style={{ fontSize: 64, color: "#353437" }}>video_library</span>
+            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "#353437" }}>
+              No sessions yet
+            </p>
+            <p style={{ fontSize: "0.875rem", color: "#47464c" }}>Upload your first training session to get AI feedback.</p>
+            <button onClick={() => router.push("/studio")} style={{ background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", padding: "0.75rem 1.5rem", border: "none", borderRadius: 4, cursor: "pointer" }}>
+              Upload Now
+            </button>
+          </div>
+        ) : (
+          <>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem", opacity: isFetching ? 0.6 : 1, transition: "opacity 0.2s" }}>
+              {data.items.map(pub => <PublicationCard key={pub.id} pub={pub} />)}
+            </div>
+            {/* Pagination */}
+            {(page > 0 || data.existMoreItems) && (
+              <div style={{ display: "flex", justifyContent: "center", gap: 12, marginTop: "2.5rem" }}>
+                {page > 0 && (
+                  <button onClick={() => setPage(p => p - 1)} style={{ padding: "0.6rem 1.2rem", background: "#201f21", color: "#e5e1e4", border: "1px solid rgba(61,73,67,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', sans-serif", fontSize: "0.75rem", fontWeight: 700 }}>
+                    ← Previous
                   </button>
-                ))}
-                {query && (
-                  <button 
-                    onClick={() => setQuery("")}
-                    className="group flex items-center ml-auto px-2 py-1 rounded-sm text-[10px] uppercase font-bold text-amber-500/80 hover:text-amber-500 hover:bg-amber-500/10 transition-colors"
-                  >
-                    Limpiar Búsqueda
+                )}
+                {data.existMoreItems && (
+                  <button onClick={() => setPage(p => p + 1)} style={{ padding: "0.6rem 1.2rem", background: "#201f21", color: "#68dbae", border: "1px solid rgba(104,219,174,0.3)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', sans-serif", fontSize: "0.75rem", fontWeight: 700 }}>
+                    Load more →
                   </button>
                 )}
               </div>
             )}
+          </>
+        )}
+      </main>
 
-            {/* Results Counter & View Toggles */}
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-800/60">
-              <h3 className="text-sm font-semibold text-slate-300">
-                <span className="text-slate-100">{filteredVideos.length}</span> resultados
-              </h3>
-              <div className="flex items-center gap-2 text-slate-500">
-                <button className="p-1 text-slate-200 bg-slate-800/50 transition-colors rounded-sm">
-                  <Grid className="w-4 h-4" />
-                </button>
-                <button className="p-1 hover:text-slate-200 transition-colors rounded-sm">
-                  <List className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
+      {/* ── Bottom nav (mobile) ─────────────────────────── */}
+      <nav style={{ position: "fixed", bottom: 0, width: "100%", zIndex: 50, background: "#131315", borderTop: "1px solid rgba(57,57,59,0.15)", display: "flex", justifyContent: "space-around", alignItems: "center", paddingTop: 8, paddingBottom: 24 }}>
+        {[
+          { icon: "grid_view",    label: "Feed",    href: "/" },
+          { icon: "video_library",label: "Library", href: "/" },
+          { icon: "add_circle",   label: "Upload",  href: "/studio", fill: true, accent: true },
+          { icon: "show_chart",   label: "Progress",href: "/" },
+          { icon: "person",       label: "Profile", href: "/profile" },
+        ].map(item => {
+          const isUpload = item.accent;
+          return (
+            <Link key={item.label} href={item.href} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, textDecoration: "none", color: isUpload ? "#68dbae" : "#39393b" }}>
+              <span className={`material-symbols-outlined${item.fill ? " icon-filled" : ""}`} style={{ fontSize: 24 }}>{item.icon}</span>
+              <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
 
-            {/* Video Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {isLoading 
-                ? Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)
-                : filteredVideos.map(post => <VideoCard key={post.id} post={post} />)
-              }
-              {!isLoading && filteredVideos.length === 0 && (
-                <div className="col-span-full py-12 text-center text-slate-500 border border-dashed border-slate-800 rounded-sm">
-                  No se han encontrado vídeos con esa búsqueda.
-                </div>
-              )}
-            </div>
-
-          </div>
-        </main>
-      </div>
-
-      <ProfileModal isOpen={showProfileModal} onClose={() => setShowProfileModal(false)} />
+      <style>{`
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+      `}</style>
     </div>
   );
 }

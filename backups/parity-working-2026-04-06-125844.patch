@@ -1,0 +1,3284 @@
+diff --git a/.gitignore b/.gitignore
+index fcaf416..8784285 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -61,7 +61,7 @@ Thumbs.db
+ # --- PYTHON ---
+ **/venv/
+ **/__pycache__/
+-.env
++**/.env
+ .ipynb_checkpoints/
+ 
+ # --- AI & DATA (Crucial para el POC) ---
+@@ -95,6 +95,13 @@ frontend/bjj-platform/
+ # --- Test scripts ---
+ backend/test_signup.js
+ 
++#mcp
++mcp.json
++
+ # --- Docker (optional, remove if you want to track) ---
+ # Dockerfile
+-# docker-compose.yml
+\ No newline at end of file
++# docker-compose.ymldocker_logs_ai.txt
++patch_*.py
++BJJ_RECOGNITION.pdf
++bjj_analysis_dashboard.html
++*.txt
+diff --git a/README.md b/README.md
+index f3bdc13..56a9a39 100644
+--- a/README.md
++++ b/README.md
+@@ -1,12 +1,86 @@
+-# BJJ App
++# Sistema de ficheros de contexto — BJJ App
+ 
+-Es una aplicación web para el aprendizaje y análisis de técnicas de BJJ (Brazilian Jiu-Jitsu).
++## Estructura
++```
++CLAUDE.md                ← Siempre. Fuente de verdad única. (61 líneas)
++context/
++├── java.md              ← Sesiones Java únicamente
++└── python.md            ← Sesiones Python únicamente
++phases/
++├── 5A.md                ← Eliminar LangChain4j de Java
++├── 5B.md                ← RAG Agent en Python
++├── 5C.md                ← Long-Context + Data Flywheel
++└── 5D.md                ← Tests + experimento comparativo
++memory/
++└── tfg.md               ← Redacción de la memoria
++```
+ 
+-## Estructura del proyecto
++## Regla de oro
++**Cargar solo lo necesario.** Cada token de contexto innecesario
++es ruido que degrada la calidad de las respuestas.
+ 
+-- `backend/`: Aplicación Spring Boot.
+-- `frontend/`: Aplicación React (Vite).
++## Qué cargar por tipo de sesión
++| Tarea | Ficheros | Tokens aprox. |
++|-------|---------|---------------|
++| Bug fix Java | `CLAUDE.md` + `context/java.md` | ~2K |
++| Bug fix Python | `CLAUDE.md` + `context/python.md` | ~2K |
++| Phase 5A | + `phases/5A.md` | ~3K |
++| Phase 5B | + `phases/5B.md` | ~3K |
++| Phase 5C | + `phases/5C.md` | ~3K |
++| Phase 5D | + `context/java.md` + `context/python.md` + `phases/5D.md` | ~4K |
++| Memoria TFG | `CLAUDE.md` + `memory/tfg.md` | ~2K |
+ 
+-## Dependencias
++## Flujo por sesión
++```
++1. Nueva sesión Claude Code (Opus 4.6 para arquitectura, Sonnet 4.6 para implementación)
++2. Primer mensaje: "Lee @CLAUDE.md y @phases/5X.md"
++3. Esperar confirmación de lectura
++4. Una tarea principal por sesión
++5. Al terminar: "Actualiza @CLAUDE.md marcando [tarea] como completada"
++6. Cerrar — no arrastrar contexto entre sesiones
++```
++
++## Dependencias entre fases
++```
++5A → 5B → 5C → 5D
++```
++5A y 5B se pueden trabajar en ramas git paralelas.
++5C requiere 5B (AgentService para el toggle).
++5D requiere todo lo anterior.
++
++## Señales de que la sesión va mal
++```
++Agente mezcla Java y Python    → cerrar, reabrir con solo los ficheros de esa capa
++Sesión >20 mensajes sin terminar → dividir en dos sesiones más pequeñas
++Agente pide más contexto       → dar SOLO lo que pide
++```
++
++## Docker
++
++## Limpieza
++docker system prune -f
++
++## Build Backend + IA paralelamente
++DOCKER_BUILDKIT=1 docker compose build --parallel
++
++## Despliegue y limpieza de huérfanos
++docker compose up -d --remove-orphans
++
++## Despliegue sólo cambios en Python
++docker compose up -d --build ai-service
++
++## Monitoring
++docker compose logs -f ai-service backend
++
++## Levantar app
++   ## Matar el proceso
++   sudo fuser -k 8082/tcp
++
++docker compose up -d postgres ai-service
++
++# Ver cuánto tarda cada componente en los logs
++docker compose logs ai-service --tail=100 | grep -E "Vision|RF|Roboflow|webhook|frame"
++
++# Stop services
++docker stop bjj-app-ai-service bjj-app-postgres-1
+ 
+-Este proyecto depende de otro proyecto (el sistema de reconocimiento de vídeo).
+diff --git a/backend/pom.xml b/backend/pom.xml
+index c76d287..35d90dd 100644
+--- a/backend/pom.xml
++++ b/backend/pom.xml
+@@ -8,8 +8,8 @@
+     <version>1.0.0</version>
+     <packaging>jar</packaging>
+     
+-    <name>PA Project Backend</name>
+-	<description>PA Project Backend</description>
++    <name>bjj-app</name>
++	<description>bjj-app</description>
+ 
+     <parent>
+         <groupId>org.springframework.boot</groupId>
+@@ -144,7 +144,7 @@
+             <artifactId>junit-jupiter</artifactId>
+             <scope>test</scope>
+         </dependency>
+-		
++
+     </dependencies>
+ 
+     <build>
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/model/entities/CustomizedPublicationDaoImpl.java b/backend/src/main/java/es/udc/bjjapp/backend/model/entities/CustomizedPublicationDaoImpl.java
+index 70bd4c9..2f50234 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/model/entities/CustomizedPublicationDaoImpl.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/model/entities/CustomizedPublicationDaoImpl.java
+@@ -128,8 +128,9 @@ public class CustomizedPublicationDaoImpl implements CustomizedPublicationDao {
+ 
+         List<String> conditions = new ArrayList<>();
+ 
+-        // Solo publicaciones COMPLETED son visibles en búsquedas
++        // Solo publicaciones COMPLETED y publicadas son visibles en búsquedas
+         conditions.add("p.status = :completedStatus");
++        conditions.add("p.published = TRUE");
+ 
+         if (tokens.length > 0) {
+             conditions.add(buildJpqlKeywordCondition("p", tokens));
+@@ -210,8 +211,9 @@ public class CustomizedPublicationDaoImpl implements CustomizedPublicationDao {
+ 
+         List<String> conditions = new ArrayList<>();
+ 
+-        // Solo publicaciones COMPLETED son visibles en búsquedas
++        // Solo publicaciones COMPLETED y publicadas son visibles en búsquedas
+         conditions.add("p.status = 'COMPLETED'");
++        conditions.add("p.published = TRUE");
+ 
+         if (tokens.length > 0) {
+             conditions.add(buildNativeKeywordCondition("p", tokens));
+@@ -276,8 +278,9 @@ public class CustomizedPublicationDaoImpl implements CustomizedPublicationDao {
+ 
+         List<String> conditions = new ArrayList<>();
+ 
+-        // Solo publicaciones COMPLETED participan en recomendaciones
++        // Solo publicaciones COMPLETED y publicadas participan en recomendaciones
+         conditions.add("p.status = 'COMPLETED'");
++        conditions.add("p.published = TRUE");
+ 
+         if (tokens.length > 0) {
+             conditions.add(buildNativeKeywordCondition("p", tokens));
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/model/entities/Publication.java b/backend/src/main/java/es/udc/bjjapp/backend/model/entities/Publication.java
+index a3e3c4b..fc170ce 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/model/entities/Publication.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/model/entities/Publication.java
+@@ -3,10 +3,13 @@ package es.udc.bjjapp.backend.model.entities;
+ import jakarta.persistence.*;
+ import org.hibernate.annotations.CreationTimestamp;
+ import org.hibernate.annotations.UpdateTimestamp;
+-
++import org.hibernate.type.SqlTypes;
++import org.hibernate.annotations.JdbcTypeCode;
+ import java.time.LocalDateTime;
+ import java.util.HashSet;
+ import java.util.Set;
++import java.util.List;
++import java.util.Map;
+ 
+ @Entity
+ @Table(name = "publication")
+@@ -49,6 +52,16 @@ public class Publication {
+     @Column(columnDefinition = "vector(384)")
+     private float[] embedding;
+ 
++    @Column(name = "published", nullable = false)
++    private boolean published = false;
++
++    // Phase 5C: Data Flywheel support
++    @Column(name = "vectorized", nullable = false)
++    private boolean vectorized = false;
++
++    @Column(name = "primary_detected_class", length = 60)
++    private String primaryDetectedClass;
++
+     @CreationTimestamp
+     @Column(name = "createdat", nullable = false, updatable = false)
+     private LocalDateTime createdAt;
+@@ -57,6 +70,10 @@ public class Publication {
+     @Column(name = "updatedat", nullable = false)
+     private LocalDateTime updatedAt;
+ 
++    @JdbcTypeCode(SqlTypes.JSON)
++    @Column(name = "combat_story", columnDefinition = "jsonb")
++    private List<Map<String, Object>> combatStory;
++ 
+     public Publication() {
+     }
+ 
+@@ -155,4 +172,36 @@ public class Publication {
+     public void setUpdatedAt(LocalDateTime updatedAt) {
+         this.updatedAt = updatedAt;
+     }
++
++    public boolean isPublished() {
++        return published;
++    }
++
++    public void setPublished(boolean published) {
++        this.published = published;
++    }
++
++    public boolean isVectorized() {
++        return vectorized;
++    }
++
++    public void setVectorized(boolean vectorized) {
++        this.vectorized = vectorized;
++    }
++
++    public String getPrimaryDetectedClass() {
++        return primaryDetectedClass;
++    }
++
++    public void setPrimaryDetectedClass(String primaryDetectedClass) {
++        this.primaryDetectedClass = primaryDetectedClass;
++    }
++
++    public List<Map<String, Object>> getCombatStory() {
++        return combatStory;
++    }
++
++    public void setCombatStory(List<Map<String, Object>> combatStory) {
++        this.combatStory = combatStory;
++    }
+ }
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/model/entities/PublicationDao.java b/backend/src/main/java/es/udc/bjjapp/backend/model/entities/PublicationDao.java
+index 917a476..4a41ae0 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/model/entities/PublicationDao.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/model/entities/PublicationDao.java
+@@ -9,4 +9,9 @@ public interface PublicationDao extends JpaRepository<Publication, Long>, Custom
+ 
+     Optional<List<Publication>> findByUserId(Long userId);
+ 
++    List<Publication> findByUserIdOrderByCreatedAtDesc(Long userId);
++
++    // Phase 5C: Data Flywheel - find publications pending vectorization
++    List<Publication> findByVectorizedFalseAndStatus(Publication.PublicationStatus status);
++
+ }
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationService.java b/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationService.java
+index e69eea0..59619ce 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationService.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationService.java
+@@ -1,5 +1,6 @@
+ package es.udc.bjjapp.backend.model.services;
+ 
++import es.udc.bjjapp.backend.model.entities.CustomizedPublicationDao;
+ import es.udc.bjjapp.backend.model.entities.Publication;
+ import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
+ import es.udc.bjjapp.backend.model.exceptions.PermissionException;
+@@ -48,4 +49,23 @@ public interface PublicationService {
+          */
+         Publication findPublicationById(Long publicationId) throws InstanceNotFoundException;
+ 
++        /**
++         * Publica una publicación (la hace visible en el feed público).
++         * Solo el propietario puede publicarla y debe estar en estado COMPLETED.
++         */
++        Publication publishPublication(Long userId, Long publicationId)
++                        throws InstanceNotFoundException, PermissionException;
++
++        /**
++         * Returns tags that co-occur with the given keywords and/or selected tags
++         * in COMPLETED publications, ordered by frequency descending.
++         * Already-selected tags are excluded from the result.
++         *
++         * @param keywords  free-text filter (may be null)
++         * @param tagNames  already-selected tags (may be null or empty)
++         * @param limit     maximum number of recommendations (capped internally)
++         */
++        List<CustomizedPublicationDao.TagRecommendation> findRecommendedTags(
++                String keywords, List<String> tagNames, int limit);
++
+ }
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationServiceImpl.java b/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationServiceImpl.java
+index 855e8e0..9893ffb 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationServiceImpl.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/model/services/PublicationServiceImpl.java
+@@ -20,7 +20,7 @@ public class PublicationServiceImpl implements PublicationService {
+     private PublicationDao publicationDao;
+ 
+     @Autowired
+-    private TagDao tagDao;
++    private TagService tagService;
+ 
+     @Autowired
+     private PermissionChecker permissionChecker;
+@@ -118,13 +118,41 @@ public class PublicationServiceImpl implements PublicationService {
+                 .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
+     }
+ 
++    @Override
++    public Publication publishPublication(Long userId, Long publicationId)
++            throws InstanceNotFoundException, PermissionException {
++
++        permissionChecker.checkUser(userId);
++
++        Publication publication = publicationDao.findById(publicationId)
++                .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
++
++        if (!publication.getUser().getId().equals(userId)) {
++            throw new PermissionException();
++        }
++
++        if (publication.getStatus() != Publication.PublicationStatus.COMPLETED) {
++            throw new PermissionException(); // only completed publications can be published
++        }
++
++        publication.setPublished(!publication.isPublished()); // toggle
++        return publication;
++    }
++
++    @Override
++    @Transactional(readOnly = true)
++    public List<CustomizedPublicationDao.TagRecommendation> findRecommendedTags(
++            String keywords, List<String> tagNames, int limit) {
++        return publicationDao.findRecommendedTags(keywords, tagNames, null, limit);
++    }
++
+     // ────────────────────────────────────────────────────────────────────────────────
+     // Helpers
+     // ────────────────────────────────────────────────────────────────────────────────
+ 
+     /**
+-     * Resuelve los tagNames: para cada nombre, reutiliza el Tag existente en la DB
+-     * o crea uno nuevo (gracias al CascadeType.PERSIST en Publication.tags).
++     * Resolves tag names via TagService (normalize → dedup → create if new)
++     * and assigns them to the publication, replacing any previous tags.
+      */
+     private void assignTags(Publication publication, List<String> tagNames) {
+         if (tagNames == null || tagNames.isEmpty())
+@@ -132,10 +160,11 @@ public class PublicationServiceImpl implements PublicationService {
+ 
+         Set<Tag> tags = new HashSet<>();
+         for (String name : tagNames) {
+-            // findByName para no generar duplicados en la tabla tag
+-            Tag tag = tagDao.findByName(name.trim().toLowerCase())
+-                    .orElseGet(() -> new Tag(name.trim().toLowerCase()));
+-            tags.add(tag);
++            try {
++                tags.add(tagService.resolveOrCreate(name));
++            } catch (IllegalArgumentException ignored) {
++                // skip blank/invalid names
++            }
+         }
+         publication.setTags(tags);
+     }
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/rest/common/JwtFilter.java b/backend/src/main/java/es/udc/bjjapp/backend/rest/common/JwtFilter.java
+index efed52d..e674b8e 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/rest/common/JwtFilter.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/rest/common/JwtFilter.java
+@@ -10,6 +10,8 @@ import jakarta.servlet.http.HttpServletRequest;
+ import jakarta.servlet.http.HttpServletResponse;
+ 
+ import jakarta.servlet.http.HttpFilter;
++import org.slf4j.Logger;
++import org.slf4j.LoggerFactory;
+ import org.springframework.http.HttpHeaders;
+ import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+ import org.springframework.security.core.GrantedAuthority;
+@@ -18,6 +20,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
+ 
+ public class JwtFilter extends HttpFilter {
+ 
++	private static final Logger logger = LoggerFactory.getLogger(JwtFilter.class);
++
+ 	private JwtGenerator jwtGenerator;
+ 
+ 	public JwtFilter(JwtGenerator jwtGenerator) {
+@@ -30,8 +34,18 @@ public class JwtFilter extends HttpFilter {
+ 	protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+ 			throws ServletException, IOException {
+ 
++		// Webhook endpoint uses its own X-Webhook-Secret authentication — skip JWT entirely
++		if ("/api/v1/analysis/webhook".equals(request.getRequestURI())) {
++			filterChain.doFilter(request, response);
++			return;
++		}
++
+ 		String authHeaderValue = request.getHeader(HttpHeaders.AUTHORIZATION);
+ 
++		logger.info("[JwtFilter] {} {} — Authorization: {}",
++				request.getMethod(), request.getRequestURI(),
++				authHeaderValue != null ? authHeaderValue.substring(0, Math.min(30, authHeaderValue.length())) + "..." : "MISSING");
++
+ 		if (authHeaderValue == null || !authHeaderValue.startsWith("Bearer ")) {
+ 			filterChain.doFilter(request, response);
+ 			return;
+@@ -45,24 +59,26 @@ public class JwtFilter extends HttpFilter {
+ 			request.setAttribute("serviceToken", serviceToken);
+ 			request.setAttribute("userId", jwtInfo.getUserId());
+ 
+-			configureSecurityContext(jwtInfo.getRole());
++			configureSecurityContext(jwtInfo.getUserId(), jwtInfo.getRole());
+ 
+ 		} catch (Exception e) {
+-			// Do nothing, just continue. Security context will be empty.
++			logger.warn("[JwtFilter] Token validation failed: {}", e.getMessage());
+ 		}
+ 
+ 		filterChain.doFilter(request, response);
+ 
+ 	}
+ 
+-	private void configureSecurityContext(String role) {
++	private void configureSecurityContext(Long userId, String role) {
+ 
+ 		Set<GrantedAuthority> authorities = new HashSet<>();
++		// Store the role as-is (e.g. "USER") — SecurityConfig uses hasAuthority("USER")
++		authorities.add(new SimpleGrantedAuthority(role));
+ 
+-		authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
++		logger.info("[JwtFilter] userId={} authorities={}", userId, authorities);
+ 
+ 		SecurityContextHolder.getContext().setAuthentication(
+-				new UsernamePasswordAuthenticationToken(null, null, authorities));
++				new UsernamePasswordAuthenticationToken(userId, null, authorities));
+ 
+ 	}
+ 
+diff --git a/backend/src/main/java/es/udc/bjjapp/backend/rest/common/SecurityConfig.java b/backend/src/main/java/es/udc/bjjapp/backend/rest/common/SecurityConfig.java
+index 35b7843..e8e53d6 100644
+--- a/backend/src/main/java/es/udc/bjjapp/backend/rest/common/SecurityConfig.java
++++ b/backend/src/main/java/es/udc/bjjapp/backend/rest/common/SecurityConfig.java
+@@ -32,11 +32,36 @@ public class SecurityConfig {
+ 						(sessionManagement) -> sessionManagement.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+ 				.addFilterBefore(new JwtFilter(jwtGenerator), UsernamePasswordAuthenticationFilter.class)
+ 				.authorizeHttpRequests((authorize) -> authorize
++						// Webhook has no JWT — called by internal Python microservice (FIRST rule)
++						.requestMatchers(HttpMethod.POST, "/api/v1/analysis/webhook").permitAll()
+ 						.requestMatchers(HttpMethod.POST, "/users/signUp").permitAll()
+ 						.requestMatchers(HttpMethod.POST, "/users/login").permitAll()
+ 						.requestMatchers(HttpMethod.POST, "/users/loginFromServiceToken").permitAll()
+-						.requestMatchers(HttpMethod.PUT, "/users/*").hasRole("USER")
+-						.requestMatchers(HttpMethod.POST, "/users/*/changePassword").hasRole("USER")
++						.requestMatchers(HttpMethod.PUT, "/users/*").hasAuthority("USER")
++						.requestMatchers(HttpMethod.POST, "/users/*/changePassword").hasAuthority("USER")
++						// Publications API — public read, authenticated write
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/mine").hasAuthority("USER")
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications").permitAll()
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/*").permitAll()
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/*/video").permitAll()
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/*/story").permitAll()
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/*/annotations").permitAll()
++						.requestMatchers(HttpMethod.POST, "/api/v1/publications").hasAuthority("USER")
++						.requestMatchers("/api/v1/publications/upload").authenticated()
++						.requestMatchers(HttpMethod.PATCH, "/api/v1/publications/*").hasAuthority("USER")
++						.requestMatchers(HttpMethod.POST, "/api/v1/publications/*/publish").hasAuthority("USER")
++						.requestMatchers(HttpMethod.DELETE, "/api/v1/publications/*").hasAuthority("USER")
++						// Tag vocabulary and recommendations — public read
++						.requestMatchers(HttpMethod.GET, "/api/v1/tags").permitAll()
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/recommended-tags").permitAll()
++						// Phase 5C: Internal API for Data Flywheel
++						// No JWT required — Python validates X-Internal-Secret header
++						.requestMatchers(HttpMethod.GET, "/api/v1/publications/vectorization-pending").permitAll()
++						.requestMatchers(HttpMethod.PATCH, "/api/v1/publications/*/vectorized").permitAll()
++						// Triggering an analysis requires an authenticated user
++						.requestMatchers(HttpMethod.POST, "/api/v1/analysis/*/start").hasAuthority("USER")
++						// Health check endpoint (used by test-e2e.sh)
++						.requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
+ 						// Swagger / OpenAPI — acceso público
+ 						.requestMatchers("/swagger-ui/**", "/swagger-ui.html",
+ 								"/v3/api-docs/**", "/v3/api-docs")
+@@ -57,7 +82,7 @@ public class SecurityConfig {
+ 		config.setAllowCredentials(true);
+ 		config.setAllowedOriginPatterns(Arrays.asList("*"));
+ 		config.addAllowedHeader("*");
+-		config.addAllowedMethod("*");
++		config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+ 
+ 		source.registerCorsConfiguration("/**", config);
+ 
+diff --git a/backend/src/main/resources/application.yml b/backend/src/main/resources/application.yml
+index 07ed07a..e805798 100644
+--- a/backend/src/main/resources/application.yml
++++ b/backend/src/main/resources/application.yml
+@@ -4,6 +4,11 @@ logging:
+       hibernate:
+         SQL: debug
+ spring:
++  servlet:
++    multipart:
++      enabled: true
++      max-file-size: 500MB
++      max-request-size: 500MB
+   datasource:
+     url: @dataSource.url@
+     username: @dataSource.user@
+@@ -29,3 +34,10 @@ project:
+   jwt:
+     signKey: W27sJe29ATI7dR3juV5lWkT9WgS2C8RT
+     expirationMinutes: 1440
++  ai-service:
++    url: ${AI_SERVICE_URL:http://host.docker.internal:8081}
++    callback-url: ${AI_CALLBACK_URL:http://localhost:8080/api/v1/analysis/webhook}
++    webhook-secret: ${AI_WEBHOOK_SECRET:dev-secret-change-in-prod}
++    internal-secret: ${AI_INTERNAL_SECRET:dev-internal-secret-change-in-prod}
++  storage:
++    videos-dir: ${VIDEOS_STORAGE_DIR:/tmp/storage/videos}
+diff --git a/backend/src/sql/1-PostgresCreateTables.sql b/backend/src/sql/1-PostgresCreateTables.sql
+index b6f4bfa..560f0da 100644
+--- a/backend/src/sql/1-PostgresCreateTables.sql
++++ b/backend/src/sql/1-PostgresCreateTables.sql
+@@ -31,6 +31,10 @@ CREATE TABLE Publication (
+     description TEXT NOT NULL,
+     videourl VARCHAR(255) NOT NULL,
+     status VARCHAR(20) NOT NULL,
++    published BOOLEAN NOT NULL DEFAULT FALSE,
++    vectorized BOOLEAN NOT NULL DEFAULT FALSE,
++    primary_detected_class VARCHAR(60),
++    combat_story JSONB,
+     userid BIGINT NOT NULL,
+     createdat TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+     updatedat TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+@@ -53,3 +57,39 @@ CREATE INDEX UserIndexByUserName ON Users (username);
+ CREATE INDEX PublicationIndexByUserId ON Publication (userid);
+ -- HNSW index for semantic search (cosine similarity)
+ CREATE INDEX PublicationEmbeddingIndex ON Publication USING hnsw (embedding vector_cosine_ops);
++
++-- 7. Knowledge base chunks for RAG
++CREATE TABLE knowledge_chunk (
++    id BIGINT GENERATED ALWAYS AS IDENTITY,
++    content TEXT NOT NULL,
++    category VARCHAR(60) NOT NULL,
++    embedding vector(384),
++    CONSTRAINT KnowledgeChunkPK PRIMARY KEY (id)
++);
++
++-- HNSW index for semantic search within a category
++CREATE INDEX KnowledgeChunkEmbeddingIndex ON knowledge_chunk USING hnsw (embedding vector_cosine_ops);
++-- B-tree index for the hard pre-filter by category (applied before vector arithmetic)
++CREATE INDEX KnowledgeChunkCategoryIndex ON knowledge_chunk (category);
++
++-- 8. Annotation table for LLM-generated biomechanical feedback (Phase 4)
++CREATE TABLE annotation (
++    id BIGINT GENERATED ALWAYS AS IDENTITY,
++    publicationid BIGINT NOT NULL,
++    frameindex INT NOT NULL,
++    timestampseconds DOUBLE PRECISION NOT NULL,
++    detectedclass VARCHAR(60) NOT NULL,
++    confidence DOUBLE PRECISION,
++    jointangles JSONB,
++    feedback TEXT NOT NULL,
++    suggestedtags JSONB,
++    playerrole VARCHAR(30),
++    createdat TIMESTAMPTZ NOT NULL DEFAULT NOW(),
++    CONSTRAINT AnnotationPK PRIMARY KEY (id),
++    CONSTRAINT AnnotationPublicationFK FOREIGN KEY (publicationid) REFERENCES Publication(id) ON DELETE CASCADE,
++    CONSTRAINT AnnotationUniqueFramePerPublication UNIQUE (publicationid, frameindex)
++);
++
++-- Composite index for querying and ordering by frame within a publication
++-- (The UNIQUE constraint also serves as an index, but explicit index optimizes queries)
++CREATE INDEX AnnotationIndexByPublicationFrame ON annotation (publicationid, frameindex);
+diff --git a/backend/src/sql/2-PostgresCreateData.sql b/backend/src/sql/2-PostgresCreateData.sql
+index 084e0ae..da8ebe9 100644
+--- a/backend/src/sql/2-PostgresCreateData.sql
++++ b/backend/src/sql/2-PostgresCreateData.sql
+@@ -55,185 +55,10 @@ INSERT INTO tag (name) VALUES
+ ON CONFLICT (name) DO NOTHING;
+ 
+ -- ┌──────────────────────────────────────────────────────────────────────────┐
+--- │  3. PUBLICATIONS                                                        │
+--- │  To add a new video: append a row to publication_data below.            │
+--- │  Status: 'COMPLETED' (visible) | 'PROCESSING' | 'UPLOADED' | 'ERROR'   │
++-- │  3. RESET IDENTITY SEQUENCES                                            │
++-- │  OVERRIDING SYSTEM VALUE does not advance sequences — reset them so     │
++-- │  the next API-created row gets a non-conflicting auto-generated ID.     │
+ -- └──────────────────────────────────────────────────────────────────────────┘
+-
+--- Clean previous demo publications (keeps other users untouched)
+-DELETE FROM publication
+-WHERE userid = (SELECT id FROM users WHERE username = 'demo_coach');
+-
+-WITH publication_data (
+-    id, title, description, videourl, status, createdat
+-) AS (
+-    VALUES
+-        -- ── Leg Locks ────────────────────────────────────────────────────
+-        (1,  'Craig Jones Inside Heel Hook',
+-             'Mecánicas del inside heel hook entrando desde la posición de saddle (4/11).',
+-             'https://www.youtube.com/embed/5U_wzWk8N7s',
+-             'COMPLETED', '2026-03-10T10:00:00Z'::timestamptz),
+-
+-        (2,  'Gordon Ryan Outside Heel Hook',
+-             'Detalles de Gordon Ryan para finalizar el outside heel hook desde ashi garami estándar.',
+-             'https://www.youtube.com/embed/8b51d7c3-jY',
+-             'COMPLETED', '2026-03-09T11:00:00Z'::timestamptz),
+-
+-        (3,  'Mikey Musumeci Aoki Lock',
+-             'Transición de straight ankle lock a Aoki lock demostrada por Mikey.',
+-             'https://www.youtube.com/embed/7VdG0pB-ZQA',
+-             'COMPLETED', '2026-03-08T12:00:00Z'::timestamptz),
+-
+-        -- ── Arm Locks ────────────────────────────────────────────────────
+-        (4,  'Mica Galvao Flying Armbar',
+-             'Entrada explosiva a flying armbar desde los agarres de pie.',
+-             'https://www.youtube.com/embed/3A-3zG_kOQs',
+-             'COMPLETED', '2026-03-07T13:00:00Z'::timestamptz),
+-
+-        (5,  'Roger Gracie Mounted Armbar',
+-             'Armbar clásica desde la montada con control de muñeca y cadera.',
+-             'https://www.youtube.com/embed/9oF_G4Q9gZc',
+-             'COMPLETED', '2026-03-06T14:00:00Z'::timestamptz),
+-
+-        (6,  'Ffion Davies Armbar from Guard',
+-             'Armbar desde guardia cerrada con detalles de agarre y ángulo.',
+-             'https://www.youtube.com/embed/4_Q_E9yX_Hw',
+-             'PROCESSING', '2026-03-05T15:00:00Z'::timestamptz),
+-
+-        -- ── Chokes ───────────────────────────────────────────────────────
+-        (7,  'Gordon Ryan Rear Naked Choke',
+-             'Cómo esconder la mano de estrangulación y asegurar los ganchos en la espalda.',
+-             'https://www.youtube.com/embed/2_X_X3B-oA8',
+-             'COMPLETED', '2026-03-04T16:00:00Z'::timestamptz),
+-
+-        (8,  'Roger Gracie Cross Collar Choke',
+-             'El estrangulamiento clásico de cross collar desde la montada.',
+-             'https://www.youtube.com/embed/5_R_G4m3_Tc',
+-             'COMPLETED', '2026-03-03T17:00:00Z'::timestamptz),
+-
+-        (9,  'Marcelo Garcia High Elbow Guillotine',
+-             'La famosa Marcelotine. Detalles del codo alto para evitar la defensa.',
+-             'https://www.youtube.com/embed/1_L_P9rJ8vI',
+-             'COMPLETED', '2026-03-02T18:00:00Z'::timestamptz),
+-
+-        -- ── Sweeps ───────────────────────────────────────────────────────
+-        (10, 'Marcelo Garcia Butterfly Sweep',
+-             'Elevación usando el gancho de mariposa y control de brazo y cabeza.',
+-             'https://www.youtube.com/embed/6_W_Q2tZ_Ek',
+-             'COMPLETED', '2026-03-01T19:00:00Z'::timestamptz),
+-
+-        (11, 'Lucas Leite Coyote Half Guard',
+-             'Uso del underhook profundo y torque de rodilla desde media guardia.',
+-             'https://www.youtube.com/embed/8_X_V3nB_Mc',
+-             'COMPLETED', '2026-02-28T20:00:00Z'::timestamptz),
+-
+-        (12, 'John Danaher Ashi Garami Sweep',
+-             'Barrido técnico desde ashi garami con control de talón.',
+-             'https://www.youtube.com/embed/9_Z_C5vM_Hw',
+-             'COMPLETED', '2026-02-27T21:00:00Z'::timestamptz),
+-
+-        -- ── Takedowns ────────────────────────────────────────────────────
+-        (13, 'Jordan Burroughs Double Leg',
+-             'Cambio de nivel (level change) explosivo para el double leg.',
+-             'https://www.youtube.com/embed/0_A_B4nX_Xo',
+-             'COMPLETED', '2026-02-26T22:00:00Z'::timestamptz),
+-
+-        (14, 'Shohei Ono Uchi Mata',
+-             'Desequilibrio y uso del collar grip para un uchi mata demoledor.',
+-             'https://www.youtube.com/embed/2_C_D3mP_Zq',
+-             'COMPLETED', '2026-02-25T23:00:00Z'::timestamptz),
+-
+-        (15, 'Gordon Ryan Body Lock Takedown',
+-             'Derribo con body lock desde el clinch controlando las caderas.',
+-             'https://www.youtube.com/embed/1_F_R6tK_Po',
+-             'COMPLETED', '2026-02-24T10:00:00Z'::timestamptz),
+-
+-        -- ── Guard Passes ─────────────────────────────────────────────────
+-        (16, 'Lucas Lepri Knee Cut Pass',
+-             'Pase de presión usando la rodilla cruzada y ganando el underhook vital.',
+-             'https://www.youtube.com/embed/3_E_F7oH_Rn',
+-             'COMPLETED', '2026-02-23T11:00:00Z'::timestamptz),
+-
+-        (17, 'Gordon Ryan Bodylock Pass',
+-             'Inmovilización de caderas y pase en trípode desde el body lock.',
+-             'https://www.youtube.com/embed/4_G_H8pI_Sq',
+-             'COMPLETED', '2026-02-22T12:00:00Z'::timestamptz),
+-
+-        (18, 'Leandro Lo Toreando Pass',
+-             'Pase suelto (loose passing) de lado a lado desgastando los agarres de piernas.',
+-             'https://www.youtube.com/embed/5_I_J9qK_Tu',
+-             'COMPLETED', '2026-02-21T13:00:00Z'::timestamptz)
+-)
+-INSERT INTO publication (id, title, description, videourl, status, userid, createdat, updatedat)
+-OVERRIDING SYSTEM VALUE
+-SELECT
+-    d.id,
+-    d.title,
+-    d.description,
+-    d.videourl,
+-    d.status,
+-    u.id,
+-    d.createdat,
+-    d.createdat
+-FROM publication_data d
+-CROSS JOIN users u
+-WHERE u.username = 'demo_coach'
+-ON CONFLICT (id) DO UPDATE
+-SET title       = EXCLUDED.title,
+-    description = EXCLUDED.description,
+-    videourl    = EXCLUDED.videourl,
+-    status      = EXCLUDED.status,
+-    userid      = EXCLUDED.userid,
+-    createdat   = EXCLUDED.createdat,
+-    updatedat   = EXCLUDED.updatedat;
+-
+--- ┌──────────────────────────────────────────────────────────────────────────┐
+--- │  4. PUBLICATION ↔ TAG LINKS                                             │
+--- │  To tag a new video: append (publicationid, tagname) rows below.        │
+--- └──────────────────────────────────────────────────────────────────────────┘
+-WITH tag_links (publicationid, tagname) AS (
+-    VALUES
+-        -- Pub 1: Craig Jones Inside Heel Hook
+-        (1, 'leg_lock'), (1, 'heel_hook'), (1, 'inside_heel_hook'), (1, 'saddle'), (1, 'craig_jones'), (1, 'nogi'),
+-        -- Pub 2: Gordon Ryan Outside Heel Hook
+-        (2, 'leg_lock'), (2, 'heel_hook'), (2, 'outside_heel_hook'), (2, 'ashi_garami'), (2, 'gordon_ryan'), (2, 'nogi'),
+-        -- Pub 3: Mikey Musumeci Aoki Lock
+-        (3, 'leg_lock'), (3, 'foot_lock'), (3, 'aoki_lock'), (3, 'mikey_musumeci'), (3, 'gi'),
+-        -- Pub 4: Mica Galvao Flying Armbar
+-        (4, 'arm_lock'), (4, 'armbar'), (4, 'flying_armbar'), (4, 'mica_galvao'), (4, 'nogi'), (4, 'standing'),
+-        -- Pub 5: Roger Gracie Mounted Armbar
+-        (5, 'arm_lock'), (5, 'armbar'), (5, 'mount'), (5, 'roger_gracie'), (5, 'gi'),
+-        -- Pub 6: Ffion Davies Armbar from Guard (PROCESSING — no visible en búsquedas)
+-        (6, 'arm_lock'), (6, 'armbar'), (6, 'guard'), (6, 'ffion_davies'), (6, 'gi'),
+-        -- Pub 7: Gordon Ryan Rear Naked Choke
+-        (7, 'choke'), (7, 'rnc'), (7, 'back_control'), (7, 'hooks'), (7, 'gordon_ryan'), (7, 'nogi'),
+-        -- Pub 8: Roger Gracie Cross Collar Choke
+-        (8, 'choke'), (8, 'cross_collar'), (8, 'lapel_choke'), (8, 'mount'), (8, 'roger_gracie'), (8, 'gi'),
+-        -- Pub 9: Marcelo Garcia High Elbow Guillotine
+-        (9, 'choke'), (9, 'guillotine'), (9, 'high_elbow'), (9, 'marcelo_garcia'), (9, 'nogi'),
+-        -- Pub 10: Marcelo Garcia Butterfly Sweep
+-        (10, 'sweep'), (10, 'butterfly_sweep'), (10, 'butterfly_guard'), (10, 'butterfly_hook'), (10, 'marcelo_garcia'), (10, 'nogi'),
+-        -- Pub 11: Lucas Leite Coyote Half Guard
+-        (11, 'sweep'), (11, 'half_guard'), (11, 'coyote_sweep'), (11, 'underhook'), (11, 'lucas_leite'), (11, 'gi'),
+-        -- Pub 12: John Danaher Ashi Garami Sweep
+-        (12, 'sweep'), (12, 'ashi_garami'), (12, 'leg_lock'), (12, 'danaher'), (12, 'nogi'),
+-        -- Pub 13: Jordan Burroughs Double Leg
+-        (13, 'takedown'), (13, 'wrestling'), (13, 'double_leg'), (13, 'level_change'), (13, 'penetration_step'), (13, 'jordan_burroughs'), (13, 'nogi'), (13, 'standing'),
+-        -- Pub 14: Shohei Ono Uchi Mata
+-        (14, 'takedown'), (14, 'judo'), (14, 'uchi_mata'), (14, 'collar_grip'), (14, 'shohei_ono'), (14, 'gi'), (14, 'standing'),
+-        -- Pub 15: Gordon Ryan Body Lock Takedown
+-        (15, 'takedown'), (15, 'body_lock'), (15, 'wrestling'), (15, 'gordon_ryan'), (15, 'nogi'), (15, 'standing'),
+-        -- Pub 16: Lucas Lepri Knee Cut Pass
+-        (16, 'guard_pass'), (16, 'pressure_passing'), (16, 'knee_cut'), (16, 'underhook'), (16, 'lucas_lepri'), (16, 'gi'),
+-        -- Pub 17: Gordon Ryan Bodylock Pass
+-        (17, 'guard_pass'), (17, 'pressure_passing'), (17, 'body_lock'), (17, 'tripod'), (17, 'gordon_ryan'), (17, 'nogi'),
+-        -- Pub 18: Leandro Lo Toreando Pass
+-        (18, 'guard_pass'), (18, 'loose_passing'), (18, 'toreando'), (18, 'side_to_side'), (18, 'leandro_lo'), (18, 'gi')
+-)
+-INSERT INTO publicationtag (publicationid, tagid)
+-SELECT
+-    l.publicationid,
+-    t.id
+-FROM tag_links l
+-JOIN tag t ON t.name = l.tagname
+-ON CONFLICT DO NOTHING;
++SELECT setval(pg_get_serial_sequence('users',       'id'), COALESCE(MAX(id), 1)) FROM users;
++SELECT setval(pg_get_serial_sequence('tag',         'id'), COALESCE(MAX(id), 1)) FROM tag;
++SELECT setval(pg_get_serial_sequence('publication', 'id'), COALESCE(MAX(id), 1)) FROM publication;
+diff --git a/backend/src/test/java/es/udc/bjjapp/backend/test/model/services/UserServiceTest.java b/backend/src/test/java/es/udc/bjjapp/backend/test/model/services/UserServiceTest.java
+index 3b3b317..a895088 100644
+--- a/backend/src/test/java/es/udc/bjjapp/backend/test/model/services/UserServiceTest.java
++++ b/backend/src/test/java/es/udc/bjjapp/backend/test/model/services/UserServiceTest.java
+@@ -28,7 +28,8 @@ class UserServiceTest {
+ 
+ 	@Container
+ 	@ServiceConnection
+-	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
++	static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("pgvector/pgvector:pg16")
++			.withInitScript("init-pgvector.sql");
+ 
+ 	private final Long NON_EXISTENT_ID = Long.valueOf(-1);
+ 
+diff --git a/backend/src/test/resources/application-test.yml b/backend/src/test/resources/application-test.yml
+index d6c2cf2..0323257 100644
+--- a/backend/src/test/resources/application-test.yml
++++ b/backend/src/test/resources/application-test.yml
+@@ -1,5 +1,12 @@
+ spring:
++  sql:
++    init:
++      # Run init-pgvector.sql BEFORE Hibernate DDL so "vector" type is available
++      mode: always
++      schema-locations: classpath:init-pgvector.sql
+   jpa:
++    # Defer Hibernate DDL until after spring.sql.init has run
++    defer-datasource-initialization: true
+     hibernate:
+       ddl-auto: create-drop
+       naming:
+diff --git a/docker-compose.yml b/docker-compose.yml
+index 16bcef1..43e7236 100644
+--- a/docker-compose.yml
++++ b/docker-compose.yml
+@@ -6,12 +6,10 @@ services:
+       POSTGRES_DB: bjjapp
+       POSTGRES_USER: bjj
+       POSTGRES_PASSWORD: bjj
+-    ports:
+-      - "5432:5432"
+     volumes:
+       - postgres_data:/var/lib/postgresql/data
+-      - ./backend/src/sql/1-MySQLCreateTables.sql:/docker-entrypoint-initdb.d/1-create-tables.sql:ro
+-      - ./backend/src/sql/2-MySQLCreateData.sql:/docker-entrypoint-initdb.d/2-seed-data.sql:ro
++      - ./backend/src/sql/1-PostgresCreateTables.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
++      - ./backend/src/sql/2-PostgresCreateData.sql:/docker-entrypoint-initdb.d/2-seed.sql:ro
+     healthcheck:
+       test: ["CMD-SHELL", "pg_isready -U bjj -d bjjapp"]
+       interval: 10s
+@@ -23,22 +21,35 @@ services:
+     restart: unless-stopped
+     ports:
+       - "8080:8080"
++    extra_hosts:
++      - "host.docker.internal:host-gateway"
+     environment:
+       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/bjjapp
+       SPRING_DATASOURCE_USERNAME: bjj
+       SPRING_DATASOURCE_PASSWORD: bjj
+       SPRING_JPA_HIBERNATE_DDL_AUTO: none
++      AI_WEBHOOK_SECRET: ${WEBHOOK_SECRET:-dev-secret-change-in-prod}
++      AI_INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-internal-secret-change-in-prod}
++      VIDEOS_STORAGE_DIR: /app/videos
++      # Working parity mode from run_bjj_stack.sh:
++      # backend runs in Docker, ai-service wrapper runs locally on the host (port 8081)
++      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://host.docker.internal:8081}
++      # Callback consumed by the local ai-service process running on the host
++      AI_CALLBACK_URL: ${AI_CALLBACK_URL:-http://localhost:8080/api/v1/analysis/webhook}
++    volumes:
++      - ${HOST_VIDEOS_DIR:-/tmp/storage/videos}:/app/videos
+     depends_on:
+       postgres:
+         condition: service_healthy
+ 
+   frontend:
+-    build: ./frontend
++    build:
++      context: ./frontend
++      args:
++        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
+     restart: unless-stopped
+     ports:
+       - "3000:3000"
+-    environment:
+-      NEXT_PUBLIC_API_URL: http://localhost:8080
+     depends_on:
+       - backend
+ 
+diff --git a/frontend/Dockerfile b/frontend/Dockerfile
+index 5a69913..2159036 100644
+--- a/frontend/Dockerfile
++++ b/frontend/Dockerfile
+@@ -1,26 +1,29 @@
+-# ---- Dependencies stage ----
+-FROM node:22-alpine AS deps
++# ── Stage 1: deps — instala node_modules (shared por build y dev) ────────────
++FROM node:20-alpine AS deps
+ WORKDIR /app
+-COPY package.json package-lock.json ./
++COPY package.json package-lock.json* ./
+ RUN npm ci
+ 
+-# ---- Build stage ----
+-FROM node:22-alpine AS builder
++# ── Stage 2: builder — produce el bundle de producción ───────────────────────
++FROM node:20-alpine AS builder
+ WORKDIR /app
+ COPY --from=deps /app/node_modules ./node_modules
+ COPY . .
+-ENV NEXT_TELEMETRY_DISABLED=1
++# NEXT_PUBLIC_* se bake en el bundle en build-time
++ARG NEXT_PUBLIC_API_URL=http://localhost:8080
++ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ RUN npm run build
+ 
+-# ---- Runtime stage ----
+-FROM node:22-alpine AS runner
++# ── Stage 3: runner — imagen mínima con output standalone ────────────────────
++FROM node:20-alpine AS runner
+ WORKDIR /app
+ ENV NODE_ENV=production
+-ENV NEXT_TELEMETRY_DISABLED=1
+-RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
+-COPY --from=builder /app/.next/standalone ./
+-COPY --from=builder /app/.next/static ./.next/static
++RUN addgroup --system --gid 1001 nodejs \
++ && adduser  --system --uid 1001 nextjs
+ COPY --from=builder /app/public ./public
++COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
++COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+ USER nextjs
+ EXPOSE 3000
++ENV PORT=3000
+ CMD ["node", "server.js"]
+diff --git a/frontend/src/app/(main)/page.tsx b/frontend/src/app/(main)/page.tsx
+index 50be1eb..8ca9ee4 100644
+--- a/frontend/src/app/(main)/page.tsx
++++ b/frontend/src/app/(main)/page.tsx
+@@ -1,413 +1,441 @@
+ "use client";
+ 
++import React, { useEffect, useState, useCallback } from "react";
+ import { useRouter } from "next/navigation";
+-import { useEffect, useMemo, useState } from "react";
++import { useQuery } from "@tanstack/react-query";
+ import { useAuthStore } from "@/store/authStore";
+-import { Search, Grid, List, LogOut, PlayCircle } from "lucide-react";
+-import { INITIAL_POSTS } from "@/components/feed/seedPosts";
+-import { ProfileModal } from "@/components/profile/ProfileModal";
+-
+-// --- Interfaces (TypeScript Estricto) ---
+-type BeltRank = 'BRANCA' | 'AZUL' | 'ROXA' | 'MARROM' | 'PRETA';
+-
+-type BjjLevel = "white" | "blue" | "purple" | "brown" | "black";
++import { findPublications, getCombatStory, getRecommendedTags } from "@/lib/publicationService";
++import type { PublicationDto, CombatBlock } from "@/lib/types";
++import Link from "next/link";
++
++// ── Belt helpers ─────────────────────────────────────────────
++const BELT_COLOR: Record<string, string> = {
++  WHITE:  "#e5e1e4",
++  BLUE:   "#3b6fd4",
++  PURPLE: "#7e3fa0",
++  BROWN:  "#6b3f1f",
++  BLACK:  "#1a1a1a",
++};
+ 
+-function getLevelFromTags(tags: string[]): BjjLevel {
+-  const t = tags.join(" ").toLowerCase();
+-  if (t.includes("heel_hook") || t.includes("leg_lock")) return "brown";
+-  if (t.includes("flying_armbar") || t.includes("mastery")) return "black";
+-  if (t.includes("joint_lock") || t.includes("arm_lock")) return "purple";
+-  if (t.includes("guard_pass") || t.includes("sweep") || t.includes("choke")) return "blue";
+-  if (t.includes("fundamentals")) return "white";
+-  return "white";
++// ── Status badge ─────────────────────────────────────────────
++function StatusBadge({ status }: { status: string }) {
++  const map: Record<string, { label: string; color: string; bg: string }> = {
++    UPLOADED:   { label: "Uploaded",   color: "#87948c", bg: "rgba(135,148,140,0.12)" },
++    PROCESSING: { label: "Analyzing",  color: "#ffb95d", bg: "rgba(255,185,93,0.12)" },
++    COMPLETED:  { label: "Analyzed",   color: "#68dbae", bg: "rgba(104,219,174,0.12)" },
++    ERROR:      { label: "Error",      color: "#ffb4ab", bg: "rgba(255,180,171,0.12)" },
++  };
++  const s = map[status] ?? map.UPLOADED;
++  return (
++    <span style={{
++      fontSize: "0.5625rem",
++      fontFamily: "'Manrope', sans-serif",
++      fontWeight: 700,
++      textTransform: "uppercase",
++      letterSpacing: "0.1em",
++      color: s.color,
++      background: s.bg,
++      padding: "0.2rem 0.5rem",
++      borderRadius: 2,
++    }}>
++      {status === "PROCESSING" && (
++        <span className="material-symbols-outlined" style={{ fontSize: 10, verticalAlign: "middle", marginRight: 2, animation: "spin 1s linear infinite" }}>autorenew</span>
++      )}
++      {s.label}
++    </span>
++  );
+ }
+ 
+-function bjjLevelToRank(level: BjjLevel): BeltRank {
+-  switch (level) {
+-    case "white": return 'BRANCA';
+-    case "blue": return 'AZUL';
+-    case "purple": return 'ROXA';
+-    case "brown": return 'MARROM';
+-    case "black": return 'PRETA';
+-    default: return 'BRANCA';
++// ── MiniTimeline ──────────────────────────────────────────
++const MINI_COLORS: Record<string, string> = {
++  side_control: "#2563eb", mount: "#1d4ed8", back: "#1e40af",
++  closed_guard: "#3b82f6", open_guard: "#60a5fa", half_guard: "#3b82f6",
++  kimura: "#dc2626", armbar: "#b91c1c", rear_naked_choke: "#dc2626",
++  triangle_choke: "#ef4444", heel_hook: "#991b1b",
++  "guard pass": "#ea580c", takedown: "#d97706", sweep: "#f59e0b",
++  scramble: "#6b7280",
++};
++function miniColor(label: string): string {
++  const key = label.toLowerCase();
++  for (const k of Object.keys(MINI_COLORS)) {
++    if (key.includes(k)) return MINI_COLORS[k];
+   }
++  return "#4b5563";
+ }
+ 
+-interface VideoPost {
+-  id: string;
+-  title: string;
+-  author: string;
+-  thumbnail: string;
+-  duration: string;
+-  beltTag: BeltRank;
+-  tags: string[];
+-}
++function MiniTimeline({ pubId }: { pubId: number }) {
++  const { data: story } = useQuery<CombatBlock[]>({
++    queryKey: ["story", pubId],
++    queryFn: () => getCombatStory(pubId),
++  });
++
++  if (!story || story.length === 0) return null;
+ 
+-interface Suggestion {
+-  tag: string;
+-  count: number;
++  const lastB = story[story.length - 1];
++  const total = lastB ? (lastB.end ?? ((lastB.start_timestamp ?? 0) + lastB.duration)) : 1;
++  return (
++    <div style={{ display: "flex", height: 5, borderRadius: 2, overflow: "hidden", marginTop: "0.6rem" }}>
++      {story.map((b, i) => (
++        <div
++          key={i}
++          style={{ height: "100%", width: `${(b.duration / total) * 100}%`, background: miniColor(b.technique || b.label) }}
++          title={`${b.technique || b.label} · ${b.duration}s`}
++        />
++      ))}
++    </div>
++  );
+ }
+ 
+-// --- Utilidades de Estilo ---
+-const getBeltColor = (rank: BeltRank): string => {
+-  switch (rank) {
+-    case 'BRANCA': return 'bg-slate-200 text-slate-900 border-slate-300';
+-    case 'AZUL': return 'bg-blue-600 text-white border-blue-500';
+-    case 'ROXA': return 'bg-purple-600 text-white border-purple-500';
+-    case 'MARROM': return 'bg-amber-800 text-white border-amber-700';
+-    case 'PRETA': return 'bg-slate-900 text-slate-200 border-slate-700';
+-    default: return 'bg-slate-800 text-slate-300 border-slate-700';
+-  }
+-};
++// ── Publication card ─────────────────────────────────────────
++function PublicationCard({ pub }: { pub: PublicationDto }) {
++  const router = useRouter();
++  const isYouTube = pub.videoUrl?.includes("youtube") || pub.videoUrl?.includes("youtu.be");
++  const ytId = isYouTube
++    ? pub.videoUrl.match(/(?:v=|youtu\.be\/)([^&?/]+)/)?.[1]
++    : null;
+ 
+-// --- Componentes Atómicos ---
+-const SkeletonCard = () => (
+-  <div className="flex flex-col gap-3 p-3 border border-slate-800/60 rounded-sm bg-slate-900/20 animate-pulse">
+-    <div className="w-full aspect-[16/9] bg-slate-800/50 rounded-sm"></div>
+-    <div className="space-y-2 mt-2">
+-      <div className="h-5 bg-slate-800/50 rounded-sm w-full"></div>
+-      <div className="h-4 bg-slate-800/50 rounded-sm w-2/3"></div>
+-      <div className="flex gap-2 pt-2">
+-        <div className="h-5 w-12 bg-slate-800/50 rounded-sm"></div>
+-        <div className="h-5 w-16 bg-slate-800/50 rounded-sm"></div>
+-      </div>
+-    </div>
+-  </div>
+-);
++  const thumb = ytId
++    ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`
++    : null;
+ 
+-const VideoCard = ({ post }: { post: VideoPost }) => (
+-  <article className="group flex flex-col gap-3 border border-slate-800/40 rounded-sm bg-slate-950/50 hover:bg-slate-900/80 transition-all duration-200 cursor-pointer overflow-hidden pb-3">
+-    {/* Thumbnail Container */}
+-    <div className="relative w-full aspect-[16/9] bg-slate-900 overflow-hidden border-b border-slate-800/60">
+-      <img 
+-        src={post.thumbnail || "https://images.unsplash.com/photo-1564415315949-27bf6cebd3eb?auto=format&fit=crop&q=80&w=600&h=350"} 
+-        alt={post.title} 
+-        className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
+-        loading="lazy"
+-      />
+-      
+-      {/* Duration Badge */}
+-      <div className="absolute bottom-2 right-2 px-1.5 py-0.5 bg-black/80 backdrop-blur-md text-[10px] font-bold text-white rounded-sm tracking-wider">
+-        {post.duration}
++  return (
++    <div
++      style={{ background: "#1b1b1d", borderRadius: 6, overflow: "hidden", cursor: "pointer", transition: "background 0.2s" }}
++      onMouseEnter={e => (e.currentTarget.style.background = "#201f21")}
++      onMouseLeave={e => (e.currentTarget.style.background = "#1b1b1d")}
++      onClick={() => router.push(`/analysis/${pub.id}`)}
++    >
++      {/* Thumbnail */}
++      <div style={{ aspectRatio: "16/9", background: "#0e0e10", position: "relative", overflow: "hidden" }}>
++        {thumb ? (
++          <img src={thumb} alt={pub.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
++        ) : (
++          <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
++            <span className="material-symbols-outlined" style={{ fontSize: 40, color: "#353437" }}>video_library</span>
++          </div>
++        )}
++        {/* Gradient overlay */}
++        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(19,19,21,0.8) 0%, transparent 60%)" }} />
++        {/* Status */}
++        <div style={{ position: "absolute", top: 10, left: 10 }}>
++          <StatusBadge status={pub.status} />
++        </div>
++        {/* Play icon */}
++        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", opacity: 0.85 }}>
++          <span className="material-symbols-outlined icon-filled" style={{ fontSize: 36, color: "#68dbae" }}>play_circle</span>
++        </div>
++        {/* Author */}
++        {pub.authorName && (
++          <div style={{ position: "absolute", bottom: 10, left: 10, display: "flex", alignItems: "center", gap: 6 }}>
++            <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#353437", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid #68dbae", fontSize: "0.6rem", fontWeight: 700, color: "#68dbae" }}>
++              {pub.authorName.charAt(0).toUpperCase()}
++            </div>
++            <span style={{ fontSize: "0.6875rem", fontWeight: 700, color: "#e5e1e4" }}>{pub.authorName}</span>
++          </div>
++        )}
+       </div>
+-      
+-      {/* Overlay Play */}
+-      <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+-        <PlayCircle className="w-12 h-12 text-white/90 drop-shadow-lg" strokeWidth={1.5} />
++
++      {/* Body */}
++      <div style={{ padding: "1rem" }}>
++        <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#e5e1e4", marginBottom: "0.4rem", lineHeight: 1.3 }}>
++          {pub.title}
++        </h3>
++        <p style={{ fontSize: "0.8125rem", color: "#bccac1", lineHeight: 1.5, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", marginBottom: "0.75rem" }}>
++          {pub.description}
++        </p>
++        {/* Tags */}
++        {pub.tags?.length > 0 && (
++          <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
++            {pub.tags.slice(0, 3).map(tag => (
++              <span key={tag} style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#68dbae", background: "rgba(104,219,174,0.1)", border: "1px solid rgba(104,219,174,0.2)", padding: "0.15rem 0.4rem", borderRadius: 2 }}>
++                {tag}
++              </span>
++            ))}
++          </div>
++        )}
++        {/* Primary detected class */}
++        {pub.primaryDetectedClass && (
++          <p style={{ marginTop: "0.5rem", fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#ffb95d" }}>
++            <span className="material-symbols-outlined" style={{ fontSize: 10, verticalAlign: "middle", marginRight: 2 }}>psychology</span>
++            {pub.primaryDetectedClass.replace(/_/g, " ")}
++          </p>
++        )}
++        {/* Mini combat timeline */}
++        {pub.status === "COMPLETED" && <MiniTimeline pubId={pub.id} />}
+       </div>
+     </div>
++  );
++}
+ 
+-    {/* Content */}
+-    <div className="flex flex-col px-3 space-y-1">
+-      <h3 className="text-sm font-semibold text-slate-100 leading-tight line-clamp-2 group-hover:text-amber-400 transition-colors">
+-        {post.title}
+-      </h3>
+-      
+-      <p className="text-xs text-slate-400 font-medium">
+-        Prof. {post.author}
+-      </p>
+-
+-      {/* Tags & Belt */}
+-      <div className="flex flex-wrap items-center gap-2 pt-2">
+-        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm border uppercase tracking-wider leading-none ${getBeltColor(post.beltTag)}`}>
+-          {post.beltTag}
+-        </span>
+-        {post.tags.slice(0, 3).map(tag => (
+-          <span key={tag} className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors">
+-            {tag}
+-          </span>
+-        ))}
++// ── Skeleton card ─────────────────────────────────────────────
++function SkeletonCard() {
++  return (
++    <div style={{ background: "#1b1b1d", borderRadius: 6, overflow: "hidden" }}>
++      <div style={{ aspectRatio: "16/9", background: "#201f21", animation: "pulse 1.5s ease-in-out infinite" }} />
++      <div style={{ padding: "1rem", display: "flex", flexDirection: "column", gap: 8 }}>
++        <div style={{ height: 16, background: "#201f21", borderRadius: 2, width: "70%", animation: "pulse 1.5s ease-in-out infinite" }} />
++        <div style={{ height: 12, background: "#201f21", borderRadius: 2, animation: "pulse 1.5s ease-in-out infinite" }} />
++        <div style={{ height: 12, background: "#201f21", borderRadius: 2, width: "50%", animation: "pulse 1.5s ease-in-out infinite" }} />
+       </div>
+     </div>
+-  </article>
+-);
++  );
++}
+ 
+-// --- Componente Principal ---
++// ── Main page ─────────────────────────────────────────────────
+ export default function HomePage() {
+-  const { user, clearAuth } = useAuthStore();
+   const router = useRouter();
+-  
+-  const [query, setQuery] = useState("");
+-  const [activeFilters, setActiveFilters] = useState<string[]>([]);
+-  const [isLoading, setIsLoading] = useState(true);
+-  const [activeNav, setActiveNav] = useState('explorar');
++  const { user, clearAuth } = useAuthStore();
+   const [mounted, setMounted] = useState(false);
+-  const [showProfileModal, setShowProfileModal] = useState(false);
+-
+-  useEffect(() => {
+-    setMounted(true);
+-    const timer = setTimeout(() => setIsLoading(false), 800);
+-    return () => clearTimeout(timer);
+-  }, []);
++  const [search, setSearch] = useState("");
++  const [debouncedSearch, setDebouncedSearch] = useState("");
++  const [activeTags, setActiveTags] = useState<string[]>([]);
++  const [page, setPage] = useState(0);
+ 
++  useEffect(() => { setMounted(true); }, []);
+   useEffect(() => {
+-    if (mounted && !user) {
+-      router.replace("/login");
+-    }
++    if (mounted && !user) router.replace("/login");
+   }, [mounted, user, router]);
+ 
+-  const videos = useMemo(() => {
+-    return INITIAL_POSTS.map((post) => ({
+-      id: String(post.id),
+-      title: post.title,
+-      description: post.content,
+-      author: post.author,
+-      duration: "10:00",
+-      beltTag: bjjLevelToRank(getLevelFromTags(post.tags)),
+-      tags: post.tags.map((t) => `#${t}`),
+-      thumbnail: post.media?.[0]?.type === "youtube"
+-          ? `https://img.youtube.com/vi/${post.media[0].embedId}/hqdefault.jpg`
+-          : "https://images.unsplash.com/photo-1564415315949-27bf6cebd3eb?auto=format&fit=crop&q=80&w=600&h=350",
+-    }));
+-  }, []);
+-
+-  const filteredVideos = useMemo(() => {
+-    const q = query.trim().toLowerCase();
+-    return videos.filter((v) => {
+-      const textMatch =
+-        !q ||
+-        v.title.toLowerCase().includes(q) ||
+-        v.author.toLowerCase().includes(q) ||
+-        v.description.toLowerCase().includes(q) ||
+-        v.tags.some((tag) => tag.toLowerCase().includes(q));
+-      const tagsMatch = activeFilters.every((f) => v.tags.includes(f));
+-      return textMatch && tagsMatch;
+-    });
+-  }, [videos, query, activeFilters]);
+-
+-  // Convert array of tags to SUGGESTIONS format based on actual filtered posts frequency
+-  const SUGGESTIONS = useMemo(() => {
+-    const tagCounts: Record<string, number> = {};
+-    filteredVideos.forEach((v) => {
+-      v.tags.forEach((t) => {
+-        if (!activeFilters.includes(t)) {
+-          tagCounts[t] = (tagCounts[t] || 0) + 1;
+-        }
+-      });
+-    });
+-
+-    return Object.entries(tagCounts)
+-      .map(([tag, count]) => ({ tag, count }))
+-      .sort((a, b) => b.count - a.count)
+-      .slice(0, 7);
+-  }, [filteredVideos, activeFilters]);
++  // Debounce search
++  useEffect(() => {
++    const t = setTimeout(() => setDebouncedSearch(search), 400);
++    return () => clearTimeout(t);
++  }, [search]);
++
++  const { data, isLoading, isFetching } = useQuery({
++    queryKey: ["publications", debouncedSearch, activeTags, page],
++    queryFn: () => findPublications({
++      keywords: debouncedSearch || undefined,
++      tags: activeTags.length > 0 ? activeTags : undefined,
++      page,
++      size: 12,
++    }),
++    enabled: mounted && !!user,
++    placeholderData: (prev) => prev,
++  });
++
++  const { data: recommendedTags = [] } = useQuery({
++    queryKey: ["recommended-tags", debouncedSearch, activeTags],
++    queryFn: () => getRecommendedTags({
++      keywords: debouncedSearch || undefined,
++      tags: activeTags.length > 0 ? activeTags : undefined,
++      limit: 12,
++    }),
++    enabled: mounted && !!user,
++  });
++
++  const toggleTag = (tag: string) => {
++    setActiveTags(prev =>
++      prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
++    );
++    setPage(0);
++  };
++
++  const handleSignOut = useCallback(() => {
++    clearAuth();
++    localStorage.removeItem("serviceToken");
++    router.replace("/login");
++  }, [clearAuth, router]);
++
++  const beltColor = user?.belt ? BELT_COLOR[user.belt] : "#87948c";
++  const initials = user
++    ? `${user.firstName?.charAt(0) ?? ""}${user.lastName?.charAt(0) ?? ""}`.toUpperCase()
++    : "?";
+ 
+   if (!mounted || !user) return null;
+ 
+   return (
+-    <div className="flex flex-col h-screen bg-slate-950 text-slate-50 font-sans selection:bg-amber-900 selection:text-white overflow-hidden">
+-      
+-      {/* TOP NAVIGATION BAR */}
+-      <header className="flex-shrink-0 h-14 border-b border-slate-800/80 bg-slate-950 flex items-center px-4 md:px-6 z-20">
+-        {/* Logo Area */}
+-        <div className="w-64 flex-shrink-0 flex items-center gap-3">
+-          {/* Contenedor del Logo (Lobo Dorado de Perfil) */}
+-          <div className="relative w-11 h-11 flex items-center justify-center flex-shrink-0">
+-            <img 
+-              src="/imagen.png" 
+-              alt="Vanguard BJJ Logo" 
+-              className="w-full h-full object-contain drop-shadow-[0_0_8px_rgba(234,179,8,0.25)]" 
+-            />
+-          </div>
+-          
+-          <div className="flex flex-col justify-center mt-0.5">
+-            <h1 className="font-bold text-sm tracking-widest uppercase text-slate-100 leading-none mb-1.5">
+-              Vanguard <span className="text-yellow-500">BJJ</span>
+-            </h1>
+-            <span className="text-[9px] font-bold text-slate-500 uppercase tracking-[0.2em] leading-none">
+-              Wolf Pack Project
+-            </span>
++    <div style={{ background: "#131315", minHeight: "100vh", color: "#e5e1e4" }}>
++      {/* ── Top nav ─────────────────────────────────────── */}
++      <header
++        className="glass"
++        style={{ position: "fixed", top: 0, width: "100%", zIndex: 50, borderBottom: "1px solid rgba(61,73,67,0.1)" }}
++      >
++        <div style={{ maxWidth: 1280, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 1.5rem", height: 64 }}>
++          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 900, fontSize: "1.1rem", letterSpacing: "0.2em", color: "#e5e1e4" }}>
++            SILENT DOJO
++          </span>
++          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
++            {/* Belt badge */}
++            {user.belt && (
++              <div style={{ display: "flex", alignItems: "center", gap: 6, background: "#2a2a2c", padding: "0.3rem 0.75rem", borderRadius: 4, border: "1px solid rgba(61,73,67,0.15)" }}>
++                <span style={{ width: 8, height: 8, borderRadius: "50%", background: beltColor, display: "inline-block", border: user.belt === "BLACK" ? "1px solid #3d4943" : undefined }} />
++                <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
++                  {user.belt} Belt
++                </span>
++              </div>
++            )}
++            {/* Upload shortcut */}
++            <Link href="/studio" style={{ display: "flex", alignItems: "center", gap: 4, background: "#26a37a", color: "#003121", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
++              <span className="material-symbols-outlined" style={{ fontSize: 14 }}>add_circle</span>
++              New
++            </Link>
++            {/* Avatar / profile */}
++            <Link href="/profile" style={{ width: 36, height: 36, borderRadius: "50%", background: "#353437", display: "flex", alignItems: "center", justifyContent: "center", border: "2px solid rgba(104,219,174,0.3)", fontSize: "0.75rem", fontWeight: 700, color: "#68dbae", textDecoration: "none" }}>
++              {initials}
++            </Link>
+           </div>
+         </div>
++      </header>
+ 
+-        {/* Search Bar */}
+-        <div className="flex-1 max-w-3xl px-4">
+-          <div className="relative group">
+-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+-              <Search className="h-4 w-4 text-slate-500 group-focus-within:text-slate-300 transition-colors" />
++      {/* ── Main ────────────────────────────────────────── */}
++      <main style={{ maxWidth: 1280, margin: "0 auto", padding: "6rem 1.5rem 6rem", minHeight: "100vh" }}>
++
++        {/* Hero / Upload CTA */}
++        <section style={{ marginBottom: "3rem" }}>
++          <div
++            style={{ position: "relative", background: "#1b1b1d", borderRadius: 8, border: "2px solid rgba(104,219,174,0.15)", overflow: "hidden", cursor: "pointer", transition: "border-color 0.4s" }}
++            onMouseEnter={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.5)")}
++            onMouseLeave={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.15)")}
++            onClick={() => router.push("/studio")}
++          >
++            {/* BG image */}
++            <div style={{ position: "absolute", inset: 0, backgroundImage: "url(https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000&auto=format&fit=crop)", backgroundSize: "cover", backgroundPosition: "center", opacity: 0.07 }} />
++            <div style={{ position: "relative", padding: "2.5rem 3rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
++              <span style={{ fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.2em", color: "#68dbae" }}>
++                AI Engine v2.4
++              </span>
++              <h1 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: 1, textTransform: "uppercase", color: "#e5e1e4" }}>
++                UPLOAD &amp; ANALYZE
++              </h1>
++              <p style={{ color: "#bccac1", fontSize: "1rem", maxWidth: 480, lineHeight: 1.6 }}>
++                Record your rolls. Our computer vision identifies positional errors and missed submission opportunities in seconds.
++              </p>
++              <div style={{ display: "flex", gap: 12, marginTop: "0.5rem" }}>
++                <button
++                  onClick={e => { e.stopPropagation(); router.push("/studio"); }}
++                  style={{ display: "flex", alignItems: "center", gap: 8, background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", padding: "0.75rem 1.5rem", border: "none", borderRadius: 4, cursor: "pointer", transition: "background 0.2s" }}
++                >
++                  <span className="material-symbols-outlined" style={{ fontSize: 16 }}>upload_file</span>
++                  Start Analysis
++                </button>
++              </div>
+             </div>
++          </div>
++        </section>
++
++        {/* Feed header + search */}
++        <div style={{ marginBottom: "2rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
++          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
++            <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.25rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
++              {user.firstName ? `${user.firstName}'s Library` : "My Library"}
++            </h2>
++            <button onClick={handleSignOut} style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", color: "#87948c", cursor: "pointer", fontSize: "0.75rem", fontFamily: "'Manrope', sans-serif" }}>
++              <span className="material-symbols-outlined" style={{ fontSize: 16 }}>logout</span>
++              Sign out
++            </button>
++          </div>
++
++          {/* Search bar */}
++          <div style={{ position: "relative" }}>
++            <span className="material-symbols-outlined" style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "#87948c", fontSize: 18, pointerEvents: "none" }}>search</span>
+             <input
+               type="text"
+-              value={query}
+-              onChange={(e) => setQuery(e.target.value)}
+-              onKeyDown={(e) => {
+-                if (e.key === "Enter" && query.trim()) {
+-                  let val = query.trim().toLowerCase();
+-                  if (!val.startsWith("#")) {
+-                    val = "#" + val;
+-                  }
+-                  if (!activeFilters.includes(val)) {
+-                    setActiveFilters([...activeFilters, val]);
+-                  }
+-                  setQuery("");
+-                }
+-              }}
+-              placeholder="Buscar técnicas, instructores o tags (pulsa Enter para tag)..."
+-              className="w-full bg-slate-900/60 border border-slate-800/80 text-slate-200 text-xs rounded-sm pl-10 pr-4 py-2 focus:outline-none focus:ring-1 focus:ring-slate-600 focus:border-slate-600 transition-all placeholder:text-slate-600"
++              value={search}
++              onChange={e => { setSearch(e.target.value); setPage(0); }}
++              placeholder="Search techniques, sessions..."
++              style={{ width: "100%", background: "#131315", border: "1px solid #2a2a2f", borderRadius: 8, padding: "0.85rem 1rem 0.85rem 2.75rem", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.875rem", outline: "none" }}
++              onFocus={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.4)")}
++              onBlur={e => (e.currentTarget.style.borderColor = "#2a2a2f")}
+             />
+           </div>
+-        </div>
+-
+-        {/* Top Right User Info */}
+-        <div className="flex items-center justify-end flex-shrink-0 ml-auto gap-4">
+-          <button className="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center hover:bg-slate-800 transition-colors">
+-            <span className="text-xs font-bold text-slate-300 uppercase">{user.firstName?.[0] || "U"}</span>
+-          </button>
+-        </div>
+-      </header>
+-
+-      <div className="flex flex-1 overflow-hidden relative">
+-        {/* Background texture simulation */}
+-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-950 pointer-events-none" />
+ 
+-        {/* LEFT SIDEBAR */}
+-        <aside className="w-56 flex-shrink-0 border-r border-slate-800/60 bg-slate-950/80 backdrop-blur-sm z-10 flex flex-col justify-between hidden md:flex">
+-          {/* Nav Links */}
+-          <nav className="p-4 space-y-1">
+-            {[
+-              { id: 'inicio', label: 'Inicio' },
+-              { id: 'explorar', label: 'Explorar' },
+-              { id: 'biblioteca', label: 'Mi Biblioteca' },
+-            ].map((item) => (
++          {/* Tag filters — dynamic from recommended-tags API */}
++          <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
++            <button
++              onClick={() => { setActiveTags([]); setPage(0); }}
++              style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: activeTags.length === 0 ? "#68dbae" : "transparent", color: activeTags.length === 0 ? "#003121" : "#87948c", border: activeTags.length === 0 ? "none" : "1px solid rgba(61,73,67,0.6)", transition: "all 0.2s" }}
++            >
++              All
++            </button>
++            {/* Active tags always visible (even if not in current recommendations) */}
++            {activeTags.map(tag => (
+               <button
+-                key={item.id}
+-                onClick={() => setActiveNav(item.id)}
+-                className={`w-full text-left px-3 py-2 text-sm rounded-sm transition-colors ${
+-                  activeNav === item.id 
+-                    ? 'text-slate-100 font-medium bg-slate-800/40' 
+-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/50'
+-                }`}
++                key={`active-${tag}`}
++                onClick={() => toggleTag(tag)}
++                style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: "rgba(104,219,174,0.15)", color: "#68dbae", border: "1px solid rgba(104,219,174,0.3)", transition: "all 0.2s" }}
+               >
+-                {item.label}
++                {tag.replace(/_/g, " ")} ×
+               </button>
+             ))}
+-          </nav>
+-
+-          {/* Bottom User Profile Profile */}
+-          <div className="p-4 border-t border-slate-800/60 bg-slate-950">
+-            <div className="mb-4">
+-              <button 
+-                onClick={() => setShowProfileModal(true)}
+-                className="flex items-center gap-3 w-full text-left p-1.5 -ml-1.5 rounded-sm hover:bg-slate-900 transition-colors"
+-                title="Editar Perfil"
+-              >
+-                <div className="w-8 h-8 rounded-sm bg-slate-800 border border-slate-600 flex items-center justify-center flex-shrink-0">
+-                  <span className="text-xs font-bold text-slate-300 uppercase">{user.firstName?.[0] || "U"}</span>
+-                </div>
+-                <div className="flex-1 min-w-0">
+-                  <h4 className="text-xs font-bold text-slate-200 truncate capitalize">{user.firstName} {user.lastName}</h4>
+-                  <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">{user.belt}</p>
+-                </div>
+-              </button>
+-            </div>
+-            <button 
+-              onClick={() => {
+-                clearAuth();
+-                router.replace("/");
+-              }}
+-              className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-300 transition-colors uppercase tracking-widest font-semibold w-full"
+-            >
+-              <LogOut className="w-3.5 h-3.5" />
+-              Cerrar Sesión
+-            </button>
+-          </div>
+-        </aside>
+-
+-        {/* MAIN CONTENT AREA */}
+-        <main className="flex-1 overflow-y-auto z-10 p-6 md:p-8">
+-          <div className="max-w-7xl mx-auto">
+-            
+-            {/* Header / Title */}
+-            <div className="mb-6">
+-              <h2 className="text-3xl font-bold text-slate-100 tracking-tight">Explorar Técnicas</h2>
+-              <p className="text-sm text-slate-400 mt-1 font-medium">Encuentra los mejores vídeos de Jiu-Jitsu Brasileño</p>
+-            </div>
+-
+-            {/* Active Filters Zone */}
+-            {activeFilters.length > 0 && (
+-              <div className="flex flex-wrap items-center gap-2 mb-4 bg-slate-900/50 p-3 rounded-sm border border-slate-800/40">
+-                <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mr-2">
+-                  Tags Activos:
+-                </span>
+-                {activeFilters.map((tag) => (
+-                  <button
+-                    key={tag}
+-                    onClick={() => setActiveFilters((prev) => prev.filter((t) => t !== tag))}
+-                    className="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 transition-colors"
+-                  >
+-                    <span className="text-xs font-semibold text-amber-500 group-hover:text-amber-400">{tag}</span>
+-                    <span className="text-[10px] text-amber-500/60 font-bold group-hover:text-amber-400">×</span>
+-                  </button>
+-                ))}
++            {/* Recommended tags (excluding already-active ones) */}
++            {recommendedTags
++              .filter(r => !activeTags.includes(r.name))
++              .map(r => (
+                 <button
+-                  onClick={() => setActiveFilters([])}
+-                  className="ml-auto text-[10px] uppercase font-bold text-slate-500 hover:text-slate-300 transition-colors"
++                  key={r.name}
++                  onClick={() => toggleTag(r.name)}
++                  style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: "transparent", color: "#87948c", border: "1px solid rgba(61,73,67,0.4)", transition: "all 0.2s" }}
+                 >
+-                  Limpiar Tags
++                  {r.name.replace(/_/g, " ")}
+                 </button>
+-              </div>
+-            )}
++              ))}
++          </div>
++        </div>
+ 
+-            {/* Suggestions Bar */}
+-            {SUGGESTIONS.length > 0 && (
+-              <div className="flex flex-wrap items-center gap-2 mb-8 bg-slate-900/30 p-3 rounded-sm border border-slate-800/40">
+-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mr-2">
+-                  Sugerencias:
+-                </span>
+-                {SUGGESTIONS.map((sugg) => (
+-                  <button 
+-                    key={sugg.tag}
+-                    onClick={() => setActiveFilters((prev) => [...prev, sugg.tag])}
+-                    className="group flex items-center gap-1.5 px-2 py-1 rounded-sm border border-slate-800 hover:border-slate-600 bg-slate-950 transition-colors"
+-                  >
+-                    <span className="text-xs font-medium text-slate-300 group-hover:text-slate-100">{sugg.tag}</span>
+-                    <span className="text-[10px] text-slate-500 font-mono">{sugg.count}</span>
++        {/* Grid */}
++        {isLoading ? (
++          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem" }}>
++            {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
++          </div>
++        ) : !data?.items?.length ? (
++          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 320, gap: 16, color: "#87948c" }}>
++            <span className="material-symbols-outlined" style={{ fontSize: 64, color: "#353437" }}>video_library</span>
++            <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "#353437" }}>
++              No sessions yet
++            </p>
++            <p style={{ fontSize: "0.875rem", color: "#47464c" }}>Upload your first training session to get AI feedback.</p>
++            <button onClick={() => router.push("/studio")} style={{ background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", padding: "0.75rem 1.5rem", border: "none", borderRadius: 4, cursor: "pointer" }}>
++              Upload Now
++            </button>
++          </div>
++        ) : (
++          <>
++            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem", opacity: isFetching ? 0.6 : 1, transition: "opacity 0.2s" }}>
++              {data.items.map(pub => <PublicationCard key={pub.id} pub={pub} />)}
++            </div>
++            {/* Pagination */}
++            {(page > 0 || data.existMoreItems) && (
++              <div style={{ display: "flex", justifyContent: "center", gap: 12, marginTop: "2.5rem" }}>
++                {page > 0 && (
++                  <button onClick={() => setPage(p => p - 1)} style={{ padding: "0.6rem 1.2rem", background: "#201f21", color: "#e5e1e4", border: "1px solid rgba(61,73,67,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', sans-serif", fontSize: "0.75rem", fontWeight: 700 }}>
++                    ← Previous
+                   </button>
+-                ))}
+-                {query && (
+-                  <button 
+-                    onClick={() => setQuery("")}
+-                    className="group flex items-center ml-auto px-2 py-1 rounded-sm text-[10px] uppercase font-bold text-amber-500/80 hover:text-amber-500 hover:bg-amber-500/10 transition-colors"
+-                  >
+-                    Limpiar Búsqueda
++                )}
++                {data.existMoreItems && (
++                  <button onClick={() => setPage(p => p + 1)} style={{ padding: "0.6rem 1.2rem", background: "#201f21", color: "#68dbae", border: "1px solid rgba(104,219,174,0.3)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', sans-serif", fontSize: "0.75rem", fontWeight: 700 }}>
++                    Load more →
+                   </button>
+                 )}
+               </div>
+             )}
+-
+-            {/* Results Counter & View Toggles */}
+-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-800/60">
+-              <h3 className="text-sm font-semibold text-slate-300">
+-                <span className="text-slate-100">{filteredVideos.length}</span> resultados
+-              </h3>
+-              <div className="flex items-center gap-2 text-slate-500">
+-                <button className="p-1 text-slate-200 bg-slate-800/50 transition-colors rounded-sm">
+-                  <Grid className="w-4 h-4" />
+-                </button>
+-                <button className="p-1 hover:text-slate-200 transition-colors rounded-sm">
+-                  <List className="w-4 h-4" />
+-                </button>
+-              </div>
+-            </div>
+-
+-            {/* Video Grid */}
+-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+-              {isLoading 
+-                ? Array.from({ length: 8 }).map((_, i) => <SkeletonCard key={i} />)
+-                : filteredVideos.map(post => <VideoCard key={post.id} post={post} />)
+-              }
+-              {!isLoading && filteredVideos.length === 0 && (
+-                <div className="col-span-full py-12 text-center text-slate-500 border border-dashed border-slate-800 rounded-sm">
+-                  No se han encontrado vídeos con esa búsqueda.
+-                </div>
+-              )}
+-            </div>
+-
+-          </div>
+-        </main>
+-      </div>
+-
+-      <ProfileModal isOpen={showProfileModal} onClose={() => setShowProfileModal(false)} />
++          </>
++        )}
++      </main>
++
++      {/* ── Bottom nav (mobile) ─────────────────────────── */}
++      <nav style={{ position: "fixed", bottom: 0, width: "100%", zIndex: 50, background: "#131315", borderTop: "1px solid rgba(57,57,59,0.15)", display: "flex", justifyContent: "space-around", alignItems: "center", paddingTop: 8, paddingBottom: 24 }}>
++        {[
++          { icon: "grid_view",    label: "Feed",    href: "/" },
++          { icon: "video_library",label: "Library", href: "/" },
++          { icon: "add_circle",   label: "Upload",  href: "/studio", fill: true, accent: true },
++          { icon: "show_chart",   label: "Progress",href: "/" },
++          { icon: "person",       label: "Profile", href: "/profile" },
++        ].map(item => {
++          const isUpload = item.accent;
++          return (
++            <Link key={item.label} href={item.href} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 2, textDecoration: "none", color: isUpload ? "#68dbae" : "#39393b" }}>
++              <span className={`material-symbols-outlined${item.fill ? " icon-filled" : ""}`} style={{ fontSize: 24 }}>{item.icon}</span>
++              <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>{item.label}</span>
++            </Link>
++          );
++        })}
++      </nav>
++
++      <style>{`
++        @keyframes spin { to { transform: rotate(360deg); } }
++        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
++      `}</style>
+     </div>
+   );
+ }
+diff --git a/frontend/src/app/globals.css b/frontend/src/app/globals.css
+index c4ff85b..313c150 100644
+--- a/frontend/src/app/globals.css
++++ b/frontend/src/app/globals.css
+@@ -1,48 +1,93 @@
+ @import "tailwindcss";
+ 
++/* ============================================================
++   SILENT DOJO — Design System Tokens
++   Dark Premium Nordic — "The Stoic Professional"
++   ============================================================ */
++
+ :root {
+-  --background: #0a0f1e;
+-  --foreground: #e2e8f0;
+-  --card: #111827;
+-  --card-border: #1e2d40;
+-  --primary: #6366f1;
+-  --primary-hover: #4f46e5;
+-  --muted: #64748b;
+-  --danger: #ef4444;
+-
+-  /* Colores BJJ para los Tags (Acentos) */
+-  --bjj-white: 0 0% 95%;
+-  --bjj-blue: 221 83% 53%;
+-  --bjj-purple: 270 67% 45%;
+-  --bjj-brown: 35 43% 35%;
+-  --bjj-black: 0 0% 10%;
+-  --bjj-red: 348 83% 47%;
+-}
++  /* Surfaces — tonal layering, no borders */
++  --background:              #131315;
++  --surface:                 #131315;
++  --surface-dim:             #131315;
++  --surface-bright:          #39393b;
++  --surface-container-lowest:  #0e0e10;
++  --surface-container-low:     #1b1b1d;
++  --surface-container:         #201f21;
++  --surface-container-high:    #2a2a2c;
++  --surface-container-highest: #353437;
++  --surface-variant:           #353437;
++
++  /* Content */
++  --on-background:           #e5e1e4;
++  --on-surface:              #e5e1e4;
++  --on-surface-variant:      #bccac1;
++
++  /* Primary — Deep Teal */
++  --primary:                 #68dbae;
++  --primary-container:       #26a37a;
++  --primary-fixed-dim:       #68dbae;
++  --on-primary:              #003827;
++  --on-primary-container:    #003121;
++
++  /* Tertiary / Alert — Amber */
++  --tertiary:                #ffb95d;
++  --tertiary-container:      #c98100;
+ 
+-@layer utilities {
+-  .bg-nordic-weave {
+-    background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+-      radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+-    background-position: 0 0, 10px 10px;
+-    background-size: 20px 20px;
+-  }
++  /* Error */
++  --error:                   #ffb4ab;
++  --error-container:         #93000a;
++
++  /* Outline */
++  --outline:                 #87948c;
++  --outline-variant:         #3d4943;
++
++  /* Typography */
++  --font-headline: 'Space Grotesk', sans-serif;
++  --font-body:     'Manrope', sans-serif;
+ }
+ 
+-* {
+-  box-sizing: border-box;
+-  padding: 0;
+-  margin: 0;
++/* ============================================================
++   Base reset
++   ============================================================ */
++
++*, *::before, *::after { box-sizing: border-box; }
++
++html {
++  -webkit-font-smoothing: antialiased;
++  -moz-osx-font-smoothing: grayscale;
+ }
+ 
+-html,
+ body {
+-  max-width: 100vw;
+-  min-height: 100vh;
++  background-color: #131315;
++  color: #e5e1e4;
++  font-family: 'Manrope', sans-serif;
++  min-height: 100dvh;
++  margin: 0;
+   overflow-x: hidden;
+-  background: var(--background);
+-  color: var(--foreground);
+ }
+ 
+-body {
+-  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+-}
+\ No newline at end of file
++/* ============================================================
++   Scrollbar utility
++   ============================================================ */
++
++.no-scrollbar::-webkit-scrollbar { display: none; }
++.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
++
++/* ============================================================
++   Glass nav
++   ============================================================ */
++
++.glass {
++  background: rgba(19, 19, 21, 0.75);
++  backdrop-filter: blur(12px);
++  -webkit-backdrop-filter: blur(12px);
++}
++
++/* ============================================================
++   Material Symbols filled variant
++   ============================================================ */
++
++.icon-filled {
++  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
++}
+diff --git a/frontend/src/app/layout.tsx b/frontend/src/app/layout.tsx
+index 9b401d2..15ac7ec 100644
+--- a/frontend/src/app/layout.tsx
++++ b/frontend/src/app/layout.tsx
+@@ -1,13 +1,23 @@
+ import type { Metadata } from "next";
+-import { Inter } from "next/font/google";
++import { Space_Grotesk, Manrope } from "next/font/google";
+ import "./globals.css";
+ import { QueryProvider } from "@/components/QueryProvider";
+ 
+-const inter = Inter({ subsets: ["latin"] });
++const spaceGrotesk = Space_Grotesk({
++  subsets: ["latin"],
++  variable: "--font-space-grotesk",
++  display: "swap",
++});
++
++const manrope = Manrope({
++  subsets: ["latin"],
++  variable: "--font-manrope",
++  display: "swap",
++});
+ 
+ export const metadata: Metadata = {
+-  title: "BJJ App",
+-  description: "Brazilian Jiu-Jitsu video analysis and technique tracking",
++  title: "Silent Dojo — BJJ Analysis",
++  description: "AI-powered Brazilian Jiu-Jitsu video analysis and biomechanical feedback",
+ };
+ 
+ export default function RootLayout({
+@@ -16,8 +26,15 @@ export default function RootLayout({
+   children: React.ReactNode;
+ }) {
+   return (
+-    <html lang="en">
+-      <body className={inter.className}>
++    <html lang="en" className="dark">
++      <head>
++        {/* Material Symbols */}
++        <link
++          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
++          rel="stylesheet"
++        />
++      </head>
++      <body className={`${spaceGrotesk.variable} ${manrope.variable}`}>
+         <QueryProvider>{children}</QueryProvider>
+       </body>
+     </html>
+diff --git a/frontend/src/app/login/page.tsx b/frontend/src/app/login/page.tsx
+index 4cd4453..60de145 100644
+--- a/frontend/src/app/login/page.tsx
++++ b/frontend/src/app/login/page.tsx
+@@ -1,293 +1,388 @@
+ "use client";
+ 
+-import React, { useEffect, useMemo, useState } from "react";
++import React, { useEffect, useState } from "react";
+ import { useRouter } from "next/navigation";
+ import { useMutation } from "@tanstack/react-query";
+-import { ArrowRight, Eye, EyeOff, Loader2, Shield } from "lucide-react";
+ import { login, signUp } from "@/lib/userService";
+ import { useAuthStore } from "@/store/authStore";
+ 
+-export default function LoginPage() {
+-    const router = useRouter();
+-    const { user, setAuth } = useAuthStore();
+-    const [mode, setMode] = useState<"login" | "signup">("login");
+-    const [showPassword, setShowPassword] = useState(false);
+-    const [error, setError] = useState("");
+-    const [mounted, setMounted] = useState(false);
+-
+-    useEffect(() => {
+-        setMounted(true);
+-    }, []);
+-
+-    const [form, setForm] = useState({
+-        userName: "",
+-        fullName: "",
+-        email: "",
+-        password: "",
+-        belt: "WHITE",
+-    });
++const BELTS = ["WHITE", "BLUE", "PURPLE", "BROWN", "BLACK"] as const;
+ 
+-    const authMutation = useMutation({
+-        mutationFn: async () => {
+-            if (mode === "login") {
+-                return login({ userName: form.userName, password: form.password });
+-            }
++const BELT_COLORS: Record<string, string> = {
++  WHITE:  "bg-[#e5e1e4]",
++  BLUE:   "bg-[#3b6fd4]",
++  PURPLE: "bg-[#7e3fa0]",
++  BROWN:  "bg-[#6b3f1f]",
++  BLACK:  "bg-[#1a1a1a] border border-[#3d4943]",
++};
+ 
+-            const parts = form.fullName.trim().split(/\s+/).filter(Boolean);
+-            const firstName = parts[0] ?? "User";
+-            const lastName = parts.slice(1).join(" ") || "BJJ";
+-            const fallbackUserName = form.email.split("@")[0] || `user${Date.now()}`;
++export default function LoginPage() {
++  const router = useRouter();
++  const { user, setAuth } = useAuthStore();
++  const [mode, setMode] = useState<"login" | "signup">("login");
++  const [showPassword, setShowPassword] = useState(false);
++  const [error, setError] = useState("");
++  const [mounted, setMounted] = useState(false);
+ 
+-            return signUp({
+-                userName:
+-                    mode === "signup"
+-                        ? form.userName.trim()
+-                        : form.userName.trim() || fallbackUserName,
+-                password: form.password,
+-                firstName,
+-                lastName,
+-                email: form.email,
+-                belt: form.belt,
+-            });
+-        },
+-        onSuccess: (data) => {
+-            localStorage.setItem("serviceToken", data.serviceToken);
+-            setAuth(data.serviceToken, data.user);
+-            router.replace("/");
+-        },
+-        onError: (error: any) => {
+-            let errorMsg = mode === "login"
+-                ? "Credenciales incorrectas."
+-                : "No se pudo crear la cuenta. Revisa tus datos.";
++  const [form, setForm] = useState({
++    userName: "",
++    firstName: "",
++    lastName: "",
++    email: "",
++    belt: "WHITE" as (typeof BELTS)[number],
++    password: "",
++  });
+ 
+-            // Catch Axios backend validation errors
+-            if (error.response?.status === 400) {
+-                const data = error.response.data;
+-                if (data?.globalError) {
+-                    errorMsg = data.globalError;
+-                } else if (data?.fieldErrors) {
+-                    errorMsg = "Revisa los datos introducidos. Faltan campos o son inválidos.";
+-                } else {
+-                    errorMsg = "Error 400: El nombre de usuario ya existe o los datos son inválidos.";
+-                }
+-            }
++  useEffect(() => { setMounted(true); }, []);
++  useEffect(() => { if (mounted && user) router.replace("/"); }, [mounted, user, router]);
+ 
+-            setError(errorMsg);
+-        },
+-    });
++  const authMutation = useMutation({
++    mutationFn: async () => {
++      if (mode === "login") {
++        return login({ userName: form.userName, password: form.password });
++      } else {
++        return signUp({
++          userName: form.userName,
++          firstName: form.firstName,
++          lastName: form.lastName,
++          email: form.email,
++          belt: form.belt,
++          password: form.password,
++        });
++      }
++    },
++    onSuccess: (data) => {
++      setAuth(data.serviceToken, data.user);
++      localStorage.setItem("serviceToken", data.serviceToken);
++      router.replace("/");
++    },
++    onError: (err: unknown) => {
++      const msg = (err as { response?: { data?: { message?: string } } })
++        ?.response?.data?.message;
++      setError(msg || (mode === "login" ? "Invalid credentials" : "Registration failed"));
++    },
++  });
+ 
+-    const canSubmit = useMemo(() => {
+-        if (mode === "login") {
+-            return form.userName.trim().length > 0 && form.password.length > 0;
+-        }
+-        return form.fullName.trim().length > 0 && form.userName.trim().length > 0 && form.email.trim().length > 0 && form.password.length >= 6;
+-    }, [form, mode]);
++  const handleSubmit = (e: React.FormEvent) => {
++    e.preventDefault();
++    setError("");
++    if (form.password.length < 6) { setError("Password must be at least 6 characters"); return; }
++    authMutation.mutate();
++  };
+ 
+-    const handleSubmit = (e: React.FormEvent) => {
+-        e.preventDefault();
+-        if (!canSubmit) return;
+-        setError("");
+-        authMutation.mutate();
+-    };
++  const field = (key: keyof typeof form, value: string) =>
++    setForm((f) => ({ ...f, [key]: value }));
+ 
+-    useEffect(() => {
+-        if (mounted && user) {
+-            router.replace("/");
+-        }
+-    }, [mounted, user, router]);
++  if (!mounted) return null;
+ 
+-    if (!mounted || user) {
+-        return null;
+-    }
++  return (
++    <div
++      className="min-h-screen flex flex-col"
++      style={{ background: "#131315", color: "#e5e1e4" }}
++    >
++      {/* Top nav */}
++      <nav
++        className="fixed top-0 w-full z-50 flex items-center justify-between px-6 h-16"
++        style={{ background: "rgba(19,19,21,0.75)", backdropFilter: "blur(12px)" }}
++      >
++        <span className="material-symbols-outlined cursor-pointer" style={{ color: "#68dbae" }}>
++          menu
++        </span>
++        <h1
++          style={{
++            fontFamily: "'Space Grotesk', sans-serif",
++            fontWeight: 700,
++            letterSpacing: "0.2em",
++            color: "#e5e1e4",
++            fontSize: "1.1rem",
++          }}
++        >
++          SILENT DOJO
++        </h1>
++        <div style={{ width: 24 }} />
++      </nav>
+ 
+-    return (
+-        <main className="relative min-h-screen overflow-hidden bg-[#060606] px-4">
+-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.16),transparent_48%)]" />
++      {/* Main */}
++      <main
++        className="flex-grow flex items-center justify-center px-6 pt-20 pb-12"
++        style={{
++          backgroundImage:
++            "linear-gradient(rgba(19,19,21,0.88),rgba(19,19,21,0.88)), url(https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2000&auto=format&fit=crop)",
++          backgroundSize: "cover",
++          backgroundPosition: "center",
++        }}
++      >
++        {/* Card */}
++        <div
++          className="w-full max-w-md overflow-hidden shadow-2xl"
++          style={{ background: "#1b1b1d", border: "1px solid rgba(61,73,67,0.3)" }}
++        >
++          {/* Tabs */}
++          <div style={{ display: "flex", borderBottom: "1px solid rgba(61,73,67,0.2)" }}>
++            {(["login", "signup"] as const).map((m) => (
++              <button
++                key={m}
++                onClick={() => { setMode(m); setError(""); }}
++                style={{
++                  flex: 1,
++                  padding: "1.2rem",
++                  fontSize: "0.625rem",
++                  fontFamily: "'Space Grotesk', sans-serif",
++                  fontWeight: 700,
++                  letterSpacing: "0.2em",
++                  textTransform: "uppercase",
++                  color: mode === m ? "#68dbae" : "#87948c",
++                  borderBottom: mode === m ? "2px solid #68dbae" : "2px solid transparent",
++                  background: "transparent",
++                  cursor: "pointer",
++                  transition: "color 0.2s",
++                }}
++              >
++                {m === "login" ? "Log In" : "Create Account"}
++              </button>
++            ))}
++          </div>
+ 
+-            <header className="relative mx-auto flex h-16 w-full max-w-7xl items-center justify-between">
+-                <div className="flex items-center gap-3">
+-                    <div className="flex h-8 w-8 items-center justify-center rounded-md bg-amber-400">
+-                        <Shield className="h-4 w-4 text-zinc-950" />
+-                    </div>
+-                    <div>
+-                        <p className="text-xs font-semibold tracking-[0.2em] text-amber-200 uppercase">
+-                            Alpha Wolf Pack
+-                        </p>
+-                        <p className="text-[11px] text-zinc-500">Jiu-Jitsu Academy</p>
+-                    </div>
++          {/* Form */}
++          <form onSubmit={handleSubmit} style={{ padding: "2rem", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
++            {/* Signup extra fields */}
++            {mode === "signup" && (
++              <>
++                <LabelInput
++                  label="First Name"
++                  type="text"
++                  value={form.firstName}
++                  onChange={(v) => field("firstName", v)}
++                  placeholder="John"
++                  required
++                />
++                <LabelInput
++                  label="Last Name"
++                  type="text"
++                  value={form.lastName}
++                  onChange={(v) => field("lastName", v)}
++                  placeholder="Danaher"
++                  required
++                />
++                <LabelInput
++                  label="Email Address"
++                  type="email"
++                  value={form.email}
++                  onChange={(v) => field("email", v)}
++                  placeholder="practitioner@silentdojo.com"
++                  required
++                />
++                {/* Belt selector */}
++                <div>
++                  <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", marginBottom: "0.75rem" }}>
++                    Belt Rank
++                  </label>
++                  <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
++                    {BELTS.map((b) => (
++                      <button
++                        key={b}
++                        type="button"
++                        onClick={() => field("belt", b)}
++                        style={{
++                          display: "flex",
++                          alignItems: "center",
++                          gap: "0.4rem",
++                          padding: "0.4rem 0.75rem",
++                          borderRadius: "0.125rem",
++                          background: form.belt === b ? "rgba(104,219,174,0.15)" : "transparent",
++                          border: form.belt === b ? "1px solid rgba(104,219,174,0.5)" : "1px solid rgba(61,73,67,0.4)",
++                          color: form.belt === b ? "#68dbae" : "#87948c",
++                          fontSize: "0.625rem",
++                          fontFamily: "'Manrope', sans-serif",
++                          fontWeight: 700,
++                          textTransform: "uppercase",
++                          letterSpacing: "0.1em",
++                          cursor: "pointer",
++                          transition: "all 0.15s",
++                        }}
++                      >
++                        <span
++                          style={{
++                            width: 8,
++                            height: 8,
++                            borderRadius: "50%",
++                            display: "inline-block",
++                            background: b === "WHITE" ? "#e5e1e4" : b === "BLUE" ? "#3b6fd4" : b === "PURPLE" ? "#7e3fa0" : b === "BROWN" ? "#6b3f1f" : "#1a1a1a",
++                            border: b === "BLACK" ? "1px solid #3d4943" : undefined,
++                          }}
++                        />
++                        {b}
++                      </button>
++                    ))}
++                  </div>
+                 </div>
+-                <p className="text-[11px] tracking-[0.18em] text-zinc-500 uppercase">Área privada</p>
+-            </header>
+-
+-            <div className="relative z-10 flex min-h-[calc(100vh-4rem)] w-full items-center justify-center py-10">
+-                <div className="w-full max-w-md shrink-0 rounded-xl border border-zinc-800 bg-[#0f0f10] p-6 shadow-[0_20px_80px_rgba(0,0,0,0.65)]">
+-                    <h1 className="text-center text-3xl font-bold text-zinc-100">Bienvenido a la manada</h1>
+-                    <p className="mt-2 text-center text-sm text-zinc-500">
+-                        Accede a tu cuenta o crea una nueva para empezar.
+-                    </p>
++              </>
++            )}
+ 
+-                    <div className="mt-6 flex rounded-md border border-zinc-800 bg-zinc-900/70 p-0.5">
+-                        {(["login", "signup"] as const).map((item) => (
+-                            <button
+-                                key={item}
+-                                type="button"
+-                                onClick={() => {
+-                                    setMode(item);
+-                                    setError("");
+-                                }}
+-                                className={`flex-1 rounded-sm py-2 text-sm font-semibold transition-colors ${mode === item ? "bg-amber-400 text-zinc-950" : "text-zinc-500 hover:text-zinc-200"
+-                                    }`}
+-                            >
+-                                {item === "login" ? "Iniciar sesión" : "Crear cuenta"}
+-                            </button>
+-                        ))}
+-                    </div>
++            {/* Username */}
++            <LabelInput
++              label="Username"
++              type="text"
++              value={form.userName}
++              onChange={(v) => field("userName", v)}
++              placeholder="your_username"
++              required
++            />
+ 
+-                    <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
+-                        {mode === "signup" && (
+-                            <div className="flex flex-col gap-1.5">
+-                                <label htmlFor="fullName" className="text-sm font-medium text-zinc-300">Nombre completo</label>
+-                                <input
+-                                    id="fullName"
+-                                    type="text"
+-                                    required
+-                                    value={form.fullName}
+-                                    onChange={(e) => setForm((prev) => ({ ...prev, fullName: e.target.value }))}
+-                                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
+-                                    placeholder="Tu nombre"
+-                                />
+-                            </div>
+-                        )}
+-
+-                        {mode === "signup" && (
+-                            <div className="flex flex-col gap-1.5">
+-                                <label htmlFor="userName" className="text-sm font-medium text-zinc-300">Usuario</label>
+-                                <input
+-                                    id="userName"
+-                                    type="text"
+-                                    required
+-                                    value={form.userName}
+-                                    onChange={(e) => setForm((prev) => ({ ...prev, userName: e.target.value }))}
+-                                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
+-                                    placeholder="tu_usuario"
+-                                />
+-                            </div>
+-                        )}
++            {/* Password */}
++            <div>
++              <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", marginBottom: "0.5rem" }}>
++                Password
++              </label>
++              <div style={{ position: "relative" }}>
++                <input
++                  type={showPassword ? "text" : "password"}
++                  value={form.password}
++                  onChange={(e) => field("password", e.target.value)}
++                  placeholder="••••••••••••"
++                  required
++                  style={{
++                    width: "100%",
++                    background: "#201f21",
++                    border: "none",
++                    color: "#e5e1e4",
++                    fontFamily: "'Manrope', sans-serif",
++                    fontSize: "0.875rem",
++                    padding: "1rem 3rem 1rem 1rem",
++                    outline: "none",
++                  }}
++                />
++                <button
++                  type="button"
++                  onClick={() => setShowPassword((s) => !s)}
++                  style={{
++                    position: "absolute",
++                    right: "0.75rem",
++                    top: "50%",
++                    transform: "translateY(-50%)",
++                    background: "none",
++                    border: "none",
++                    color: "#87948c",
++                    cursor: "pointer",
++                    lineHeight: 1,
++                  }}
++                >
++                  <span className="material-symbols-outlined" style={{ fontSize: 18 }}>
++                    {showPassword ? "visibility_off" : "visibility"}
++                  </span>
++                </button>
++              </div>
++            </div>
+ 
+-                        <div className="flex flex-col gap-1.5">
+-                            <label htmlFor="emailOrUser" className="text-sm font-medium text-zinc-300">
+-                                {mode === "login" ? "Usuario" : "Correo electrónico"}
+-                            </label>
+-                            <input
+-                                id="emailOrUser"
+-                                type={mode === "login" ? "text" : "email"}
+-                                autoComplete={mode === "login" ? "username" : "email"}
+-                                required
+-                                value={mode === "login" ? form.userName : form.email}
+-                                onChange={(e) =>
+-                                    setForm((prev) => ({
+-                                        ...prev,
+-                                        [mode === "login" ? "userName" : "email"]: e.target.value,
+-                                    }))
+-                                }
+-                                className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
+-                                placeholder={mode === "login" ? "tu_usuario" : "tu@email.com"}
+-                            />
+-                        </div>
++            {/* Error */}
++            {error && (
++              <p style={{ fontSize: "0.75rem", color: "#ffb4ab", fontFamily: "'Manrope', sans-serif" }}>
++                {error}
++              </p>
++            )}
+ 
+-                        {mode === "signup" && (
+-                            <div className="flex flex-col gap-1.5">
+-                                <label htmlFor="belt" className="text-sm font-medium text-zinc-300">Cinturón BJJ</label>
+-                                <select
+-                                    id="belt"
+-                                    value={form.belt}
+-                                    onChange={(e) => setForm((prev) => ({ ...prev, belt: e.target.value }))}
+-                                    className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 outline-none transition-colors focus:border-amber-400/70"
+-                                >
+-                                    <option value="WHITE">Blanco</option>
+-                                    <option value="BLUE">Azul</option>
+-                                    <option value="PURPLE">Morado</option>
+-                                    <option value="BROWN">Marrón</option>
+-                                    <option value="BLACK">Negro</option>
+-                                </select>
+-                            </div>
+-                        )}
++            {/* Submit */}
++            <button
++              type="submit"
++              disabled={authMutation.isPending}
++              style={{
++                width: "100%",
++                background: "#26a37a",
++                color: "#003121",
++                fontFamily: "'Space Grotesk', sans-serif",
++                fontWeight: 700,
++                fontSize: "0.75rem",
++                letterSpacing: "0.2em",
++                textTransform: "uppercase",
++                padding: "1.2rem",
++                border: "none",
++                cursor: authMutation.isPending ? "not-allowed" : "pointer",
++                opacity: authMutation.isPending ? 0.7 : 1,
++                display: "flex",
++                alignItems: "center",
++                justifyContent: "center",
++                gap: "0.5rem",
++                transition: "all 0.2s",
++              }}
++            >
++              {authMutation.isPending ? (
++                <>
++                  <span className="material-symbols-outlined" style={{ fontSize: 16, animation: "spin 1s linear infinite" }}>
++                    refresh
++                  </span>
++                  {mode === "login" ? "Entering..." : "Creating..."}
++                </>
++              ) : (
++                mode === "login" ? "ENTER THE DOJO" : "JOIN THE DOJO"
++              )}
++            </button>
++          </form>
+ 
+-                        <div className="flex flex-col gap-1.5">
+-                            <div className="flex items-center justify-between">
+-                                <label htmlFor="password" className="text-sm font-medium text-zinc-300">Contraseña</label>
+-                                {mode === "login" && (
+-                                    <button type="button" className="text-xs text-zinc-500 hover:text-amber-300">
+-                                        ¿Olvidaste tu contraseña?
+-                                    </button>
+-                                )}
+-                            </div>
++          {/* Accent line */}
++          <div style={{ height: 3, width: "33%", background: "#68dbae", marginLeft: "auto", opacity: 0.4 }} />
++        </div>
++      </main>
+ 
+-                            <div className="relative">
+-                                <input
+-                                    id="password"
+-                                    type={showPassword ? "text" : "password"}
+-                                    autoComplete={mode === "login" ? "current-password" : "new-password"}
+-                                    required
+-                                    value={form.password}
+-                                    onChange={(e) => setForm((prev) => ({ ...prev, password: e.target.value }))}
+-                                    className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2.5 pr-10 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-amber-400/70"
+-                                    placeholder={mode === "signup" ? "Mínimo 6 caracteres" : "••••••••"}
+-                                />
+-                                <button
+-                                    type="button"
+-                                    onClick={() => setShowPassword((prev) => !prev)}
+-                                    className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 hover:text-zinc-200"
+-                                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+-                                >
+-                                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+-                                </button>
+-                            </div>
+-                        </div>
++      {/* Footer */}
++      <footer style={{ background: "#131315", padding: "2rem 1.5rem" }}>
++        <div style={{ maxWidth: 480, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
++          <div style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
++            {["Terms", "Privacy", "Support"].map((link, i) => (
++              <React.Fragment key={link}>
++                {i > 0 && <span style={{ width: 4, height: 4, borderRadius: "50%", background: "#3d4943", display: "inline-block" }} />}
++                <a href="#" style={{ fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.2em", color: "#e5e1e4", textDecoration: "none" }}>
++                  {link}
++                </a>
++              </React.Fragment>
++            ))}
++          </div>
++          <p style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", letterSpacing: "0.15em", color: "#87948c", textTransform: "uppercase" }}>
++            © 2024 Silent Dojo Martial Arts Research
++          </p>
++        </div>
++      </footer>
+ 
+-                        {error && (
+-                            <p className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-400">{error}</p>
+-                        )}
++      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
++    </div>
++  );
++}
+ 
+-                        <button
+-                            type="submit"
+-                            disabled={!canSubmit || authMutation.isPending}
+-                            className="mt-1 flex w-full items-center justify-center gap-2 rounded-md bg-amber-400 py-2.5 text-sm font-semibold text-zinc-950 transition-all hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-50"
+-                        >
+-                            {authMutation.isPending ? (
+-                                <Loader2 size={16} className="animate-spin" />
+-                            ) : (
+-                                <>
+-                                    {mode === "login" ? "Entrar" : "Crear cuenta"}
+-                                    <ArrowRight size={15} />
+-                                </>
+-                            )}
+-                        </button>
+-                    </form>
++// ---- Helper component ----
+ 
+-                    <div className="mt-6">
+-                        <div className="mb-4 flex items-center gap-3">
+-                            <div className="h-px flex-1 bg-zinc-800" />
+-                            <span className="text-xs text-zinc-500">o continúa con</span>
+-                            <div className="h-px flex-1 bg-zinc-800" />
+-                        </div>
+-                        <div className="grid grid-cols-2 gap-3">
+-                            <button
+-                                type="button"
+-                                className="rounded-md border border-zinc-800 bg-zinc-900 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
+-                            >
+-                                Google
+-                            </button>
+-                            <button
+-                                type="button"
+-                                className="rounded-md border border-zinc-800 bg-zinc-900 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800"
+-                            >
+-                                Apple
+-                            </button>
+-                        </div>
+-                    </div>
+-                </div>
+-            </div>
+-        </main>
+-    );
++function LabelInput({
++  label, type, value, onChange, placeholder, required,
++}: {
++  label: string;
++  type: string;
++  value: string;
++  onChange: (v: string) => void;
++  placeholder?: string;
++  required?: boolean;
++}) {
++  return (
++    <div>
++      <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", marginBottom: "0.5rem" }}>
++        {label}
++      </label>
++      <input
++        type={type}
++        value={value}
++        onChange={(e) => onChange(e.target.value)}
++        placeholder={placeholder}
++        required={required}
++        style={{
++          width: "100%",
++          background: "#201f21",
++          border: "none",
++          color: "#e5e1e4",
++          fontFamily: "'Manrope', sans-serif",
++          fontSize: "0.875rem",
++          padding: "1rem",
++          outline: "none",
++        }}
++        onFocus={(e) => { e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.4)"; }}
++        onBlur={(e) => { e.currentTarget.style.boxShadow = "none"; }}
++      />
++    </div>
++  );
+ }
+diff --git a/frontend/src/app/profile/page.tsx b/frontend/src/app/profile/page.tsx
+index 700dcdf..7e41384 100644
+--- a/frontend/src/app/profile/page.tsx
++++ b/frontend/src/app/profile/page.tsx
+@@ -1,260 +1,334 @@
+ "use client";
+ 
+-import { useState, useEffect } from "react";
+-import Link from "next/link";
++import React, { useState, useEffect } from "react";
+ import { useRouter } from "next/navigation";
+-import { useMutation } from "@tanstack/react-query";
++import { useMutation, useQuery } from "@tanstack/react-query";
+ import { updateProfile, changePassword } from "@/lib/userService";
++import { getMyPublications } from "@/lib/publicationService";
++import type { PublicationDto } from "@/lib/types";
+ import { useAuthStore } from "@/store/authStore";
+ 
++const BELTS = ["WHITE", "BLUE", "PURPLE", "BROWN", "BLACK"] as const;
++
++const BELT_COLOR: Record<string, string> = {
++  WHITE:  "#e5e1e4",
++  BLUE:   "#3b6fd4",
++  PURPLE: "#7e3fa0",
++  BROWN:  "#6b3f1f",
++  BLACK:  "#1a1a1a",
++};
++
++type Tab = "profile" | "security" | "sessions";
++
++const labelStyle: React.CSSProperties = {
++  display: "block",
++  fontSize: "0.625rem",
++  fontFamily: "'Manrope', sans-serif",
++  fontWeight: 700,
++  textTransform: "uppercase",
++  letterSpacing: "0.12em",
++  color: "#87948c",
++  marginBottom: 8,
++};
++
++const inputStyle: React.CSSProperties = {
++  width: "100%",
++  background: "#201f21",
++  border: "none",
++  color: "#e5e1e4",
++  fontFamily: "'Manrope', sans-serif",
++  fontSize: "0.9375rem",
++  padding: "0.9rem 1rem",
++  outline: "none",
++  borderRadius: 2,
++};
++
+ export default function ProfilePage() {
+-    const router = useRouter();
+-    const { user, serviceToken, setAuth, clearAuth } = useAuthStore();
+-    const [isMounted, setIsMounted] = useState(false);
++  const router = useRouter();
++  const { user, serviceToken, setAuth, clearAuth } = useAuthStore();
++  const [mounted, setMounted] = useState(false);
++  const [tab, setTab] = useState<Tab>("profile");
++
++  const [profileForm, setProfileForm] = useState({
++    firstName: user?.firstName ?? "",
++    lastName:  user?.lastName  ?? "",
++    email:     user?.email     ?? "",
++    belt:      (user?.belt     ?? "WHITE") as (typeof BELTS)[number],
++  });
++
++  const [pwForm, setPwForm] = useState({
++    oldPassword: "", newPassword: "", confirmPassword: "",
++  });
++  const [profileMsg, setProfileMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
++  const [pwMsg, setPwMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
++
++  useEffect(() => { setMounted(true); }, []);
++  useEffect(() => { if (mounted && !user) router.replace("/login"); }, [mounted, user, router]);
++
++  const profileMutation = useMutation({
++    mutationFn: () =>
++      updateProfile(user!.id!, {
++        firstName: profileForm.firstName,
++        lastName:  profileForm.lastName,
++        email:     profileForm.email,
++        belt:      profileForm.belt,
++      }),
++    onSuccess: (updatedUser) => {
++      setAuth(serviceToken!, { ...user!, ...updatedUser });
++      setProfileMsg({ type: "ok", text: "Profile updated." });
++    },
++    onError: () => setProfileMsg({ type: "err", text: "Update failed." }),
++  });
+ 
+-    useEffect(() => {
+-        setIsMounted(true);
+-    }, []);
++  const pwMutation = useMutation({
++    mutationFn: () => {
++      if (pwForm.newPassword !== pwForm.confirmPassword)
++        throw new Error("Passwords don't match.");
++      if (pwForm.newPassword.length < 6)
++        throw new Error("New password must be at least 6 characters.");
++      return changePassword(user!.id!, {
++        oldPassword: pwForm.oldPassword,
++        newPassword: pwForm.newPassword,
++      });
++    },
++    onSuccess: () => {
++      setPwMsg({ type: "ok", text: "Password changed." });
++      setPwForm({ oldPassword: "", newPassword: "", confirmPassword: "" });
++    },
++    onError: (e: unknown) => {
++      const msg = (e as { message?: string; response?: { data?: { message?: string } } })
++        ?.response?.data?.message ?? (e as { message?: string })?.message ?? "Change failed.";
++      setPwMsg({ type: "err", text: msg });
++    },
++  });
+ 
+-    const [profileForm, setProfileForm] = useState({
+-        firstName: user?.firstName ?? "",
+-        lastName: user?.lastName ?? "",
+-        email: user?.email ?? "",
+-        belt: user?.belt ?? "WHITE",
+-    });
+-    const [pwForm, setPwForm] = useState({ oldPassword: "", newPassword: "", confirmPassword: "" });
+-    const [profileMsg, setProfileMsg] = useState("");
+-    const [pwMsg, setPwMsg] = useState("");
++  const { data: sessions } = useQuery<PublicationDto[]>({
++    queryKey: ["myPublications"],
++    queryFn: getMyPublications,
++    enabled: !!user && tab === "sessions",
++    refetchInterval: (query) => {
++      const pubs = query.state.data ?? [];
++      return pubs.some(p => p.status === "PROCESSING") ? 5000 : false;
++    },
++  });
+ 
+-    // Use useEffect for navigation side-effects to avoid render-phase updates
+-    useEffect(() => {
+-        if (isMounted && !user?.id) {
+-            router.replace("/login");
+-        }
+-    }, [isMounted, user, router]);
++  const handleSignOut = () => {
++    clearAuth();
++    localStorage.removeItem("serviceToken");
++    router.replace("/login");
++  };
+ 
+-    // Hooks must run unconditionally before any early returns
+-    const profileMutation = useMutation({
+-        mutationFn: () => updateProfile(user!.id!, profileForm),
+-        onSuccess: (updated) => {
+-            setAuth(serviceToken!, { ...user!, ...updated });
+-            setProfileMsg("Profile updated successfully.");
+-        },
+-        onError: () => setProfileMsg("Failed to update profile."),
+-    });
++  if (!mounted || !user) return null;
+ 
+-    const pwMutation = useMutation({
+-        mutationFn: () =>
+-            changePassword(user!.id!, {
+-                oldPassword: pwForm.oldPassword,
+-                newPassword: pwForm.newPassword,
+-            }),
+-        onSuccess: () => {
+-            setPwMsg("Password changed successfully.");
+-            setPwForm({ oldPassword: "", newPassword: "", confirmPassword: "" });
+-        },
+-        onError: () => setPwMsg("Incorrect current password."),
+-    });
++  const initials = `${user.firstName?.charAt(0) ?? ""}${user.lastName?.charAt(0) ?? ""}`.toUpperCase() || "?";
++  const beltColor = user.belt ? BELT_COLOR[user.belt] : "#87948c";
+ 
+-    if (!isMounted || !user?.id) {
+-        return null;
+-    }
++  return (
++    <div style={{ background: "#131315", minHeight: "100vh", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif" }}>
+ 
+-    const handleProfileSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+-        e.preventDefault();
+-        setProfileMsg("");
+-        profileMutation.mutate();
+-    };
++      {/* ── Top bar ── */}
++      <header style={{ position: "fixed", top: 0, width: "100%", zIndex: 50, display: "flex", alignItems: "center", gap: 12, padding: "0 1.5rem", height: 64, background: "rgba(19,19,21,0.85)", backdropFilter: "blur(12px)", borderBottom: "1px solid rgba(61,73,67,0.1)" }}>
++        <button onClick={() => router.back()} style={{ background: "none", border: "none", color: "#87948c", cursor: "pointer", lineHeight: 1 }}>
++          <span className="material-symbols-outlined">arrow_back</span>
++        </button>
++        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.875rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
++          Profile
++        </span>
++      </header>
+ 
+-    const handlePwSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+-        e.preventDefault();
+-        setPwMsg("");
+-        if (pwForm.newPassword !== pwForm.confirmPassword) {
+-            setPwMsg("New passwords do not match.");
+-            return;
+-        }
+-        pwMutation.mutate();
+-    };
++      {/* ── Main ── */}
++      <main style={{ maxWidth: 720, margin: "0 auto", padding: "5.5rem 1.5rem 4rem" }}>
+ 
+-    return (
+-        <main className="min-h-screen" style={{ background: "var(--background)" }}>
+-            {/* Header */}
+-            <header
+-                className="border-b px-8 py-4 flex items-center justify-between"
+-                style={{ borderColor: "var(--card-border)", background: "var(--card)" }}
++        {/* Avatar + identity */}
++        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "2.5rem" }}>
++          <div style={{ width: 72, height: 72, borderRadius: "50%", background: "#353437", display: "flex", alignItems: "center", justifyContent: "center", border: "2px solid rgba(104,219,174,0.35)", fontSize: "1.5rem", fontWeight: 900, color: "#68dbae", fontFamily: "'Space Grotesk', sans-serif", flexShrink: 0 }}>
++            {initials}
++          </div>
++          <div>
++            <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.5rem", margin: 0, lineHeight: 1.2 }}>
++              {user.firstName} {user.lastName}
++            </h2>
++            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
++              {user.belt && (
++                <div style={{ display: "flex", alignItems: "center", gap: 5, background: "#2a2a2c", padding: "0.25rem 0.6rem", borderRadius: 999, border: "1px solid rgba(61,73,67,0.2)" }}>
++                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: beltColor, border: user.belt === "BLACK" ? "1px solid #3d4943" : undefined, display: "inline-block" }} />
++                  <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em" }}>{user.belt} Belt</span>
++                </div>
++              )}
++              <span style={{ fontSize: "0.6875rem", color: "#47464c" }}>@{user.userName}</span>
++            </div>
++          </div>
++        </div>
++
++        {/* Tabs */}
++        <div style={{ display: "flex", borderBottom: "1px solid rgba(61,73,67,0.2)", marginBottom: "2rem" }}>
++          {(["profile", "security", "sessions"] as Tab[]).map(t => (
++            <button
++              key={t}
++              onClick={() => setTab(t)}
++              style={{ padding: "0.85rem 1.5rem", background: "none", border: "none", borderBottom: `2px solid ${tab === t ? "#68dbae" : "transparent"}`, color: tab === t ? "#68dbae" : "#87948c", fontFamily: "'Manrope', sans-serif", fontWeight: 700, fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", transition: "all 0.2s" }}
+             >
+-                <Link href="/" className="flex items-center gap-3">
+-                    <span className="text-2xl">🥋</span>
+-                    <span className="text-xl font-bold text-indigo-400">BJJ App</span>
+-                </Link>
+-                <button
+-                    onClick={() => {
+-                        clearAuth();
+-                        router.replace("/");
++              {t === "profile" ? "Personal Info" : t === "security" ? "Security" : "Sessions"}
++            </button>
++          ))}
++        </div>
++
++        {/* ── Profile tab ── */}
++        {tab === "profile" && (
++          <form onSubmit={e => { e.preventDefault(); setProfileMsg(null); profileMutation.mutate(); }} style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
++            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
++              <div>
++                <label style={labelStyle}>First Name</label>
++                <input style={inputStyle} value={profileForm.firstName} onChange={e => setProfileForm(f => ({ ...f, firstName: e.target.value }))} required
++                  onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.3)")}
++                  onBlur={e => (e.currentTarget.style.boxShadow = "none")} />
++              </div>
++              <div>
++                <label style={labelStyle}>Last Name</label>
++                <input style={inputStyle} value={profileForm.lastName} onChange={e => setProfileForm(f => ({ ...f, lastName: e.target.value }))} required
++                  onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.3)")}
++                  onBlur={e => (e.currentTarget.style.boxShadow = "none")} />
++              </div>
++            </div>
++
++            <div>
++              <label style={labelStyle}>Email Address</label>
++              <input type="email" style={inputStyle} value={profileForm.email} onChange={e => setProfileForm(f => ({ ...f, email: e.target.value }))} required
++                onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.3)")}
++                onBlur={e => (e.currentTarget.style.boxShadow = "none")} />
++            </div>
++
++            {/* Belt */}
++            <div>
++              <label style={labelStyle}>Belt Rank</label>
++              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
++                {BELTS.map(b => (
++                  <button
++                    key={b}
++                    type="button"
++                    onClick={() => setProfileForm(f => ({ ...f, belt: b }))}
++                    style={{
++                      display: "flex", alignItems: "center", gap: 6, padding: "0.5rem 0.85rem", borderRadius: 2,
++                      background: profileForm.belt === b ? "rgba(104,219,174,0.12)" : "transparent",
++                      border: profileForm.belt === b ? "1px solid rgba(104,219,174,0.4)" : "1px solid rgba(61,73,67,0.4)",
++                      color: profileForm.belt === b ? "#68dbae" : "#87948c",
++                      fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em",
++                      cursor: "pointer", transition: "all 0.15s",
+                     }}
+-                    className="text-sm bg-red-500/10 text-red-400 hover:bg-red-500/20 px-3 py-1.5 rounded-md transition-colors"
+-                >
+-                    Sign out
+-                </button>
+-            </header>
++                  >
++                    <span style={{ width: 7, height: 7, borderRadius: "50%", background: BELT_COLOR[b], border: b === "BLACK" ? "1px solid #3d4943" : undefined, display: "inline-block" }} />
++                    {b}
++                  </button>
++                ))}
++              </div>
++            </div>
+ 
+-            <div className="max-w-2xl mx-auto px-6 py-10 flex flex-col gap-6">
+-                {/* Avatar block */}
+-                <div
+-                    className="rounded-2xl border p-6 flex items-center gap-5"
+-                    style={{ background: "var(--card)", borderColor: "var(--card-border)" }}
+-                >
+-                    <div className="w-16 h-16 rounded-full bg-indigo-500/20 flex items-center justify-center text-3xl font-bold text-indigo-300 border border-indigo-500/20 select-none">
+-                        {user.firstName?.[0]}
+-                        {user.lastName?.[0]}
+-                    </div>
+-                    <div>
+-                        <p className="text-xl font-bold text-white">
+-                            {user.firstName} {user.lastName}
+-                        </p>
+-                        <p className="text-slate-400 text-sm">@{user.userName}</p>
+-                        <span className="inline-block mt-1 text-xs text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20">
+-                            {user.role}
+-                        </span>
+-                    </div>
+-                </div>
++            {profileMsg && (
++              <p style={{ fontSize: "0.8125rem", color: profileMsg.type === "ok" ? "#68dbae" : "#ffb4ab" }}>{profileMsg.text}</p>
++            )}
+ 
+-                {/* Update profile */}
+-                <div
+-                    className="rounded-2xl border p-6"
+-                    style={{ background: "var(--card)", borderColor: "var(--card-border)" }}
+-                >
+-                    <h2 className="text-lg font-semibold text-white mb-4">Edit Profile</h2>
+-                    <form onSubmit={handleProfileSubmit} className="flex flex-col gap-4">
+-                        <div className="grid grid-cols-2 gap-4">
+-                            <div className="flex flex-col gap-1.5">
+-                                <label htmlFor="firstName" className="text-sm font-medium text-slate-300">
+-                                    First name
+-                                </label>
+-                                <input
+-                                    id="firstName"
+-                                    type="text"
+-                                    required
+-                                    value={profileForm.firstName}
+-                                    onChange={(e) => setProfileForm({ ...profileForm, firstName: e.target.value })}
+-                                    className="rounded-lg px-4 py-2.5 text-sm bg-white/5 border border-white/10 text-white outline-none focus:border-indigo-500 transition-colors"
+-                                />
+-                            </div>
+-                            <div className="flex flex-col gap-1.5">
+-                                <label htmlFor="lastName" className="text-sm font-medium text-slate-300">
+-                                    Last name
+-                                </label>
+-                                <input
+-                                    id="lastName"
+-                                    type="text"
+-                                    required
+-                                    value={profileForm.lastName}
+-                                    onChange={(e) => setProfileForm({ ...profileForm, lastName: e.target.value })}
+-                                    className="rounded-lg px-4 py-2.5 text-sm bg-white/5 border border-white/10 text-white outline-none focus:border-indigo-500 transition-colors"
+-                                />
+-                            </div>
+-                        </div>
+-                        <div className="flex flex-col gap-1.5">
+-                            <label htmlFor="email" className="text-sm font-medium text-slate-300">
+-                                Email
+-                            </label>
+-                            <input
+-                                id="email"
+-                                type="email"
+-                                required
+-                                value={profileForm.email}
+-                                onChange={(e) => setProfileForm({ ...profileForm, email: e.target.value })}
+-                                className="rounded-lg px-4 py-2.5 text-sm bg-white/5 border border-white/10 text-white outline-none focus:border-indigo-500 transition-colors"
+-                            />
+-                        </div>
+-                        <div className="flex flex-col gap-1.5">
+-                            <label htmlFor="belt" className="text-sm font-medium text-slate-300">
+-                                Belt
+-                            </label>
+-                            <select
+-                                id="belt"
+-                                value={profileForm.belt}
+-                                onChange={(e) => setProfileForm({ ...profileForm, belt: e.target.value })}
+-                                className="rounded-lg px-4 py-2.5 text-sm bg-white/5 border border-white/10 text-white outline-none focus:border-indigo-500 transition-colors"
+-                            >
+-                                <option value="WHITE">White</option>
+-                                <option value="BLUE">Blue</option>
+-                                <option value="PURPLE">Purple</option>
+-                                <option value="BROWN">Brown</option>
+-                                <option value="BLACK">Black</option>
+-                            </select>
+-                        </div>
+-                        {profileMsg && (
+-                            <p
+-                                className={`text-sm px-3 py-2 rounded-lg ${profileMsg.includes("successfully")
+-                                    ? "text-green-400 bg-green-500/10"
+-                                    : "text-red-400 bg-red-500/10"
+-                                    }`}
+-                            >
+-                                {profileMsg}
+-                            </p>
+-                        )}
+-                        <button
+-                            type="submit"
+-                            disabled={profileMutation.isPending}
+-                            className="self-start px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-50"
+-                            style={{ background: "var(--primary)" }}
+-                        >
+-                            {profileMutation.isPending ? "Saving…" : "Save changes"}
+-                        </button>
+-                    </form>
+-                </div>
++            <button
++              type="submit"
++              disabled={profileMutation.isPending}
++              style={{ alignSelf: "flex-start", background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", padding: "0.85rem 2rem", border: "none", borderRadius: 4, cursor: "pointer", opacity: profileMutation.isPending ? 0.7 : 1 }}
++            >
++              {profileMutation.isPending ? "Saving…" : "Save Changes"}
++            </button>
++          </form>
++        )}
++
++        {/* ── Security tab ── */}
++        {tab === "security" && (
++          <form onSubmit={e => { e.preventDefault(); setPwMsg(null); pwMutation.mutate(); }} style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
++            {[
++              { label: "Current Password", key: "oldPassword" as const },
++              { label: "New Password",     key: "newPassword" as const },
++              { label: "Confirm New Password", key: "confirmPassword" as const },
++            ].map(row => (
++              <div key={row.key}>
++                <label style={labelStyle}>{row.label}</label>
++                <input
++                  type="password"
++                  style={inputStyle}
++                  value={pwForm[row.key]}
++                  onChange={e => setPwForm(f => ({ ...f, [row.key]: e.target.value }))}
++                  required
++                  onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.3)")}
++                  onBlur={e => (e.currentTarget.style.boxShadow = "none")}
++                />
++              </div>
++            ))}
++
++            {pwMsg && (
++              <p style={{ fontSize: "0.8125rem", color: pwMsg.type === "ok" ? "#68dbae" : "#ffb4ab" }}>{pwMsg.text}</p>
++            )}
+ 
+-                {/* Change password */}
+-                <div
+-                    className="rounded-2xl border p-6"
+-                    style={{ background: "var(--card)", borderColor: "var(--card-border)" }}
+-                >
+-                    <h2 className="text-lg font-semibold text-white mb-4">Change Password</h2>
+-                    <form onSubmit={handlePwSubmit} className="flex flex-col gap-4">
+-                        {(
+-                            [
+-                                { id: "oldPassword", label: "Current password" },
+-                                { id: "newPassword", label: "New password" },
+-                                { id: "confirmPassword", label: "Confirm new password" },
+-                            ] as const
+-                        ).map(({ id, label }) => (
+-                            <div key={id} className="flex flex-col gap-1.5">
+-                                <label htmlFor={id} className="text-sm font-medium text-slate-300">
+-                                    {label}
+-                                </label>
+-                                <input
+-                                    id={id}
+-                                    type="password"
+-                                    required
+-                                    value={pwForm[id]}
+-                                    onChange={(e) => setPwForm({ ...pwForm, [id]: e.target.value })}
+-                                    className="rounded-lg px-4 py-2.5 text-sm bg-white/5 border border-white/10 text-white outline-none focus:border-indigo-500 transition-colors"
+-                                    placeholder="••••••••"
+-                                />
+-                            </div>
+-                        ))}
+-                        {pwMsg && (
+-                            <p
+-                                className={`text-sm px-3 py-2 rounded-lg ${pwMsg.includes("success")
+-                                    ? "text-green-400 bg-green-500/10"
+-                                    : "text-red-400 bg-red-500/10"
+-                                    }`}
+-                            >
+-                                {pwMsg}
+-                            </p>
++            <button
++              type="submit"
++              disabled={pwMutation.isPending}
++              style={{ alignSelf: "flex-start", background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.15em", padding: "0.85rem 2rem", border: "none", borderRadius: 4, cursor: "pointer", opacity: pwMutation.isPending ? 0.7 : 1 }}
++            >
++              {pwMutation.isPending ? "Updating…" : "Change Password"}
++            </button>
++          </form>
++        )}
++
++        {/* ── Sessions tab ── */}
++        {tab === "sessions" && (
++          <div>
++            {!sessions || sessions.length === 0 ? (
++              <div style={{ textAlign: "center", padding: "3rem 0", color: "#47464c" }}>
++                <span className="material-symbols-outlined" style={{ fontSize: 40, display: "block", marginBottom: 12 }}>video_library</span>
++                <p style={{ fontSize: "0.875rem" }}>No sessions yet. Upload a video from the Studio.</p>
++              </div>
++            ) : (
++              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
++                {sessions.map(pub => {
++                  const statusColor = pub.status === "COMPLETED" ? "#68dbae" : pub.status === "PROCESSING" ? "#f5a623" : pub.status === "ERROR" ? "#ffb4ab" : "#87948c";
++                  return (
++                    <div
++                      key={pub.id}
++                      onClick={() => pub.status === "COMPLETED" && router.push(`/analysis/${pub.id}`)}
++                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem 1.25rem", background: "#1b1b1d", borderRadius: 4, border: "1px solid rgba(61,73,67,0.12)", cursor: pub.status === "COMPLETED" ? "pointer" : "default", transition: "border-color 0.15s" }}
++                      onMouseEnter={e => { if (pub.status === "COMPLETED") (e.currentTarget as HTMLElement).style.borderColor = "rgba(104,219,174,0.25)"; }}
++                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(61,73,67,0.12)"; }}
++                    >
++                      <div style={{ flex: 1, minWidth: 0 }}>
++                        <p style={{ margin: 0, fontWeight: 600, fontSize: "0.875rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{pub.title}</p>
++                        {pub.primaryDetectedClass && (
++                          <p style={{ margin: "4px 0 0", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#68dbae" }}>
++                            {pub.primaryDetectedClass}
++                          </p>
+                         )}
+-                        <button
+-                            type="submit"
+-                            disabled={pwMutation.isPending}
+-                            className="self-start px-5 py-2.5 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-50"
+-                            style={{ background: "var(--primary)" }}
+-                        >
+-                            {pwMutation.isPending ? "Changing…" : "Change password"}
+-                        </button>
+-                    </form>
+-                </div>
+-            </div>
+-        </main>
+-    );
++                      </div>
++                      <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
++                        <span style={{ width: 6, height: 6, borderRadius: "50%", background: statusColor, display: "inline-block" }} />
++                        <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: statusColor }}>
++                          {pub.status}
++                        </span>
++                        {pub.status === "COMPLETED" && (
++                          <span className="material-symbols-outlined" style={{ fontSize: 16, color: "#47464c" }}>chevron_right</span>
++                        )}
++                      </div>
++                    </div>
++                  );
++                })}
++              </div>
++            )}
++          </div>
++        )}
++
++        {/* Sign out */}
++        <div style={{ marginTop: "3rem", paddingTop: "2rem", borderTop: "1px solid rgba(61,73,67,0.15)" }}>
++          <button
++            onClick={handleSignOut}
++            style={{ display: "flex", alignItems: "center", gap: 8, background: "none", border: "1px solid rgba(61,73,67,0.4)", color: "#87948c", fontFamily: "'Manrope', sans-serif", fontWeight: 700, fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.12em", padding: "0.75rem 1.25rem", borderRadius: 4, cursor: "pointer" }}
++          >
++            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>logout</span>
++            Sign Out
++          </button>
++        </div>
++      </main>
++    </div>
++  );
+ }
+diff --git a/frontend/src/components/profile/ProfileModal.tsx b/frontend/src/components/profile/ProfileModal.tsx
+index 012cc15..b930c9f 100644
+--- a/frontend/src/components/profile/ProfileModal.tsx
++++ b/frontend/src/components/profile/ProfileModal.tsx
+@@ -133,7 +133,7 @@ export function ProfileModal({ isOpen, onClose }: { isOpen: boolean; onClose: ()
+                                 <select
+                                     id="belt"
+                                     value={profileForm.belt}
+-                                    onChange={(e) => setProfileForm({ ...profileForm, belt: e.target.value })}
++                                    onChange={(e) => setProfileForm({ ...profileForm, belt: e.target.value as "WHITE" | "BLUE" | "PURPLE" | "BROWN" | "BLACK" })}
+                                     className="rounded-lg px-3 py-2 text-sm bg-zinc-900 border border-zinc-800 text-zinc-100 outline-none focus:border-amber-400"
+                                 >
+                                     <option value="WHITE">Blanco</option>
+diff --git a/frontend/src/lib/types.ts b/frontend/src/lib/types.ts
+index fda67c9..3873ff0 100644
+--- a/frontend/src/lib/types.ts
++++ b/frontend/src/lib/types.ts
+@@ -1,25 +1,101 @@
++// ============================================================
++// Auth types
++// ============================================================
++
+ export interface UserDto {
+-    id?: number;
+-    userName?: string;
+-    password?: string;
+-    firstName?: string;
+-    lastName?: string;
+-    email?: string;
+-    role?: string;
+-    belt?: string;
++  id?: number;
++  userName?: string;
++  password?: string;
++  firstName?: string;
++  lastName?: string;
++  email?: string;
++  role?: string;
++  belt?: "WHITE" | "BLUE" | "PURPLE" | "BROWN" | "BLACK";
+ }
+ 
+ export interface AuthenticatedUserDto {
+-    serviceToken: string;
+-    user: UserDto;
++  serviceToken: string;
++  user: UserDto;
+ }
+ 
+ export interface LoginParamsDto {
+-    userName: string;
+-    password: string;
++  userName: string;
++  password: string;
+ }
+ 
+ export interface ChangePasswordParamsDto {
+-    oldPassword: string;
+-    newPassword: string;
++  oldPassword: string;
++  newPassword: string;
++}
++
++// ============================================================
++// Publication types
++// ============================================================
++
++export type PublicationStatus = "UPLOADED" | "PROCESSING" | "COMPLETED" | "ERROR";
++
++export interface PublicationDto {
++  id: number;
++  title: string;
++  description: string;
++  videoUrl: string;
++  status: PublicationStatus;
++  published: boolean;
++  primaryDetectedClass?: string;
++  tags: string[];
++  authorName?: string;
++  authorId?: number;
++  createdAt?: string;
++  updatedAt?: string;
++}
++
++export interface CreatePublicationDto {
++  title: string;
++  description: string;
++  videoUrl: string;
++  tags?: string[];
++}
++
++export interface PublicationsBlockDto {
++  items: PublicationDto[];
++  existMoreItems: boolean;
++}
++
++// ============================================================
++// Annotation types
++// ============================================================
++
++export interface JointAngles {
++  leftElbowAngle?: number;
++  rightElbowAngle?: number;
++  leftKneeAngle?: number;
++  rightKneeAngle?: number;
++  hipSpineAngle?: number;
++  spineTiltAngle?: number;
++}
++
++export interface AnnotationDto {
++  id: number;
++  frameIndex: number;
++  timestampSeconds: number;
++  detectedClass: string;
++  confidence?: number;
++  jointAngles?: string; // raw JSON string from backend
++  feedback: string;
++  createdAt?: string;
++}
++
++export interface CombatBlock {
++  label: string;
++  technique?: string;
++  category?: string;
++  status?: string;
++  description?: string;
++  visuals?: string[];
++  start?: number;
++  start_timestamp?: number;
++  end?: number;
++  duration: number;
++  peak_confidence?: number;
++  confidence?: number;
+ }

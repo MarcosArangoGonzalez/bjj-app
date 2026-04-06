@@ -1,5 +1,12 @@
 spring:
+  sql:
+    init:
+      # Run init-pgvector.sql BEFORE Hibernate DDL so "vector" type is available
+      mode: always
+      schema-locations: classpath:init-pgvector.sql
   jpa:
+    # Defer Hibernate DDL until after spring.sql.init has run
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: create-drop
       naming:
