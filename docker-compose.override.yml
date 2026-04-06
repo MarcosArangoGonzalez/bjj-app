@@ -1,0 +1,40 @@
+# docker-compose.override.yml — entorno de desarrollo
+# Se carga automáticamente al ejecutar `docker-compose up`.
+# NO commitear .env con secretos reales.
+#
+# Flujo recomendado por servicio:
+#
+#   Servicio        En Docker         Alternativa local más rápida
+#   ──────────────────────────────────────────────────────────────
+#   postgres        siempre           —
+#   backend         sí                ./mvnw spring-boot:run
+#   frontend        opcional          npm run dev
+#
+# El stack de análisis en paridad se levanta desde
+# /home/marcos/Escritorio/bjj-video-recognition-poc-main/scripts/run_bjj_stack.sh
+
+services:
+
+  postgres:
+    ports:
+      - "5432:5432"   # acceso directo desde DBeaver, psql, etc.
+
+  backend:
+    environment:
+      SPRING_DEVTOOLS_RESTART_ENABLED: "true"
+      SPRING_JPA_SHOW_SQL: "false"
+
+  frontend:
+    build:
+      context: ./frontend
+      target: deps                 # para en la stage deps: tiene node_modules, sin build
+    command: npm run dev
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+      WATCHPACK_POLLING: "true"    # necesario en algunos entornos Linux/WSL
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/next.config.ts:/app/next.config.ts
+      - ./frontend/tsconfig.json:/app/tsconfig.json
+      - ./frontend/postcss.config.mjs:/app/postcss.config.mjs

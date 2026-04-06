@@ -9,4 +9,9 @@ public interface PublicationDao extends JpaRepository<Publication, Long>, Custom
 
     Optional<List<Publication>> findByUserId(Long userId);
 
+    List<Publication> findByUserIdOrderByCreatedAtDesc(Long userId);
+
+    // Phase 5C: Data Flywheel - find publications pending vectorization
+    List<Publication> findByVectorizedFalseAndStatus(Publication.PublicationStatus status);
+
 }

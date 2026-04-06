@@ -1,0 +1,49 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# YOLO model binary — downloaded fresh by scripts/download_yolo_model.py
+# bjj_pose_classifier.pkl is intentionally NOT ignored (RF classifier, not downloaded)
+models/yolo11n-pose.pt
+models/*.onnx
+
+# ChromaDB — populated at runtime via volume mount, not baked into the image
+chroma_db/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Large training data dirs
+data/
+massive_bjj_dataset/
+
+# Test artifacts
+.pytest_cache/
+tests/__pycache__/
+
+# VCS
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+*.ipynb
+.ipynb_checkpoints/
+
+# Logs & secrets
+*.log
+.env
+.env.*

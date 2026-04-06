@@ -1,5 +1,6 @@
 package es.udc.bjjapp.backend.model.services;
 
+import es.udc.bjjapp.backend.model.entities.CustomizedPublicationDao;
 import es.udc.bjjapp.backend.model.entities.Publication;
 import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
 import es.udc.bjjapp.backend.model.exceptions.PermissionException;
@@ -47,5 +48,24 @@ public interface PublicationService {
          * Obtiene una publicación por su ID.
          */
         Publication findPublicationById(Long publicationId) throws InstanceNotFoundException;
+
+        /**
+         * Publica una publicación (la hace visible en el feed público).
+         * Solo el propietario puede publicarla y debe estar en estado COMPLETED.
+         */
+        Publication publishPublication(Long userId, Long publicationId)
+                        throws InstanceNotFoundException, PermissionException;
+
+        /**
+         * Returns tags that co-occur with the given keywords and/or selected tags
+         * in COMPLETED publications, ordered by frequency descending.
+         * Already-selected tags are excluded from the result.
+         *
+         * @param keywords  free-text filter (may be null)
+         * @param tagNames  already-selected tags (may be null or empty)
+         * @param limit     maximum number of recommendations (capped internally)
+         */
+        List<CustomizedPublicationDao.TagRecommendation> findRecommendedTags(
+                String keywords, List<String> tagNames, int limit);
 
 }

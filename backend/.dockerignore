@@ -1,0 +1,30 @@
+# Build artifacts — recreated inside Docker by Maven
+target/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+
+# VCS
+.git/
+.gitignore
+
+# Docs & ad-hoc scripts not needed for compilation
+*.md
+AGENTS.md
+test_signup.js
+
+# SQL files — mounted as Postgres init volumes, not needed in the JAR build
+src/sql/
+
+# Test reports
+surefire-reports/
+
+# Logs & secrets
+*.log
+.env
+.env.*

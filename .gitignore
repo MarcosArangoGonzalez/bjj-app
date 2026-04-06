@@ -61,7 +61,7 @@ Thumbs.db
 # --- PYTHON ---
 **/venv/
 **/__pycache__/
-.env
+**/.env
 .ipynb_checkpoints/
 
 # --- AI & DATA (Crucial para el POC) ---
@@ -95,6 +95,13 @@ frontend/bjj-platform/
 # --- Test scripts ---
 backend/test_signup.js
 
+#mcp
+mcp.json
+
 # --- Docker (optional, remove if you want to track) ---
 # Dockerfile
-# docker-compose.yml
+# docker-compose.ymldocker_logs_ai.txt
+patch_*.py
+BJJ_RECOGNITION.pdf
+bjj_analysis_dashboard.html
+*.txt

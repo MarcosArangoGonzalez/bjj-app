@@ -1,0 +1,53 @@
+# ── Node / Next.js ───────────────────────────────────────────
+**/node_modules
+**/.next
+**/turbopack
+
+# ── Java / Maven ─────────────────────────────────────────────
+**/target
+*.iml
+**/.idea
+**/.settings
+**/.classpath
+**/.project
+
+# ── Python ───────────────────────────────────────────────────
+**/venv
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+
+# ── Model binaries (downloaded in Dockerfile) ────────────────
+ai-service/models/*.pt
+ai-service/models/*.onnx
+
+# ── ChromaDB (volume-mounted) ────────────────────────────────
+ai-service/chroma_db
+
+# ── Large training data ──────────────────────────────────────
+ai-service/data
+ai-service/massive_bjj_dataset
+
+# ── Video files ──────────────────────────────────────────────
+**/*.mp4
+**/*.avi
+**/*.mov
+**/*.mkv
+**/*.webm
+
+# ── VCS ──────────────────────────────────────────────────────
+.git
+**/.gitignore
+
+# ── IDE ──────────────────────────────────────────────────────
+**/.vscode
+**/.idea
+
+# ── Logs & secrets ───────────────────────────────────────────
+*.log
+**/*.log
+.env
+.env.*
+**/.env

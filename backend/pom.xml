@@ -8,8 +8,8 @@
     <version>1.0.0</version>
     <packaging>jar</packaging>
     
-    <name>PA Project Backend</name>
-	<description>PA Project Backend</description>
+    <name>bjj-app</name>
+	<description>bjj-app</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -144,7 +144,7 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
-		
+
     </dependencies>
 
     <build>

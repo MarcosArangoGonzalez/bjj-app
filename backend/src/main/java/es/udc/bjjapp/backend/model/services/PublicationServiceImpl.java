@@ -20,7 +20,7 @@ public class PublicationServiceImpl implements PublicationService {
     private PublicationDao publicationDao;
 
     @Autowired
-    private TagDao tagDao;
+    private TagService tagService;
 
     @Autowired
     private PermissionChecker permissionChecker;
@@ -118,13 +118,41 @@ public class PublicationServiceImpl implements PublicationService {
                 .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
     }
 
+    @Override
+    public Publication publishPublication(Long userId, Long publicationId)
+            throws InstanceNotFoundException, PermissionException {
+
+        permissionChecker.checkUser(userId);
+
+        Publication publication = publicationDao.findById(publicationId)
+                .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
+
+        if (!publication.getUser().getId().equals(userId)) {
+            throw new PermissionException();
+        }
+
+        if (publication.getStatus() != Publication.PublicationStatus.COMPLETED) {
+            throw new PermissionException(); // only completed publications can be published
+        }
+
+        publication.setPublished(!publication.isPublished()); // toggle
+        return publication;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CustomizedPublicationDao.TagRecommendation> findRecommendedTags(
+            String keywords, List<String> tagNames, int limit) {
+        return publicationDao.findRecommendedTags(keywords, tagNames, null, limit);
+    }
+
     // ────────────────────────────────────────────────────────────────────────────────
     // Helpers
     // ────────────────────────────────────────────────────────────────────────────────
 
     /**
-     * Resuelve los tagNames: para cada nombre, reutiliza el Tag existente en la DB
-     * o crea uno nuevo (gracias al CascadeType.PERSIST en Publication.tags).
+     * Resolves tag names via TagService (normalize → dedup → create if new)
+     * and assigns them to the publication, replacing any previous tags.
      */
     private void assignTags(Publication publication, List<String> tagNames) {
         if (tagNames == null || tagNames.isEmpty())
@@ -132,10 +160,11 @@ public class PublicationServiceImpl implements PublicationService {
 
         Set<Tag> tags = new HashSet<>();
         for (String name : tagNames) {
-            // findByName para no generar duplicados en la tabla tag
-            Tag tag = tagDao.findByName(name.trim().toLowerCase())
-                    .orElseGet(() -> new Tag(name.trim().toLowerCase()));
-            tags.add(tag);
+            try {
+                tags.add(tagService.resolveOrCreate(name));
+            } catch (IllegalArgumentException ignored) {
+                // skip blank/invalid names
+            }
         }
         publication.setTags(tags);
     }

@@ -3,10 +3,13 @@ package es.udc.bjjapp.backend.model.entities;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
+import org.hibernate.type.SqlTypes;
+import org.hibernate.annotations.JdbcTypeCode;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
+import java.util.Map;
 
 @Entity
 @Table(name = "publication")
@@ -49,6 +52,16 @@ public class Publication {
     @Column(columnDefinition = "vector(384)")
     private float[] embedding;
 
+    @Column(name = "published", nullable = false)
+    private boolean published = false;
+
+    // Phase 5C: Data Flywheel support
+    @Column(name = "vectorized", nullable = false)
+    private boolean vectorized = false;
+
+    @Column(name = "primary_detected_class", length = 60)
+    private String primaryDetectedClass;
+
     @CreationTimestamp
     @Column(name = "createdat", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -57,6 +70,10 @@ public class Publication {
     @Column(name = "updatedat", nullable = false)
     private LocalDateTime updatedAt;
 
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "combat_story", columnDefinition = "jsonb")
+    private List<Map<String, Object>> combatStory;
+ 
     public Publication() {
     }
 
@@ -154,5 +171,37 @@ public class Publication {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public boolean isPublished() {
+        return published;
+    }
+
+    public void setPublished(boolean published) {
+        this.published = published;
+    }
+
+    public boolean isVectorized() {
+        return vectorized;
+    }
+
+    public void setVectorized(boolean vectorized) {
+        this.vectorized = vectorized;
+    }
+
+    public String getPrimaryDetectedClass() {
+        return primaryDetectedClass;
+    }
+
+    public void setPrimaryDetectedClass(String primaryDetectedClass) {
+        this.primaryDetectedClass = primaryDetectedClass;
+    }
+
+    public List<Map<String, Object>> getCombatStory() {
+        return combatStory;
+    }
+
+    public void setCombatStory(List<Map<String, Object>> combatStory) {
+        this.combatStory = combatStory;
     }
 }

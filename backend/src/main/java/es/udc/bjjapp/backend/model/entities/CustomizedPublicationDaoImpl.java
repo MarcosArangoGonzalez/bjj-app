@@ -128,8 +128,9 @@ public class CustomizedPublicationDaoImpl implements CustomizedPublicationDao {
 
         List<String> conditions = new ArrayList<>();
 
-        // Solo publicaciones COMPLETED son visibles en búsquedas
+        // Solo publicaciones COMPLETED y publicadas son visibles en búsquedas
         conditions.add("p.status = :completedStatus");
+        conditions.add("p.published = TRUE");
 
         if (tokens.length > 0) {
             conditions.add(buildJpqlKeywordCondition("p", tokens));
@@ -210,8 +211,9 @@ public class CustomizedPublicationDaoImpl implements CustomizedPublicationDao {
 
         List<String> conditions = new ArrayList<>();
 
-        // Solo publicaciones COMPLETED son visibles en búsquedas
+        // Solo publicaciones COMPLETED y publicadas son visibles en búsquedas
         conditions.add("p.status = 'COMPLETED'");
+        conditions.add("p.published = TRUE");
 
         if (tokens.length > 0) {
             conditions.add(buildNativeKeywordCondition("p", tokens));
@@ -276,8 +278,9 @@ public class CustomizedPublicationDaoImpl implements CustomizedPublicationDao {
 
         List<String> conditions = new ArrayList<>();
 
-        // Solo publicaciones COMPLETED participan en recomendaciones
+        // Solo publicaciones COMPLETED y publicadas participan en recomendaciones
         conditions.add("p.status = 'COMPLETED'");
+        conditions.add("p.published = TRUE");
 
         if (tokens.length > 0) {
             conditions.add(buildNativeKeywordCondition("p", tokens));
