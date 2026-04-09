@@ -20,7 +20,9 @@ public interface PublicationService {
          * Solo el propietario puede editarla.
          */
         Publication updatePublication(Long userId, Long publicationId,
-                        String title, String description, List<String> tagNames)
+                        String title, String description, List<String> practiceTypes, List<String> tagNames,
+                        String primaryTechnique, String primaryPosition, String language, List<String> athletes,
+                        String instructor, String eventName, String academy, String levelTarget)
                         throws InstanceNotFoundException, PermissionException;
 
         /**

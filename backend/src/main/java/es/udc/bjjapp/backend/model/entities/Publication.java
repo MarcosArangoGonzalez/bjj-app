@@ -35,6 +35,9 @@ public class Publication {
     @Column(name = "videourl", nullable = false)
     private String videoUrl;
 
+    @Column(name = "sourcetype", length = 20)
+    private String sourceType;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false)
     private PublicationStatus status = PublicationStatus.PROCESSING;
@@ -61,6 +64,44 @@ public class Publication {
 
     @Column(name = "primary_detected_class", length = 60)
     private String primaryDetectedClass;
+
+    @Column(name = "primary_technique", length = 80)
+    private String primaryTechnique;
+
+    @Column(name = "primary_position", length = 80)
+    private String primaryPosition;
+
+    @Column(name = "language", length = 20)
+    private String language;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "athletes", columnDefinition = "jsonb")
+    private List<String> athletes;
+
+    @Column(name = "instructor", length = 120)
+    private String instructor;
+
+    @Column(name = "event_name", length = 160)
+    private String eventName;
+
+    @Column(name = "academy", length = 160)
+    private String academy;
+
+    @Column(name = "level_target", length = 30)
+    private String levelTarget;
+
+    @Column(name = "curator_name", length = 120)
+    private String curatorName;
+
+    @Column(name = "curated_at")
+    private LocalDateTime curatedAt;
+
+    @Column(name = "curated", nullable = false)
+    private boolean curated = false;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "metadata_confidence", columnDefinition = "jsonb")
+    private Map<String, Object> metadataConfidence;
 
     @CreationTimestamp
     @Column(name = "createdat", nullable = false, updatable = false)
@@ -115,6 +156,14 @@ public class Publication {
 
     public void setVideoUrl(String videoUrl) {
         this.videoUrl = videoUrl;
+    }
+
+    public String getSourceType() {
+        return sourceType;
+    }
+
+    public void setSourceType(String sourceType) {
+        this.sourceType = sourceType;
     }
 
     public PublicationStatus getStatus() {
@@ -195,6 +244,102 @@ public class Publication {
 
     public void setPrimaryDetectedClass(String primaryDetectedClass) {
         this.primaryDetectedClass = primaryDetectedClass;
+    }
+
+    public String getPrimaryTechnique() {
+        return primaryTechnique;
+    }
+
+    public void setPrimaryTechnique(String primaryTechnique) {
+        this.primaryTechnique = primaryTechnique;
+    }
+
+    public String getPrimaryPosition() {
+        return primaryPosition;
+    }
+
+    public void setPrimaryPosition(String primaryPosition) {
+        this.primaryPosition = primaryPosition;
+    }
+
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
+    }
+
+    public List<String> getAthletes() {
+        return athletes;
+    }
+
+    public void setAthletes(List<String> athletes) {
+        this.athletes = athletes;
+    }
+
+    public String getInstructor() {
+        return instructor;
+    }
+
+    public void setInstructor(String instructor) {
+        this.instructor = instructor;
+    }
+
+    public String getEventName() {
+        return eventName;
+    }
+
+    public void setEventName(String eventName) {
+        this.eventName = eventName;
+    }
+
+    public String getAcademy() {
+        return academy;
+    }
+
+    public void setAcademy(String academy) {
+        this.academy = academy;
+    }
+
+    public String getLevelTarget() {
+        return levelTarget;
+    }
+
+    public void setLevelTarget(String levelTarget) {
+        this.levelTarget = levelTarget;
+    }
+
+    public String getCuratorName() {
+        return curatorName;
+    }
+
+    public void setCuratorName(String curatorName) {
+        this.curatorName = curatorName;
+    }
+
+    public LocalDateTime getCuratedAt() {
+        return curatedAt;
+    }
+
+    public void setCuratedAt(LocalDateTime curatedAt) {
+        this.curatedAt = curatedAt;
+    }
+
+    public boolean isCurated() {
+        return curated;
+    }
+
+    public void setCurated(boolean curated) {
+        this.curated = curated;
+    }
+
+    public Map<String, Object> getMetadataConfidence() {
+        return metadataConfidence;
+    }
+
+    public void setMetadataConfidence(Map<String, Object> metadataConfidence) {
+        this.metadataConfidence = metadataConfidence;
     }
 
     public List<Map<String, Object>> getCombatStory() {

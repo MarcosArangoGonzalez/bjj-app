@@ -78,4 +78,11 @@ public class CommonControllerAdvice {
 
 	}
 
+	@ExceptionHandler(IllegalArgumentException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	@ResponseBody
+	public ErrorsDto handleIllegalArgumentException(IllegalArgumentException exception) {
+		return new ErrorsDto(exception.getMessage());
+	}
+
 }

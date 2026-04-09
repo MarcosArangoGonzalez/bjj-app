@@ -33,16 +33,33 @@ export interface ChangePasswordParamsDto {
 // ============================================================
 
 export type PublicationStatus = "UPLOADED" | "PROCESSING" | "COMPLETED" | "ERROR";
+export type PracticeType = "gi" | "nogi";
+export type SourceType = "local" | "youtube" | "direct_url";
 
 export interface PublicationDto {
   id: number;
   title: string;
   description: string;
   videoUrl: string;
+  sourceType?: SourceType;
   status: PublicationStatus;
   published: boolean;
   primaryDetectedClass?: string;
+  primaryTechnique?: string;
+  primaryPosition?: string;
+  language?: string;
+  practiceType?: PracticeType;
+  practiceTypes?: PracticeType[];
   tags: string[];
+  combatStory?: Record<string, unknown>[];
+  athletes?: string[];
+  instructor?: string;
+  eventName?: string;
+  academy?: string;
+  levelTarget?: "beginner" | "intermediate" | "advanced" | "all_levels";
+  curatorName?: string;
+  curatedAt?: string;
+  metadataConfidence?: Record<string, unknown>;
   authorName?: string;
   authorId?: number;
   createdAt?: string;
@@ -53,6 +70,7 @@ export interface CreatePublicationDto {
   title: string;
   description: string;
   videoUrl: string;
+  sourceType?: SourceType;
   tags?: string[];
 }
 
@@ -98,4 +116,29 @@ export interface CombatBlock {
   duration: number;
   peak_confidence?: number;
   confidence?: number;
+}
+
+// ============================================================
+// RAG types
+// ============================================================
+
+export interface RagQueryFilters {
+  category?: string;
+  technique?: string;
+}
+
+export interface RagQueryRequest {
+  query: string;
+  filters?: RagQueryFilters;
+}
+
+export interface RagSource {
+  publication_id?: string;
+  title?: string;
+  block_index?: number | null;
+}
+
+export interface RagQueryResponse {
+  answer: string;
+  sources: RagSource[];
 }

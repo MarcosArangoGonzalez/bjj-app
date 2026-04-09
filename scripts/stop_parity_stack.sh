@@ -2,6 +2,17 @@
 
 set -Eeuo pipefail
 
-POC_ROOT="${POC_ROOT:-/home/marcos/Escritorio/bjj-video-recognition-poc-main}"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+AI_CONTAINER_NAME="${AI_CONTAINER_NAME:-bjj-app-ai-service-rag}"
 
-exec "$POC_ROOT/scripts/stop_bjj_stack.sh"
+cd "$ROOT_DIR"
+
+if docker ps -a --format '{{.Names}}' | grep -Fxq "$AI_CONTAINER_NAME"; then
+  echo "[parity] Stopping $AI_CONTAINER_NAME"
+  docker rm -f "$AI_CONTAINER_NAME" >/dev/null
+else
+  echo "[parity] $AI_CONTAINER_NAME not running"
+fi
+
+echo "[parity] Stopping frontend + backend + postgres"
+docker compose stop frontend backend postgres

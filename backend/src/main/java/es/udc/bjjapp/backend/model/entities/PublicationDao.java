@@ -14,4 +14,6 @@ public interface PublicationDao extends JpaRepository<Publication, Long>, Custom
     // Phase 5C: Data Flywheel - find publications pending vectorization
     List<Publication> findByVectorizedFalseAndStatus(Publication.PublicationStatus status);
 
+    List<Publication> findByStatusOrderByCreatedAtAsc(Publication.PublicationStatus status);
+
 }

@@ -14,9 +14,12 @@ import cv2
 import logging
 import tempfile
 import os
-from typing import Optional
-from langchain_core.documents import Document
+import time
+from typing import TYPE_CHECKING, Optional
 from config import Settings
+
+if TYPE_CHECKING:
+    from services.rag_service import RagService
 
 logger = logging.getLogger(__name__)
 
@@ -31,22 +34,30 @@ class FlywheelService:
     - Batch processing with error isolation
     """
 
-    def __init__(self, vectorstore, settings: Settings):
+    def __init__(self, rag_service: "RagService", settings: Settings):
         """
         Initialize Flywheel service.
 
         Args:
-            vectorstore: ChromaDB instance from RagService
+            rag_service: RagService instance used for publication indexing
             settings: Application settings with API keys
         """
-        self.vectorstore = vectorstore
+        self.rag_service = rag_service
+        self.vectorstore = rag_service.vectorstore
         self.settings = settings
+        self.batch_size = max(1, int(getattr(settings, "flywheel_batch_size", 50)))
         self.roboflow_available = bool(settings.roboflow_api_key) if hasattr(settings, 'roboflow_api_key') else False
 
         if not self.roboflow_available:
             logger.warning("⚠️  Roboflow API key not configured - hard example upload disabled")
         else:
             logger.info("✓ Roboflow integration enabled for hard example upload")
+
+    def _iter_batches(self, publications: list[dict]) -> list[list[dict]]:
+        return [
+            publications[index:index + self.batch_size]
+            for index in range(0, len(publications), self.batch_size)
+        ]
 
     async def run_vectorization(self) -> dict:
         """
@@ -57,20 +68,21 @@ class FlywheelService:
 
         Process:
         1. GET /api/v1/publications/vectorization-pending (X-Internal-Secret header)
-        2. For each publication:
-            - Build content: technique + title + description + tags
-            - Create Document with metadata
-            - vectorstore.add_documents([doc])
+        2. Partition publications into batches (default: 50)
+        3. For each publication in each batch:
+            - Build master + block documents
+            - Add them to ChromaDB
             - PATCH /api/v1/publications/{id}/vectorized
         3. Isolated error handling: failure on one pub doesn't stop the batch
 
         Security: Uses X-Internal-Secret header for Java internal API communication.
         """
+        started_at = time.perf_counter()
         processed_count = 0
         failed_count = 0
         errors = []
 
-        logger.info("[Flywheel] Starting vectorization loop")
+        logger.info("[Flywheel] Starting vectorization loop (batch_size=%d)", self.batch_size)
 
         try:
             # Fetch publications pending vectorization from Java
@@ -88,72 +100,88 @@ class FlywheelService:
                 response.raise_for_status()
                 publications = response.json()
 
-            logger.info(f"[Flywheel] Found {len(publications)} publications pending vectorization")
+            total_publications = len(publications)
+            batches = self._iter_batches(publications)
+            logger.info(
+                "[Flywheel] Found %d publications pending vectorization (%d batches)",
+                total_publications,
+                len(batches),
+            )
 
-            # Process each publication
-            for pub in publications:
-                try:
-                    pub_id = pub.get("id")
-                    if not pub_id:
-                        logger.error("[Flywheel] Publication missing ID - skipping")
-                        failed_count += 1
-                        continue
+            for batch_index, batch in enumerate(batches, start=1):
+                batch_started_at = time.perf_counter()
+                batch_processed = 0
+                batch_failed = 0
+                logger.info(
+                    "[Flywheel] Starting batch %d/%d (%d publications)",
+                    batch_index,
+                    len(batches),
+                    len(batch),
+                )
 
-                    # Build content for vectorization
-                    technique = pub.get("primaryDetectedClass", "general")
-                    title = pub.get("title", "")
-                    description = pub.get("description", "")
-                    tags = ", ".join(pub.get("tagNames", []))
+                for pub in batch:
+                    try:
+                        pub_id = pub.get("id")
+                        if not pub_id:
+                            logger.error("[Flywheel] Publication missing ID - skipping")
+                            failed_count += 1
+                            batch_failed += 1
+                            continue
 
-                    content = (
-                        f"Técnica: {technique}\n"
-                        f"{title}: {description}\n"
-                        f"Tags: {tags}"
-                    )
+                        counts = self.rag_service.index_publication(pub)
 
-                    # Create Document with metadata
-                    doc = Document(
-                        page_content=content,
-                        metadata={
-                            "technique": technique,
-                            "technique_family": "user_generated",
-                            "source": "USER_VALIDATED",
-                            "publication_id": str(pub_id)
-                        }
-                    )
+                        # Mark as vectorized in Java
+                        async with httpx.AsyncClient(timeout=30.0) as client:
+                            headers = {}
+                            if hasattr(self.settings, 'internal_secret') and self.settings.internal_secret:
+                                headers["X-Internal-Secret"] = self.settings.internal_secret
 
-                    # Add to ChromaDB
-                    self.vectorstore.add_documents([doc])
+                            response = await client.patch(
+                                f"{self.settings.java_callback_url.rsplit('/api/v1', 1)[0]}/api/v1/publications/{pub_id}/vectorized",
+                                headers=headers
+                            )
+                            response.raise_for_status()
 
-                    # Mark as vectorized in Java
-                    async with httpx.AsyncClient(timeout=30.0) as client:
-                        headers = {}
-                        if hasattr(self.settings, 'internal_secret') and self.settings.internal_secret:
-                            headers["X-Internal-Secret"] = self.settings.internal_secret
-
-                        response = await client.patch(
-                            f"{self.settings.java_callback_url.rsplit('/api/v1', 1)[0]}/api/v1/publications/{pub_id}/vectorized",
-                            headers=headers
+                        logger.info(
+                            "[Flywheel] ✓ Vectorized publication %s (master=%d, blocks=%d)",
+                            pub_id,
+                            counts["master_docs"],
+                            counts["block_docs"],
                         )
-                        response.raise_for_status()
+                        processed_count += 1
+                        batch_processed += 1
 
-                    logger.info(f"[Flywheel] ✓ Vectorized publication {pub_id} (technique={technique})")
-                    processed_count += 1
+                    except Exception as e:
+                        error_msg = f"Publication {pub.get('id', 'unknown')}: {str(e)}"
+                        logger.error(f"[Flywheel] ✗ {error_msg}")
+                        errors.append(error_msg)
+                        failed_count += 1
+                        batch_failed += 1
 
-                except Exception as e:
-                    error_msg = f"Publication {pub.get('id', 'unknown')}: {str(e)}"
-                    logger.error(f"[Flywheel] ✗ {error_msg}")
-                    errors.append(error_msg)
-                    failed_count += 1
+                logger.info(
+                    "[Flywheel] Completed batch %d/%d in %.2fs — processed=%d, failed=%d",
+                    batch_index,
+                    len(batches),
+                    time.perf_counter() - batch_started_at,
+                    batch_processed,
+                    batch_failed,
+                )
 
             logger.info(
-                f"[Flywheel] Vectorization loop completed — "
-                f"processed={processed_count}, failed={failed_count}"
+                "[Flywheel] Vectorization loop completed in %.2fs — processed=%d, failed=%d, total=%d",
+                time.perf_counter() - started_at,
+                processed_count,
+                failed_count,
+                total_publications,
             )
 
             return {
                 "processed": processed_count,
                 "failed": failed_count,
+                "total": total_publications,
+                "batch_size": self.batch_size,
+                "batch_count": len(batches),
+                "duration_seconds": round(time.perf_counter() - started_at, 2),
                 "errors": errors
             }
 
@@ -162,6 +190,10 @@ class FlywheelService:
             return {
                 "processed": 0,
                 "failed": 0,
+                "total": 0,
+                "batch_size": self.batch_size,
+                "batch_count": 0,
+                "duration_seconds": round(time.perf_counter() - started_at, 2),
                 "errors": [f"HTTP error: {str(exc)}"]
             }
         except Exception as exc:
@@ -169,6 +201,10 @@ class FlywheelService:
             return {
                 "processed": 0,
                 "failed": 0,
+                "total": 0,
+                "batch_size": self.batch_size,
+                "batch_count": 0,
+                "duration_seconds": round(time.perf_counter() - started_at, 2),
                 "errors": [f"Unexpected error: {str(exc)}"]
             }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useMemo } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/store/authStore";
@@ -13,13 +13,9 @@ import {
   uploadVideo,
   publishPublication,
 } from "@/lib/publicationService";
-import type { PublicationDto } from "@/lib/types";
-
+import type { PublicationDto, SourceType } from "@/lib/types";
 // ── Helpers ────────────────────────────────────────────────
-const TAG_SUGGESTIONS = [
-  "Submission", "Guard", "Takedown", "Sweep", "Escape",
-  "Pass", "Mount", "Back", "Armbar", "Choke", "Leg Lock",
-];
+type StudioSourceType = "local" | "youtube" | "direct";
 
 function Toggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
@@ -67,11 +63,8 @@ export default function StudioPage() {
   const urlInputRef = useRef<HTMLInputElement>(null);
 
   // Form state
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const [sourceType, setSourceType] = useState<StudioSourceType>("local");
   const [videoUrl, setVideoUrl] = useState("");
-  const [tags, setTags] = useState<string[]>([]);
-  const [tagInput, setTagInput] = useState("");
   const [autoTag, setAutoTag] = useState(true);
   const [biometric, setBiometric] = useState(false);
   const [fileSelected, setFileSelected] = useState<File | null>(null);
@@ -84,21 +77,28 @@ export default function StudioPage() {
   // Upload mutation: creates publication then starts analysis
   const submitMutation = useMutation({
     mutationFn: async () => {
-      let resolvedUrl = videoUrl;
+      let resolvedUrl = "";
 
-      // Local file: upload to backend shared storage first, get back local:<uuid>.mp4
-      if (!resolvedUrl && fileSelected) {
+      if (sourceType === "local") {
+        if (!fileSelected) {
+          throw new Error("Select a local video file first.");
+        }
         const { videoUrl: uploadedUrl } = await uploadVideo(fileSelected);
         resolvedUrl = uploadedUrl;
+      } else {
+        resolvedUrl = videoUrl.trim();
       }
 
-      if (!resolvedUrl) throw new Error("Please provide a video URL or select a file.");
+      if (!resolvedUrl) {
+        throw new Error(sourceType === "youtube" ? "Paste a YouTube URL first." : "Paste a video URL first.");
+      }
 
       const pub = await createPublication({
-        title: (title || fileSelected?.name || "Training Session").slice(0, 60),
-        description: description || "BJJ training session",
+        title: (fileSelected?.name || "Training Session").replace(/\.[^.]+$/, "").slice(0, 60),
+        description: "BJJ training session",
         videoUrl: resolvedUrl,
-        tags,
+        sourceType: sourceType === "direct" ? "direct_url" : (sourceType as SourceType),
+        tags: [],
       });
       // Auto-start analysis after creation
       await startAnalysis(pub.id, autoTag, biometric);
@@ -119,29 +119,19 @@ export default function StudioPage() {
     setDragOver(false);
     const f = e.dataTransfer.files[0];
     if (f && f.type.startsWith("video/")) {
+      setSourceType("local");
+      setVideoUrl("");
       setFileSelected(f);
-      if (!title) setTitle(f.name.replace(/\.[^.]+$/, ""));
     }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (f) {
+      setSourceType("local");
+      setVideoUrl("");
       setFileSelected(f);
-      if (!title) setTitle(f.name.replace(/\.[^.]+$/, ""));
     }
-  };
-
-  const addTag = (t: string) => {
-    const clean = t.trim();
-    if (clean && !tags.includes(clean)) setTags(ts => [...ts, clean]);
-    setTagInput("");
-  };
-
-  const removeTag = (t: string) => setTags(ts => ts.filter(x => x !== t));
-
-  const handleTagKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === ",") { e.preventDefault(); addTag(tagInput); }
   };
 
   const publishMutation = useMutation({
@@ -161,6 +151,21 @@ export default function StudioPage() {
   });
 
   if (!mounted || !user) return null;
+
+  const sourceOptions: Array<{ icon: string; label: string; value: StudioSourceType }> = [
+    { icon: "upload_file", label: "Local File", value: "local" },
+    { icon: "smart_display", label: "YouTube Link", value: "youtube" },
+    { icon: "link", label: "Direct URL", value: "direct" },
+  ];
+
+  const sourceInputLabel = sourceType === "youtube"
+    ? "Paste a YouTube URL"
+    : "Paste a direct video URL";
+  const sourceInputPlaceholder = sourceType === "youtube"
+    ? "https://youtube.com/watch?v=..."
+    : "https://cdn.example.com/video.mp4";
+  const canSubmit = submitMutation.isPending
+    || (sourceType === "local" ? !fileSelected : !videoUrl.trim());
 
   return (
     <div style={{ background: "#131315", minHeight: "100vh", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif" }}>
@@ -212,30 +217,28 @@ export default function StudioPage() {
                   Source Selection
                 </h3>
                 <nav style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  {[
-                    { icon: "upload_file", label: "Local File",      active: !videoUrl },
-                    { icon: "smart_display", label: "YouTube Link",  active: videoUrl.includes("youtube") || videoUrl.includes("youtu.be") },
-                    { icon: "link", label: "Direct URL",             active: videoUrl && !videoUrl.includes("youtube") },
-                  ].map(s => (
+                  {sourceOptions.map(s => (
                     <button
                       key={s.label}
                       type="button"
                       onClick={() => {
-                          if (s.label === "Local File") {
+                          setSourceType(s.value);
+                          setError("");
+                          if (s.value === "local") {
                             setVideoUrl("");
-                            fileInputRef.current?.click();
                           } else {
                             setFileSelected(null);
+                            setDragOver(false);
                             setTimeout(() => urlInputRef.current?.focus(), 50);
                           }
                         }}
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.85rem 1rem", borderRadius: 2, background: s.active ? "rgba(104,219,174,0.08)" : "transparent", border: s.active ? "1px solid rgba(104,219,174,0.2)" : "1px solid transparent", color: s.active ? "#68dbae" : "#87948c", cursor: "pointer", transition: "all 0.15s" }}
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0.85rem 1rem", borderRadius: 2, background: sourceType === s.value ? "rgba(104,219,174,0.08)" : "transparent", border: sourceType === s.value ? "1px solid rgba(104,219,174,0.2)" : "1px solid transparent", color: sourceType === s.value ? "#68dbae" : "#87948c", cursor: "pointer", transition: "all 0.15s" }}
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                         <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{s.icon}</span>
                         <span style={{ fontWeight: 700, fontSize: "0.8125rem" }}>{s.label}</span>
                       </div>
-                      {s.active && <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#68dbae", display: "inline-block" }} />}
+                      {sourceType === s.value && <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#68dbae", display: "inline-block" }} />}
                     </button>
                   ))}
                 </nav>
@@ -246,161 +249,95 @@ export default function StudioPage() {
             </div>
           </section>
 
-          {/* ── Col 2: Drop zone ── */}
+          {/* ── Col 2: Source Input ── */}
           <section style={{ gridColumn: "span 12 / span 12", gridColumnEnd: "span 8" }}>
-            <div
-              onDragOver={e => { e.preventDefault(); setDragOver(true); }}
-              onDragLeave={() => setDragOver(false)}
-              onDrop={handleFileDrop}
-              onClick={() => !videoUrl && fileInputRef.current?.click()}
-              style={{
-                position: "relative", background: "#1b1b1d",
-                border: `2px dashed ${dragOver || fileSelected ? "rgba(104,219,174,0.6)" : "rgba(61,73,67,0.4)"}`,
-                borderRadius: 4, display: "flex", flexDirection: "column", alignItems: "center",
-                justifyContent: "center", padding: "3rem 2rem", minHeight: 300, textAlign: "center",
-                cursor: "pointer", transition: "border-color 0.3s",
-              }}
-            >
-              {fileSelected ? (
-                <>
-                  <span className="material-symbols-outlined icon-filled" style={{ fontSize: 40, color: "#68dbae", marginBottom: 12 }}>video_file</span>
-                  <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "#e5e1e4", marginBottom: 4 }}>
-                    {fileSelected.name}
-                  </p>
-                  <p style={{ color: "#87948c", fontSize: "0.8125rem" }}>
-                    {(fileSelected.size / 1024 / 1024).toFixed(1)} MB
-                  </p>
-                  <button
-                    type="button"
-                    onClick={e => { e.stopPropagation(); setFileSelected(null); }}
-                    style={{ marginTop: 12, background: "none", border: "1px solid rgba(61,73,67,0.4)", color: "#87948c", padding: "0.4rem 0.75rem", borderRadius: 2, cursor: "pointer", fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" }}
-                  >
-                    Remove
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div style={{ width: 72, height: 72, borderRadius: "50%", background: "rgba(104,219,174,0.08)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, transition: "transform 0.2s" }}>
-                    <span className="material-symbols-outlined icon-filled" style={{ fontSize: 36, color: "#68dbae" }}>add_circle</span>
-                  </div>
-                  <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.2rem", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>
-                    Drop your session here
-                  </h4>
-                  <p style={{ color: "#87948c", fontSize: "0.875rem", maxWidth: 320, lineHeight: 1.6, marginBottom: 16 }}>
-                    Drag and drop MP4, MOV or AVI files — or paste a YouTube / direct URL below.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}
-                    style={{ padding: "0.6rem 1.5rem", background: "#2a2a2c", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", borderRadius: 2, cursor: "pointer" }}
-                  >
-                    Browse Files
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Video URL input */}
-            <div style={{ marginTop: "1rem" }}>
-              <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#87948c", marginBottom: 6 }}>
-                Or paste a video URL (YouTube, direct MP4…)
-              </label>
-              <input
-                ref={urlInputRef}
-                type="url"
-                value={videoUrl}
-                onChange={e => setVideoUrl(e.target.value)}
-                placeholder="https://youtube.com/watch?v=..."
-                style={{ width: "100%", background: "#201f21", border: "none", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.875rem", padding: "0.85rem 1rem", outline: "none", borderRadius: 2 }}
-                onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.4)")}
-                onBlur={e => (e.currentTarget.style.boxShadow = "none")}
-              />
-            </div>
+            {sourceType === "local" ? (
+              <div
+                onDragOver={e => { e.preventDefault(); setDragOver(true); }}
+                onDragLeave={() => setDragOver(false)}
+                onDrop={handleFileDrop}
+                onClick={() => fileInputRef.current?.click()}
+                style={{
+                  position: "relative", background: "#1b1b1d",
+                  border: `2px dashed ${dragOver || fileSelected ? "rgba(104,219,174,0.6)" : "rgba(61,73,67,0.4)"}`,
+                  borderRadius: 4, display: "flex", flexDirection: "column", alignItems: "center",
+                  justifyContent: "center", padding: "3rem 2rem", minHeight: 300, textAlign: "center",
+                  cursor: "pointer", transition: "border-color 0.3s",
+                }}
+              >
+                {fileSelected ? (
+                  <>
+                    <span className="material-symbols-outlined icon-filled" style={{ fontSize: 40, color: "#68dbae", marginBottom: 12 }}>video_file</span>
+                    <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "#e5e1e4", marginBottom: 4 }}>
+                      {fileSelected.name}
+                    </p>
+                    <p style={{ color: "#87948c", fontSize: "0.8125rem" }}>
+                      {(fileSelected.size / 1024 / 1024).toFixed(1)} MB
+                    </p>
+                    <button
+                      type="button"
+                      onClick={e => { e.stopPropagation(); setFileSelected(null); }}
+                      style={{ marginTop: 12, background: "none", border: "1px solid rgba(61,73,67,0.4)", color: "#87948c", padding: "0.4rem 0.75rem", borderRadius: 2, cursor: "pointer", fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" }}
+                    >
+                      Remove
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div style={{ width: 72, height: 72, borderRadius: "50%", background: "rgba(104,219,174,0.08)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16, transition: "transform 0.2s" }}>
+                      <span className="material-symbols-outlined icon-filled" style={{ fontSize: 36, color: "#68dbae" }}>add_circle</span>
+                    </div>
+                    <h4 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.2rem", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>
+                      Drop your session here
+                    </h4>
+                    <p style={{ color: "#87948c", fontSize: "0.875rem", maxWidth: 320, lineHeight: 1.6, marginBottom: 16 }}>
+                      Drag and drop MP4, MOV or AVI files, or click the button below.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}
+                      style={{ padding: "0.6rem 1.5rem", background: "#2a2a2c", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", borderRadius: 2, cursor: "pointer" }}
+                    >
+                      Add Video
+                    </button>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div style={{ background: "#1b1b1d", borderRadius: 4, padding: "2rem", minHeight: 300, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <label style={{ display: "block", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", color: "#87948c", marginBottom: 10 }}>
+                  {sourceInputLabel}
+                </label>
+                <input
+                  ref={urlInputRef}
+                  type="url"
+                  value={videoUrl}
+                  onChange={e => setVideoUrl(e.target.value)}
+                  placeholder={sourceInputPlaceholder}
+                  style={{ width: "100%", background: "#201f21", border: "none", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.875rem", padding: "0.85rem 1rem", outline: "none", borderRadius: 2 }}
+                  onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.4)")}
+                  onBlur={e => (e.currentTarget.style.boxShadow = "none")}
+                />
+                <p style={{ marginTop: 12, color: "#87948c", fontSize: "0.8125rem", lineHeight: 1.6 }}>
+                  {sourceType === "youtube"
+                    ? "Paste a standard YouTube link. The analyzer will keep the external source."
+                    : "Paste a direct URL reachable by the backend, ideally an MP4 or similar video file."}
+                </p>
+              </div>
+            )}
           </section>
 
-          {/* ── Metadata row ── */}
-          <section style={{ gridColumn: "1 / -1", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem", marginTop: 8 }}>
-
-            {/* Left: title + description */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-              <div>
-                <label style={labelStyle}>Session Title</label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={e => setTitle(e.target.value)}
-                  placeholder="Rolling at Renzo's — Blue Belt Sparring"
-                  style={{ width: "100%", background: "#201f21", border: "none", color: "#e5e1e4", fontFamily: "'Space Grotesk', sans-serif", fontSize: "1.1rem", fontWeight: 600, padding: "0.9rem 1rem", outline: "none", borderRadius: 2 }}
-                  onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.3)")}
-                  onBlur={e => (e.currentTarget.style.boxShadow = "none")}
-                />
-              </div>
-              <div>
-                <label style={labelStyle}>Technical Notes</label>
-                <textarea
-                  value={description}
-                  onChange={e => setDescription(e.target.value)}
-                  placeholder="Describe the session, techniques practiced, focus areas..."
-                  rows={4}
-                  style={{ width: "100%", background: "#201f21", border: "none", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.875rem", lineHeight: 1.6, padding: "0.9rem 1rem", outline: "none", resize: "none", borderRadius: 2 }}
-                  onFocus={e => (e.currentTarget.style.boxShadow = "0 0 0 1px rgba(104,219,174,0.3)")}
-                  onBlur={e => (e.currentTarget.style.boxShadow = "none")}
-                />
-              </div>
-            </div>
-
-            {/* Right: tags + info */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-              <div>
-                <label style={labelStyle}>Taxonomy Tags</label>
-                {/* Tag pills */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
-                  {tags.map(t => (
-                    <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "0.25rem 0.6rem", borderRadius: 2, background: "rgba(104,219,174,0.12)", border: "1px solid rgba(104,219,174,0.25)", color: "#68dbae", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                      <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#68dbae", display: "inline-block" }} />
-                      {t}
-                      <button type="button" onClick={() => removeTag(t)} style={{ background: "none", border: "none", color: "#68dbae", cursor: "pointer", padding: 0, lineHeight: 1, marginLeft: 2 }}>
-                        <span className="material-symbols-outlined" style={{ fontSize: 12 }}>close</span>
-                      </button>
-                    </span>
-                  ))}
-                  {/* Input */}
-                  <input
-                    type="text"
-                    value={tagInput}
-                    onChange={e => setTagInput(e.target.value)}
-                    onKeyDown={handleTagKeyDown}
-                    placeholder="+ Add tag"
-                    style={{ padding: "0.25rem 0.6rem", background: "transparent", border: "1px dashed rgba(61,73,67,0.6)", color: "#87948c", fontSize: "0.625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", outline: "none", borderRadius: 2, minWidth: 80 }}
-                    onFocus={e => (e.currentTarget.style.borderColor = "rgba(104,219,174,0.5)")}
-                    onBlur={e => { e.currentTarget.style.borderColor = "rgba(61,73,67,0.6)"; if (tagInput.trim()) addTag(tagInput); }}
-                  />
-                </div>
-                {/* Suggestions */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
-                  {TAG_SUGGESTIONS.filter(s => !tags.includes(s)).slice(0, 7).map(s => (
-                    <button key={s} type="button" onClick={() => addTag(s)} style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#47464c", background: "transparent", border: "1px solid rgba(61,73,67,0.3)", padding: "0.2rem 0.5rem", borderRadius: 2, cursor: "pointer", transition: "all 0.15s" }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "#68dbae"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(104,219,174,0.3)"; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "#47464c"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(61,73,67,0.3)"; }}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* AI Info card */}
-              <div style={{ padding: "1.25rem", background: "#1b1b1d", borderRadius: 4, borderLeft: "2px solid #68dbae" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
-                  <span className="material-symbols-outlined" style={{ color: "#68dbae", fontSize: 20 }}>info</span>
-                  <div>
-                    <h5 style={{ fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 4 }}>
-                      AI Analysis Ready
-                    </h5>
-                    <p style={{ fontSize: "0.75rem", color: "#bccac1", lineHeight: 1.5 }}>
-                      YOLOv11 pose detection + RAG biomechanical coaching. Analysis runs asynchronously — results appear in ~60–120 seconds.
-                    </p>
-                  </div>
+          <section style={{ gridColumn: "1 / -1", marginTop: 8 }}>
+            <div style={{ padding: "1.25rem", background: "#1b1b1d", borderRadius: 4, borderLeft: "2px solid #68dbae", maxWidth: 520 }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <span className="material-symbols-outlined" style={{ color: "#68dbae", fontSize: 20 }}>info</span>
+                <div>
+                  <h5 style={{ fontSize: "0.6875rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 4 }}>
+                    AI Analysis Ready
+                  </h5>
+                  <p style={{ fontSize: "0.75rem", color: "#bccac1", lineHeight: 1.5 }}>
+                    YOLOv11 pose detection + RAG biomechanical coaching. Analysis runs asynchronously — results appear in ~60–120 seconds.
+                  </p>
                 </div>
               </div>
             </div>
@@ -419,7 +356,7 @@ export default function StudioPage() {
           <button
             type="button"
             onClick={() => { setError(""); submitMutation.mutate(); }}
-            disabled={submitMutation.isPending || (!fileSelected && !videoUrl)}
+            disabled={canSubmit}
             style={{
               display: "flex", alignItems: "center", gap: 10,
               padding: "1.2rem 3rem",
@@ -427,8 +364,8 @@ export default function StudioPage() {
               color: "#003121",
               fontFamily: "'Space Grotesk', sans-serif", fontWeight: 900,
               fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.15em",
-              border: "none", borderRadius: 2, cursor: submitMutation.isPending || (!fileSelected && !videoUrl) ? "not-allowed" : "pointer",
-              opacity: (!fileSelected && !videoUrl) ? 0.4 : 1,
+              border: "none", borderRadius: 2, cursor: canSubmit ? "not-allowed" : "pointer",
+              opacity: canSubmit ? 0.4 : 1,
               transition: "all 0.2s",
             }}
           >
@@ -509,14 +446,3 @@ export default function StudioPage() {
     </div>
   );
 }
-
-const labelStyle: React.CSSProperties = {
-  display: "block",
-  fontSize: "0.625rem",
-  fontFamily: "'Manrope', sans-serif",
-  fontWeight: 700,
-  textTransform: "uppercase",
-  letterSpacing: "0.15em",
-  color: "#87948c",
-  marginBottom: 8,
-};

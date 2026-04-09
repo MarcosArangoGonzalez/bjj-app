@@ -17,6 +17,8 @@ public class CreatePublicationDto {
     @NotBlank
     private String videoUrl;
 
+    private String sourceType;
+
     private List<String> tags;
 
     public CreatePublicationDto() {}
@@ -29,6 +31,9 @@ public class CreatePublicationDto {
 
     public String getVideoUrl() { return videoUrl; }
     public void setVideoUrl(String videoUrl) { this.videoUrl = videoUrl; }
+
+    public String getSourceType() { return sourceType; }
+    public void setSourceType(String sourceType) { this.sourceType = sourceType; }
 
     public List<String> getTags() { return tags; }
     public void setTags(List<String> tags) { this.tags = tags; }

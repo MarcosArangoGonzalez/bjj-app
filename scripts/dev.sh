@@ -13,20 +13,20 @@ usage() {
 Usage: ./scripts/dev.sh <command>
 
 Commands:
-  infra-up       Start postgres + backend in Docker for local/PoC development
+  infra-up       Start postgres + backend in Docker
   infra-down     Stop postgres + backend containers
   infra-reset    Remove postgres + backend containers and network
   frontend-up    Start frontend container
   frontend-down  Stop frontend container
-  parity-up      Start the working parity stack via the PoC scripts
-  parity-down    Stop the parity stack via the PoC scripts
-  status         Show Docker and local parity process status
+  parity-up      Start backend + ai-service parity stack (Docker + mounted PoC pipeline)
+  parity-down    Stop the parity stack
+  status         Show Docker and ai-service parity container status
   health         Probe the main local endpoints used during development
   help           Show this help
 
 Notes:
-  - 'infra-up' is the base mode for: backend in Docker + PoC services/local frontend outside Docker.
-  - 'parity-up' delegates to the PoC stack that was used for the working analysis path.
+  - 'infra-up' starts only postgres + backend.
+  - 'parity-up' starts the current ai-service on :8082 and mounts the PoC Python code at /opt/poc-python.
   - HOST_VIDEOS_DIR defaults to /tmp/storage/videos.
 EOF
 }
@@ -36,8 +36,8 @@ ensure_dirs() {
 }
 
 require_poc_root() {
-  if [[ ! -d "$POC_ROOT" ]]; then
-    echo "[error] POC_ROOT does not exist: $POC_ROOT" >&2
+  if [[ ! -d "$POC_ROOT/python" ]]; then
+    echo "[error] POC_ROOT/python does not exist: $POC_ROOT/python" >&2
     exit 1
   fi
 }
@@ -74,43 +74,34 @@ case "$cmd" in
   parity-up)
     require_poc_root
     ensure_dirs
-    echo "[dev] Starting parity stack via $POC_ROOT/scripts/run_bjj_stack.sh"
-    exec "$POC_ROOT/scripts/run_bjj_stack.sh"
+    echo "[dev] Starting parity stack via $ROOT_DIR/scripts/run_parity_stack.sh"
+    exec "$ROOT_DIR/scripts/run_parity_stack.sh"
     ;;
 
   parity-down)
-    require_poc_root
-    echo "[dev] Stopping parity stack via $POC_ROOT/scripts/stop_bjj_stack.sh"
-    exec "$POC_ROOT/scripts/stop_bjj_stack.sh"
+    echo "[dev] Stopping parity stack via $ROOT_DIR/scripts/stop_parity_stack.sh"
+    exec "$ROOT_DIR/scripts/stop_parity_stack.sh"
     ;;
 
   status)
     echo "[dev] Docker compose status"
     docker compose ps
     echo
-    echo "[dev] Local parity processes"
-    for pid_file in /tmp/bjj-ai-service.pid /tmp/bjj-frontend.pid /tmp/bjj-poc-yolo.pid /tmp/bjj-poc-spring.pid; do
-      if [[ -f "$pid_file" ]]; then
-        pid="$(cat "$pid_file")"
-        if kill -0 "$pid" >/dev/null 2>&1; then
-          echo "  up   $(basename "$pid_file" .pid) pid=$pid"
-        else
-          echo "  dead $(basename "$pid_file" .pid) pid=$pid"
-        fi
-      else
-        echo "  off  $(basename "$pid_file" .pid)"
-      fi
-    done
+    echo "[dev] ai-service parity container"
+    if docker ps --format '{{.Names}}' | grep -Fxq bjj-app-ai-service-rag; then
+      echo "  up   bjj-app-ai-service-rag"
+    elif docker ps -a --format '{{.Names}}' | grep -Fxq bjj-app-ai-service-rag; then
+      echo "  down bjj-app-ai-service-rag"
+    else
+      echo "  off  bjj-app-ai-service-rag"
+    fi
     ;;
 
   health)
     set +e
     for url in \
-      "http://localhost:5432" \
       "http://localhost:8080/api/v1/health" \
-      "http://localhost:8081/health" \
-      "http://localhost:8090/api/videos" \
-      "http://localhost:8091/health" \
+      "http://localhost:8082/health" \
       "http://localhost:3000"; do
       printf '%-40s' "$url"
       if curl -fsS "$url" >/dev/null 2>&1; then

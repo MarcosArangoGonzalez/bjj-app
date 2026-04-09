@@ -74,19 +74,22 @@ Usa [scripts/dev.sh](/home/marcos/Escritorio/TFG/pa/bjj-app/scripts/dev.sh) para
 
 ### Modos recomendados
 
-Infra Docker + PoC local:
+Infra Docker base:
 
 ```bash
 ./scripts/dev.sh infra-up
-cd /home/marcos/Escritorio/bjj-video-recognition-poc-main
-./scripts/run_bjj_stack.sh
 ```
 
-Paridad completa:
+Paridad actual end-to-end:
 
 ```bash
 ./scripts/dev.sh parity-up
 ```
+
+Eso levanta:
+- `postgres` + `backend` en Docker
+- `ai-service` actual en `:8082`
+- montaje del POC en `/opt/poc-python` para `python_parity_mode`
 
 Parar la paridad:
 

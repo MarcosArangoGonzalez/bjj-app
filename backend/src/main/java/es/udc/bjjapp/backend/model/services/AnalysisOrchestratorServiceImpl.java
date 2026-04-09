@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -130,6 +131,7 @@ public class AnalysisOrchestratorServiceImpl implements AnalysisOrchestratorServ
 
         // 4. Calcular la clase predominante para la carátula de la publicación
         updatePrimaryDetectedClass(publication, callbackDto);
+        updateCurationMetadata(publication, callbackDto);
 
         // 4b. Extraer y persistir tags de la IA en Publication.tags
         applyAiTagsToPublication(publication, callbackDto);
@@ -276,6 +278,95 @@ public class AnalysisOrchestratorServiceImpl implements AnalysisOrchestratorServ
                 .orElse("Scramble");
             publication.setPrimaryDetectedClass(primaryClass);
         }
+    }
+
+    private void updateCurationMetadata(Publication publication, PythonCallbackDto callbackDto) {
+        if (publication.getSourceType() == null || publication.getSourceType().isBlank()) {
+            publication.setSourceType(inferSourceType(publication.getVideoUrl()));
+        }
+
+        if (publication.getPrimaryTechnique() == null || publication.getPrimaryTechnique().isBlank()) {
+            findDominantStoryValue(callbackDto.getCombatStory(), "SUBMISSION", "TRANSITION")
+                    .ifPresent(publication::setPrimaryTechnique);
+        }
+
+        if (publication.getPrimaryPosition() == null || publication.getPrimaryPosition().isBlank()) {
+            findDominantStoryValue(callbackDto.getCombatStory(), "POSITION")
+                    .ifPresent(publication::setPrimaryPosition);
+        }
+
+        if (publication.getLanguage() == null || publication.getLanguage().isBlank()) {
+            publication.setLanguage("en");
+        }
+
+        publication.setMetadataConfidence(buildMetadataConfidence(callbackDto));
+    }
+
+    private java.util.Optional<String> findDominantStoryValue(List<Map<String, Object>> story, String... categories) {
+        if (story == null || story.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        Set<String> allowed = Set.of(categories);
+        return story.stream()
+                .filter(Objects::nonNull)
+                .filter(block -> allowed.contains(String.valueOf(block.get("category"))))
+                .max(Comparator.comparingInt(block -> {
+                    Object conf = block.get("confidence");
+                    return conf instanceof Number ? ((Number) conf).intValue() : 0;
+                }))
+                .map(block -> {
+                    String technique = block.get("technique") instanceof String ? (String) block.get("technique") : null;
+                    String label = block.get("label") instanceof String ? (String) block.get("label") : null;
+                    return technique != null && !technique.isBlank() ? technique : label;
+                })
+                .filter(value -> value != null && !value.isBlank());
+    }
+
+    private Map<String, Object> buildMetadataConfidence(PythonCallbackDto callbackDto) {
+        double frameAverage = 0.0;
+        if (callbackDto.getFrames() != null && !callbackDto.getFrames().isEmpty()) {
+            frameAverage = callbackDto.getFrames().stream()
+                    .map(DetectedFrameDto::getConfidence)
+                    .filter(Objects::nonNull)
+                    .mapToDouble(Double::doubleValue)
+                    .average()
+                    .orElse(0.0);
+        }
+
+        double storyAverage = 0.0;
+        if (callbackDto.getCombatStory() != null && !callbackDto.getCombatStory().isEmpty()) {
+            storyAverage = callbackDto.getCombatStory().stream()
+                    .map(block -> block.get("confidence"))
+                    .filter(Number.class::isInstance)
+                    .map(Number.class::cast)
+                    .mapToDouble(Number::doubleValue)
+                    .average()
+                    .orElse(0.0);
+        }
+
+        return Map.of(
+                "analysis_average_confidence", frameAverage,
+                "story_average_confidence", storyAverage,
+                "frame_count", callbackDto.getFrames() != null ? callbackDto.getFrames().size() : 0,
+                "story_block_count", callbackDto.getCombatStory() != null ? callbackDto.getCombatStory().size() : 0
+        );
+    }
+
+    private String inferSourceType(String videoUrl) {
+        if (videoUrl == null || videoUrl.isBlank()) {
+            return null;
+        }
+        String lowered = videoUrl.trim().toLowerCase();
+        if (lowered.startsWith("local:")) {
+            return "local";
+        }
+        if (lowered.contains("youtube.com") || lowered.contains("youtu.be")) {
+            return "youtube";
+        }
+        if (lowered.startsWith("http://") || lowered.startsWith("https://")) {
+            return "direct_url";
+        }
+        return "direct_url";
     }
 
     /**

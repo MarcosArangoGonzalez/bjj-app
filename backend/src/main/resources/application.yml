@@ -35,7 +35,7 @@ project:
     signKey: W27sJe29ATI7dR3juV5lWkT9WgS2C8RT
     expirationMinutes: 1440
   ai-service:
-    url: ${AI_SERVICE_URL:http://host.docker.internal:8081}
+    url: ${AI_SERVICE_URL:http://host.docker.internal:8082}
     callback-url: ${AI_CALLBACK_URL:http://localhost:8080/api/v1/analysis/webhook}
     webhook-secret: ${AI_WEBHOOK_SECRET:dev-secret-change-in-prod}
     internal-secret: ${AI_INTERNAL_SECRET:dev-internal-secret-change-in-prod}

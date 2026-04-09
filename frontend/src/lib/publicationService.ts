@@ -44,7 +44,20 @@ export async function deletePublication(id: number): Promise<void> {
 
 export async function updatePublication(
   id: number,
-  data: { title?: string; description?: string; tags?: string[] }
+  data: {
+    title?: string;
+    description?: string;
+    practiceTypes?: ("gi" | "nogi")[];
+    tags?: string[];
+    primaryTechnique?: string;
+    primaryPosition?: string;
+    language?: string;
+    athletes?: string[];
+    instructor?: string;
+    eventName?: string;
+    academy?: string;
+    levelTarget?: "beginner" | "intermediate" | "advanced" | "all_levels";
+  }
 ): Promise<PublicationDto> {
   const res = await api.patch<PublicationDto>(`/api/v1/publications/${id}`, data);
   return res.data;

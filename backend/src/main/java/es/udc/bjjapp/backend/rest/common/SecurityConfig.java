@@ -51,12 +51,14 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.PATCH, "/api/v1/publications/*").hasAuthority("USER")
 						.requestMatchers(HttpMethod.POST, "/api/v1/publications/*/publish").hasAuthority("USER")
 						.requestMatchers(HttpMethod.DELETE, "/api/v1/publications/*").hasAuthority("USER")
+						.requestMatchers(HttpMethod.POST, "/api/v1/rag/query").authenticated()
 						// Tag vocabulary and recommendations — public read
 						.requestMatchers(HttpMethod.GET, "/api/v1/tags").permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/v1/publications/recommended-tags").permitAll()
 						// Phase 5C: Internal API for Data Flywheel
 						// No JWT required — Python validates X-Internal-Secret header
 						.requestMatchers(HttpMethod.GET, "/api/v1/publications/vectorization-pending").permitAll()
+						.requestMatchers(HttpMethod.GET, "/api/v1/publications/completed-for-rag").permitAll()
 						.requestMatchers(HttpMethod.PATCH, "/api/v1/publications/*/vectorized").permitAll()
 						// Triggering an analysis requires an authenticated user
 						.requestMatchers(HttpMethod.POST, "/api/v1/analysis/*/start").hasAuthority("USER")

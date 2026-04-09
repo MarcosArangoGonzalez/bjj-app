@@ -74,6 +74,18 @@ public class InternalController {
                 .collect(Collectors.toList());
     }
 
+    @GetMapping("/completed-for-rag")
+    public List<Map<String, Object>> getCompletedForRag(
+            @RequestHeader("X-Internal-Secret") String secret) {
+
+        validateInternalSecret(secret);
+
+        return publicationDao.findByStatusOrderByCreatedAtAsc(Publication.PublicationStatus.COMPLETED)
+                .stream()
+                .map(this::toPublicationDto)
+                .collect(Collectors.toList());
+    }
+
     /**
      * Marks a publication as vectorized after Python adds it to ChromaDB.
      *
@@ -124,6 +136,11 @@ public class InternalController {
         dto.put("tagNames", pub.getTags().stream()
                 .map(Tag::getName)
                 .collect(Collectors.toList()));
+        dto.put("combatStory", pub.getCombatStory());
+        dto.put("sourceType", pub.getSourceType());
+        dto.put("createdAt", pub.getCreatedAt() != null ? pub.getCreatedAt().toString() : null);
+        dto.put("curated", pub.isCurated());
+        dto.put("status", pub.getStatus() != null ? pub.getStatus().name() : null);
         return dto;
     }
 }

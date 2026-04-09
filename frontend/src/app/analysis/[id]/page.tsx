@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/store/authStore";
 import { getPublication, startAnalysis, deletePublication, getCombatStory, getAnnotations, updatePublication, publishPublication } from "@/lib/publicationService";
-import type { PublicationDto, CombatBlock, AnnotationDto } from "@/lib/types";
+import type { PublicationDto, CombatBlock, AnnotationDto, PracticeType } from "@/lib/types";
+import { buildPublicationTags, normalizeTag, splitMetadataTags } from "@/lib/tagTaxonomy";
+import { extractYouTubeVideoId } from "@/lib/videoSources";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -36,13 +38,157 @@ const CLASS_LABELS: Record<string, string> = {
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const PRACTICE_TYPE_OPTIONS: PracticeType[] = ["gi", "nogi"];
+const SUBMISSION_TAGS = new Set([
+  "armbar",
+  "kimura",
+  "triangle",
+  "triangle_choke",
+  "rear_naked_choke",
+  "guillotine",
+  "guillotine_choke",
+  "heel_hook",
+  "ankle_lock",
+  "straight_ankle_lock",
+  "toe_hold",
+  "americana",
+  "omoplata",
+  "kneebar",
+  "inside_heel_hook",
+  "outside_heel_hook",
+]);
+const TRANSITION_TAGS = new Set([
+  "pass",
+  "guard_pass",
+  "sweep",
+  "reversal",
+  "takedown",
+  "transition",
+  "entry",
+  "escape",
+  "roll",
+  "triangle_choke_setup",
+]);
+const POSITION_TAGS = new Set([
+  "mount",
+  "side_control",
+  "back_control",
+  "closed_guard",
+  "open_guard",
+  "half_guard",
+  "leg_entanglement",
+  "ashi_garami",
+  "standing",
+]);
+
+function normalizeTechniqueTag(value?: string): string | null {
+  const normalized = normalizeTag(value ?? "");
+  if (!normalized || normalized === "gi" || normalized === "nogi") {
+    return null;
+  }
+  return normalized;
+}
+
+function inferTagsFromStory(story: CombatBlock[]): string[] {
+  const inferred: string[] = [];
+
+  const pushTag = (value?: string) => {
+    const normalized = normalizeTechniqueTag(value);
+    if (normalized && !inferred.includes(normalized)) {
+      inferred.push(normalized);
+    }
+  };
+
+  for (const block of story) {
+    pushTag(block.technique);
+    pushTag(block.label);
+    pushTag(block.category);
+    if (block.status) {
+      pushTag(block.status);
+    }
+  }
+
+  return inferred.filter(tag => !["position", "submission", "transition", "completed", "secured", "attempted"].includes(tag));
+}
+
+function formatTimestamp(seconds?: number): string {
+  if (seconds == null) {
+    return "";
+  }
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
+
+function buildDescriptionFromStory(story: CombatBlock[]): string {
+  const blocks = story.filter(block => (block.description && block.description.trim()) || (block.label && block.label.trim()));
+  if (!blocks.length) {
+    return "";
+  }
+
+  return blocks.slice(0, 6).map((block, index) => {
+    const category = (block.category ?? "Phase").toLowerCase();
+    const label = block.label || block.technique || "Sequence";
+    const status = block.status ? ` (${block.status.toLowerCase()})` : "";
+    const time = formatTimestamp(block.start_timestamp ?? block.start);
+    const detail = block.description?.trim();
+    const visuals = block.visuals && block.visuals.length > 0
+      ? ` Visual cues: ${block.visuals.join(", ")}.`
+      : "";
+    const lead = index === 0
+      ? `At ${time || "the start"}, the ${category} is ${label}${status}.`
+      : `At ${time || "the next phase"}, the sequence moves into ${label}${status}.`;
+
+    if (!detail) {
+      return `${lead}${visuals}`.trim();
+    }
+
+    return `${lead} ${detail}${visuals}`.trim();
+  }).join(" ");
+}
+
+function inferPrimaryTechnique(story: CombatBlock[], fallback?: string): string {
+  const ranked = story
+    .filter(block => block.category === "SUBMISSION" || block.category === "TRANSITION")
+    .sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
+  return ranked[0]?.technique ?? ranked[0]?.label ?? fallback ?? "";
+}
+
+function inferPrimaryPosition(story: CombatBlock[]): string {
+  const ranked = story
+    .filter(block => block.category === "POSITION")
+    .sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0));
+  return ranked[0]?.technique ?? ranked[0]?.label ?? "";
+}
+
+function shouldAutofillDescription(description: string): boolean {
+  const value = description.trim();
+  if (!value) {
+    return true;
+  }
+  if (value === "BJJ training session" || value === "Training Session") {
+    return true;
+  }
+  return /^(POSITION|TRANSITION|SUBMISSION)\s*:/.test(value);
+}
 
 function labelToCategory(label?: string): "POSITION" | "SUBMISSION" | "TRANSITION" {
-  const lowered = (label ?? "").toLowerCase();
-  if (/(armbar|kimura|triangle|choke|guillotine|lock|americana|omoplata)/.test(lowered)) {
+  const normalized = normalizeTag(label ?? "");
+  if (SUBMISSION_TAGS.has(normalized)) {
     return "SUBMISSION";
   }
-  if (/(pass|sweep|reversal|takedown|transition|entry|escape|roll)/.test(lowered)) {
+  if (TRANSITION_TAGS.has(normalized)) {
+    return "TRANSITION";
+  }
+  if (POSITION_TAGS.has(normalized)) {
+    return "POSITION";
+  }
+
+  const lowered = normalized.toLowerCase();
+  if (/(armbar|kimura|triangle|choke|guillotine|heel_hook|ankle_lock|toe_hold|americana|omoplata|kneebar|lock)/.test(lowered)) {
+    return "SUBMISSION";
+  }
+  if (/(pass|sweep|reversal|takedown|transition|entry|escape|roll|setup)/.test(lowered)) {
     return "TRANSITION";
   }
   return "POSITION";
@@ -374,28 +520,71 @@ function EditModal({
   pub: PublicationDto;
   story: CombatBlock[];
   onClose: () => void;
-  onSave: (data: { title: string; description: string; tags: string[] }) => void;
+  onSave: (data: {
+    title: string;
+    description: string;
+    practiceTypes: PracticeType[];
+    tags: string[];
+    primaryTechnique: string;
+    primaryPosition: string;
+    language: string;
+    athletes: string[];
+    instructor: string;
+    eventName: string;
+    academy: string;
+    levelTarget?: "beginner" | "intermediate" | "advanced" | "all_levels";
+  }) => void;
 }) {
+  const metadata = splitMetadataTags(pub.tags ?? []);
+  const inferredTags = inferTagsFromStory(story);
+  const initialDescription = shouldAutofillDescription(pub.description)
+    ? (buildDescriptionFromStory(story) || pub.description)
+    : pub.description;
   const [title, setTitle] = useState(pub.title);
-  const [description, setDescription] = useState(pub.description);
-  const [tags, setTags] = useState<string[]>(pub.tags ?? []);
+  const [description, setDescription] = useState(initialDescription);
+  const [practiceTypes, setPracticeTypes] = useState<PracticeType[]>(
+    (pub.practiceTypes && pub.practiceTypes.length > 0)
+      ? pub.practiceTypes
+      : metadata.practiceTypes
+  );
+  const [tags, setTags] = useState<string[]>(
+    metadata.freeTags.length > 0 ? metadata.freeTags : inferredTags
+  );
+  const [primaryTechnique, setPrimaryTechnique] = useState(pub.primaryTechnique ?? inferPrimaryTechnique(story, pub.primaryDetectedClass));
+  const [primaryPosition, setPrimaryPosition] = useState(pub.primaryPosition ?? inferPrimaryPosition(story));
+  const [language, setLanguage] = useState(pub.language ?? "en");
+  const [athletesInput, setAthletesInput] = useState((pub.athletes ?? []).join(", "));
+  const [instructor, setInstructor] = useState(pub.instructor ?? "");
+  const [eventName, setEventName] = useState(pub.eventName ?? "");
+  const [academy, setAcademy] = useState(pub.academy ?? "");
+  const [levelTarget, setLevelTarget] = useState<"beginner" | "intermediate" | "advanced" | "all_levels" | "">(pub.levelTarget ?? "");
   const [tagInput, setTagInput] = useState("");
 
   const addTag = (t: string) => {
-    const clean = t.trim().toLowerCase().replace(/\s+/g, "_");
+    const clean = normalizeTag(t);
+    if (clean === "gi" || clean === "nogi") {
+      setPracticeTypes(current => current.includes(clean) ? current : [...current, clean]);
+      setTagInput("");
+      return;
+    }
     if (clean && !tags.includes(clean)) setTags(ts => [...ts, clean]);
     setTagInput("");
   };
   const removeTag = (t: string) => setTags(ts => ts.filter(x => x !== t));
+  const togglePracticeType = (value: PracticeType) => {
+    setPracticeTypes(current =>
+      current.includes(value)
+        ? current.filter(item => item !== value)
+        : [...current, value]
+    );
+  };
 
   const autoFillDescription = () => {
     if (!story.length) return;
-    const parts = story.slice(0, 6).map(b => {
-      const cat = (b.category ?? "BLOCK").toUpperCase();
-      const lbl = b.label || b.technique || "";
-      return `${cat}: ${lbl}`;
-    });
-    setDescription(parts.join(" → "));
+    setDescription(buildDescriptionFromStory(story));
+    if (tags.length === 0) {
+      setTags(inferTagsFromStory(story));
+    }
   };
 
   const tagCategoryColor = (tag: string) => {
@@ -452,6 +641,117 @@ function EditModal({
 
         {/* Tags */}
         <div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.9rem", marginBottom: "1rem" }}>
+            <div>
+              <label style={modalLabelStyle}>Primary Technique</label>
+              <input
+                type="text"
+                value={primaryTechnique}
+                onChange={e => setPrimaryTechnique(e.target.value)}
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+            <div>
+              <label style={modalLabelStyle}>Primary Position</label>
+              <input
+                type="text"
+                value={primaryPosition}
+                onChange={e => setPrimaryPosition(e.target.value)}
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+            <div>
+              <label style={modalLabelStyle}>Language</label>
+              <input
+                type="text"
+                value={language}
+                onChange={e => setLanguage(e.target.value)}
+                placeholder="en"
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+            <div>
+              <label style={modalLabelStyle}>Target Level</label>
+              <select
+                value={levelTarget}
+                onChange={e => setLevelTarget(e.target.value as "beginner" | "intermediate" | "advanced" | "all_levels" | "")}
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              >
+                <option value="">Select level</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+                <option value="all_levels">All levels</option>
+              </select>
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.9rem", marginBottom: "1rem" }}>
+            <div>
+              <label style={modalLabelStyle}>Athletes</label>
+              <input
+                type="text"
+                value={athletesInput}
+                onChange={e => setAthletesInput(e.target.value)}
+                placeholder="Athlete A, Athlete B"
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+            <div>
+              <label style={modalLabelStyle}>Instructor</label>
+              <input
+                type="text"
+                value={instructor}
+                onChange={e => setInstructor(e.target.value)}
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+            <div>
+              <label style={modalLabelStyle}>Event</label>
+              <input
+                type="text"
+                value={eventName}
+                onChange={e => setEventName(e.target.value)}
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+            <div>
+              <label style={modalLabelStyle}>Academy</label>
+              <input
+                type="text"
+                value={academy}
+                onChange={e => setAcademy(e.target.value)}
+                style={{ width: "100%", background: "#131315", border: "1px solid rgba(61,73,67,0.3)", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif", fontSize: "0.8125rem", padding: "0.7rem 0.8rem", outline: "none", borderRadius: 3, boxSizing: "border-box" }}
+              />
+            </div>
+          </div>
+
+          <label style={modalLabelStyle}>Practice Type</label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: "1rem" }}>
+            {PRACTICE_TYPE_OPTIONS.map(option => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => togglePracticeType(option)}
+                style={{
+                  padding: "0.45rem 0.8rem",
+                  borderRadius: 2,
+                  border: practiceTypes.includes(option) ? "1px solid rgba(104,219,174,0.4)" : "1px solid rgba(61,73,67,0.3)",
+                  background: practiceTypes.includes(option) ? "rgba(104,219,174,0.12)" : "transparent",
+                  color: practiceTypes.includes(option) ? "#68dbae" : "#87948c",
+                  fontSize: "0.625rem",
+                  fontFamily: "'Manrope', sans-serif",
+                  fontWeight: 800,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.1em",
+                  cursor: "pointer",
+                }}
+              >
+                {option === "nogi" ? "No-Gi" : "Gi"}
+              </button>
+            ))}
+          </div>
+
           <label style={modalLabelStyle}>Tags</label>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 8 }}>
             {tags.map(t => {
@@ -489,8 +789,27 @@ function EditModal({
             Cancel
           </button>
           <button
-            onClick={() => onSave({ title, description, tags })}
-            style={{ padding: "0.65rem 1.25rem", background: "#68dbae", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.1em", border: "none", borderRadius: 3, cursor: "pointer" }}
+            onClick={() => {
+              if (practiceTypes.length === 0) {
+                return;
+              }
+              onSave({
+                title,
+                description,
+                practiceTypes,
+                tags: buildPublicationTags(practiceTypes, tags),
+                primaryTechnique,
+                primaryPosition,
+                language,
+                athletes: athletesInput.split(",").map(v => v.trim()).filter(Boolean),
+                instructor,
+                eventName,
+                academy,
+                levelTarget: levelTarget || undefined,
+              });
+            }}
+            disabled={practiceTypes.length === 0}
+            style={{ padding: "0.65rem 1.25rem", background: "#68dbae", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.1em", border: "none", borderRadius: 3, cursor: practiceTypes.length > 0 ? "pointer" : "not-allowed", opacity: practiceTypes.length > 0 ? 1 : 0.55 }}
           >
             Save Changes
           </button>
@@ -690,7 +1009,20 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
   });
 
   const updateMutation = useMutation({
-    mutationFn: (data: { title: string; description: string; tags: string[] }) =>
+    mutationFn: (data: {
+      title: string;
+      description: string;
+      practiceTypes: PracticeType[];
+      tags: string[];
+      primaryTechnique: string;
+      primaryPosition: string;
+      language: string;
+      athletes: string[];
+      instructor: string;
+      eventName: string;
+      academy: string;
+      levelTarget?: "beginner" | "intermediate" | "advanced" | "all_levels";
+    }) =>
       updatePublication(publicationId, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["publication", publicationId] });
@@ -709,10 +1041,7 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
 
   if (!mounted || !user) return null;
 
-  const isYouTube = pub?.videoUrl?.includes("youtube") || pub?.videoUrl?.includes("youtu.be");
-  const ytId = isYouTube
-    ? pub?.videoUrl.match(/(?:v=|youtu\.be\/)([^&?/]+)/)?.[1]
-    : null;
+  const ytId = extractYouTubeVideoId(pub?.videoUrl);
   const localVideoStreamUrl =
     pub?.videoUrl?.startsWith("local:")
       ? `${API_BASE_URL}/api/v1/publications/${publicationId}/video`

@@ -33,6 +33,7 @@ CREATE TABLE Publication (
     status VARCHAR(20) NOT NULL,
     published BOOLEAN NOT NULL DEFAULT FALSE,
     vectorized BOOLEAN NOT NULL DEFAULT FALSE,
+    curated BOOLEAN NOT NULL DEFAULT FALSE,
     primary_detected_class VARCHAR(60),
     combat_story JSONB,
     userid BIGINT NOT NULL,

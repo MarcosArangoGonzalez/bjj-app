@@ -4,9 +4,13 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "@/store/authStore";
-import { findPublications, getCombatStory, getRecommendedTags } from "@/lib/publicationService";
+import { findPublications, getCombatStory, getMyPublications } from "@/lib/publicationService";
 import type { PublicationDto, CombatBlock } from "@/lib/types";
+import { extractYouTubeVideoId } from "@/lib/videoSources";
 import Link from "next/link";
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
+const PAGE_SIZE = 12;
 
 // ── Belt helpers ─────────────────────────────────────────────
 const BELT_COLOR: Record<string, string> = {
@@ -86,13 +90,106 @@ function MiniTimeline({ pubId }: { pubId: number }) {
   );
 }
 
+function VideoThumbnail({ src, title }: { src: string; title: string }) {
+  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    let objectUrl: string | null = null;
+
+    const video = document.createElement("video");
+    video.preload = "metadata";
+    video.muted = true;
+    video.playsInline = true;
+    video.crossOrigin = "anonymous";
+
+    const cleanup = () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+      }
+    };
+
+    const captureFrame = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 1280;
+        canvas.height = video.videoHeight || 720;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          throw new Error("Canvas context unavailable");
+        }
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        objectUrl = canvas.toDataURL("image/jpeg", 0.82);
+        if (active) {
+          setThumbnailUrl(objectUrl);
+        }
+      } catch {
+        if (active) {
+          setFailed(true);
+        }
+      } finally {
+        cleanup();
+      }
+    };
+
+    const handleLoadedData = () => {
+      const targetTime = Math.min(Math.max(video.duration * 0.12, 0.4), 3);
+      if (Number.isFinite(targetTime) && targetTime > 0) {
+        video.currentTime = targetTime;
+      } else {
+        captureFrame();
+      }
+    };
+
+    const handleSeeked = () => {
+      captureFrame();
+    };
+
+    const handleError = () => {
+      if (active) {
+        setFailed(true);
+      }
+      cleanup();
+    };
+
+    setThumbnailUrl(null);
+    setFailed(false);
+    video.addEventListener("loadeddata", handleLoadedData);
+    video.addEventListener("seeked", handleSeeked);
+    video.addEventListener("error", handleError);
+    video.src = src;
+
+    return () => {
+      active = false;
+      video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("seeked", handleSeeked);
+      video.removeEventListener("error", handleError);
+      cleanup();
+    };
+  }, [src]);
+
+  if (thumbnailUrl && !failed) {
+    return <img src={thumbnailUrl} alt={title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />;
+  }
+
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <span className="material-symbols-outlined" style={{ fontSize: 40, color: "#353437" }}>video_library</span>
+    </div>
+  );
+}
+
 // ── Publication card ─────────────────────────────────────────
 function PublicationCard({ pub }: { pub: PublicationDto }) {
   const router = useRouter();
-  const isYouTube = pub.videoUrl?.includes("youtube") || pub.videoUrl?.includes("youtu.be");
-  const ytId = isYouTube
-    ? pub.videoUrl.match(/(?:v=|youtu\.be\/)([^&?/]+)/)?.[1]
-    : null;
+  const ytId = extractYouTubeVideoId(pub.videoUrl);
+  const playbackUrl = pub.videoUrl?.startsWith("local:")
+    ? `${API_BASE_URL}/api/v1/publications/${pub.id}/video`
+    : pub.videoUrl;
 
   const thumb = ytId
     ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`
@@ -109,6 +206,8 @@ function PublicationCard({ pub }: { pub: PublicationDto }) {
       <div style={{ aspectRatio: "16/9", background: "#0e0e10", position: "relative", overflow: "hidden" }}>
         {thumb ? (
           <img src={thumb} alt={pub.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : playbackUrl ? (
+          <VideoThumbnail src={playbackUrl} title={pub.title} />
         ) : (
           <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <span className="material-symbols-outlined" style={{ fontSize: 40, color: "#353437" }}>video_library</span>
@@ -202,27 +301,65 @@ export default function HomePage() {
     return () => clearTimeout(t);
   }, [search]);
 
-  const { data, isLoading, isFetching } = useQuery({
-    queryKey: ["publications", debouncedSearch, activeTags, page],
+  const { data: myPublications = [], isLoading: myLoading, isFetching: myFetching } = useQuery<PublicationDto[]>({
+    queryKey: ["myPublications", user?.id],
+    queryFn: getMyPublications,
+    enabled: mounted && !!user,
+  });
+
+  const { data: publicBlock, isLoading: publicLoading, isFetching: publicFetching } = useQuery({
+    queryKey: ["publications", debouncedSearch, activeTags],
     queryFn: () => findPublications({
       keywords: debouncedSearch || undefined,
       tags: activeTags.length > 0 ? activeTags : undefined,
-      page,
-      size: 12,
+      page: 0,
+      size: 100,
     }),
     enabled: mounted && !!user,
     placeholderData: (prev) => prev,
   });
 
-  const { data: recommendedTags = [] } = useQuery({
-    queryKey: ["recommended-tags", debouncedSearch, activeTags],
-    queryFn: () => getRecommendedTags({
-      keywords: debouncedSearch || undefined,
-      tags: activeTags.length > 0 ? activeTags : undefined,
-      limit: 12,
-    }),
-    enabled: mounted && !!user,
+  const allPublications = Array.from(
+    [...myPublications, ...(publicBlock?.items ?? [])].reduce((acc, pub) => {
+      acc.set(pub.id, pub);
+      return acc;
+    }, new Map<number, PublicationDto>()).values()
+  );
+
+  const isLoading = myLoading || publicLoading;
+  const isFetching = myFetching || publicFetching;
+
+  const filteredPublications = allPublications.filter(pub => {
+    const matchesKeywords = !debouncedSearch.trim()
+      || pub.title.toLowerCase().includes(debouncedSearch.toLowerCase())
+      || pub.description.toLowerCase().includes(debouncedSearch.toLowerCase())
+      || pub.tags?.some(tag => tag.toLowerCase().includes(debouncedSearch.toLowerCase()))
+      || pub.primaryDetectedClass?.toLowerCase().includes(debouncedSearch.toLowerCase());
+
+    const matchesTags = activeTags.length === 0
+      || activeTags.every(tag => pub.tags?.includes(tag));
+
+    return matchesKeywords && matchesTags;
   });
+
+  const recommendedTags = Array.from(
+    filteredPublications.reduce((acc, pub) => {
+      for (const tag of pub.tags ?? []) {
+        if (activeTags.includes(tag)) {
+          continue;
+        }
+        acc.set(tag, (acc.get(tag) ?? 0) + 1);
+      }
+      return acc;
+    }, new Map<string, number>())
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 12)
+    .map(([name, supportCount]) => ({ name, supportCount }));
+
+  const pageStart = page * PAGE_SIZE;
+  const pagedItems = filteredPublications.slice(pageStart, pageStart + PAGE_SIZE);
+  const hasMoreItems = pageStart + PAGE_SIZE < filteredPublications.length;
 
   const toggleTag = (tag: string) => {
     setActiveTags(prev =>
@@ -265,6 +402,10 @@ export default function HomePage() {
                 </span>
               </div>
             )}
+            <Link href="/rag" style={{ display: "flex", alignItems: "center", gap: 5, background: "#201f21", color: "#68dbae", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", border: "1px solid rgba(104,219,174,0.2)" }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 14 }}>forum</span>
+              RAG
+            </Link>
             {/* Upload shortcut */}
             <Link href="/studio" style={{ display: "flex", alignItems: "center", gap: 4, background: "#26a37a", color: "#003121", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
               <span className="material-symbols-outlined" style={{ fontSize: 14 }}>add_circle</span>
@@ -378,7 +519,7 @@ export default function HomePage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem" }}>
             {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
           </div>
-        ) : !data?.items?.length ? (
+        ) : !pagedItems.length ? (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 320, gap: 16, color: "#87948c" }}>
             <span className="material-symbols-outlined" style={{ fontSize: 64, color: "#353437" }}>video_library</span>
             <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "1.1rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "#353437" }}>
@@ -392,17 +533,17 @@ export default function HomePage() {
         ) : (
           <>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1.5rem", opacity: isFetching ? 0.6 : 1, transition: "opacity 0.2s" }}>
-              {data.items.map(pub => <PublicationCard key={pub.id} pub={pub} />)}
+              {pagedItems.map(pub => <PublicationCard key={pub.id} pub={pub} />)}
             </div>
             {/* Pagination */}
-            {(page > 0 || data.existMoreItems) && (
+            {(page > 0 || hasMoreItems) && (
               <div style={{ display: "flex", justifyContent: "center", gap: 12, marginTop: "2.5rem" }}>
                 {page > 0 && (
                   <button onClick={() => setPage(p => p - 1)} style={{ padding: "0.6rem 1.2rem", background: "#201f21", color: "#e5e1e4", border: "1px solid rgba(61,73,67,0.4)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', sans-serif", fontSize: "0.75rem", fontWeight: 700 }}>
                     ← Previous
                   </button>
                 )}
-                {data.existMoreItems && (
+                {hasMoreItems && (
                   <button onClick={() => setPage(p => p + 1)} style={{ padding: "0.6rem 1.2rem", background: "#201f21", color: "#68dbae", border: "1px solid rgba(104,219,174,0.3)", borderRadius: 4, cursor: "pointer", fontFamily: "'Manrope', sans-serif", fontSize: "0.75rem", fontWeight: 700 }}>
                     Load more →
                   </button>
@@ -418,8 +559,8 @@ export default function HomePage() {
         {[
           { icon: "grid_view",    label: "Feed",    href: "/" },
           { icon: "video_library",label: "Library", href: "/" },
+          { icon: "forum",        label: "Tutor",   href: "/rag" },
           { icon: "add_circle",   label: "Upload",  href: "/studio", fill: true, accent: true },
-          { icon: "show_chart",   label: "Progress",href: "/" },
           { icon: "person",       label: "Profile", href: "/profile" },
         ].map(item => {
           const isUpload = item.accent;

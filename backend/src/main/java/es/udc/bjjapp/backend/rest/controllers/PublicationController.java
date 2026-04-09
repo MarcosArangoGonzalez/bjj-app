@@ -11,6 +11,7 @@ import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
 import es.udc.bjjapp.backend.model.exceptions.PermissionException;
 import es.udc.bjjapp.backend.model.services.Block;
 import es.udc.bjjapp.backend.model.services.PublicationService;
+import es.udc.bjjapp.backend.model.services.TagTaxonomy;
 import es.udc.bjjapp.backend.rest.dtos.AnnotationDto;
 import es.udc.bjjapp.backend.rest.dtos.CreatePublicationDto;
 import es.udc.bjjapp.backend.rest.dtos.PublicationDto;
@@ -77,9 +78,25 @@ public class PublicationController {
         dto.setTitle(p.getTitle());
         dto.setDescription(p.getDescription());
         dto.setVideoUrl(p.getVideoUrl());
+        dto.setSourceType(inferSourceType(p.getVideoUrl()));
         dto.setStatus(p.getStatus());
         dto.setPublished(p.isPublished());
         dto.setPrimaryDetectedClass(p.getPrimaryDetectedClass());
+        dto.setPracticeType(TagTaxonomy.extractPracticeType(p.getTags()));
+        dto.setPracticeTypes(TagTaxonomy.extractPracticeTypes(p.getTags()));
+        dto.setCombatStory(p.getCombatStory());
+        dto.setPrimaryTechnique(p.getPrimaryTechnique());
+        dto.setPrimaryPosition(p.getPrimaryPosition());
+        dto.setLanguage(p.getLanguage());
+        dto.setAthletes(p.getAthletes());
+        dto.setInstructor(p.getInstructor());
+        dto.setEventName(p.getEventName());
+        dto.setAcademy(p.getAcademy());
+        dto.setLevelTarget(p.getLevelTarget());
+        dto.setCuratorName(p.getCuratorName());
+        dto.setCuratedAt(p.getCuratedAt());
+        dto.setCurated(p.isCurated());
+        dto.setMetadataConfidence(p.getMetadataConfidence());
         dto.setCreatedAt(p.getCreatedAt());
         dto.setUpdatedAt(p.getUpdatedAt());
         if (p.getUser() != null) {
@@ -92,6 +109,23 @@ public class PublicationController {
                     .collect(Collectors.toList()));
         }
         return dto;
+    }
+
+    private String inferSourceType(String videoUrl) {
+        if (videoUrl == null || videoUrl.isBlank()) {
+            return null;
+        }
+        String lowered = videoUrl.trim().toLowerCase();
+        if (lowered.startsWith("local:")) {
+            return "local";
+        }
+        if (lowered.contains("youtube.com") || lowered.contains("youtu.be")) {
+            return "youtube";
+        }
+        if (lowered.startsWith("http://") || lowered.startsWith("https://")) {
+            return "direct_url";
+        }
+        return "direct_url";
     }
 
     private AnnotationDto toAnnotationDto(Annotation a) {
@@ -133,6 +167,12 @@ public class PublicationController {
     public PublicationDto createPublication(
             @AuthenticationPrincipal Long userId,
             @RequestBody @Valid CreatePublicationDto dto) throws InstanceNotFoundException {
+        String inferredSourceType = inferSourceType(dto.getVideoUrl());
+        if (dto.getSourceType() != null
+                && !dto.getSourceType().isBlank()
+                && !dto.getSourceType().equals(inferredSourceType)) {
+            throw new IllegalArgumentException("sourceType does not match videoUrl");
+        }
 
         Publication created = publicationService.createPublication(
                 userId,
@@ -224,7 +264,16 @@ public class PublicationController {
                 userId, id,
                 dto.getTitle(),
                 dto.getDescription(),
-                dto.getTags() != null ? dto.getTags() : List.of());
+                dto.getPracticeTypes() != null ? dto.getPracticeTypes() : (dto.getPracticeType() != null ? List.of(dto.getPracticeType()) : List.of()),
+                dto.getTags() != null ? dto.getTags() : List.of(),
+                dto.getPrimaryTechnique(),
+                dto.getPrimaryPosition(),
+                dto.getLanguage(),
+                dto.getAthletes(),
+                dto.getInstructor(),
+                dto.getEventName(),
+                dto.getAcademy(),
+                dto.getLevelTarget());
         return toDto(updated);
     }
 

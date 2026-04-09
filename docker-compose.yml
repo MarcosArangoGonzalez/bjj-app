@@ -28,14 +28,15 @@ services:
       SPRING_DATASOURCE_USERNAME: bjj
       SPRING_DATASOURCE_PASSWORD: bjj
       SPRING_JPA_HIBERNATE_DDL_AUTO: none
-      AI_WEBHOOK_SECRET: ${WEBHOOK_SECRET:-dev-secret-change-in-prod}
-      AI_INTERNAL_SECRET: ${INTERNAL_SECRET:-dev-internal-secret-change-in-prod}
+      AI_WEBHOOK_SECRET: ${AI_WEBHOOK_SECRET:-dev-secret-change-in-prod}
+      AI_INTERNAL_SECRET: ${AI_INTERNAL_SECRET:-dev-internal-secret-change-in-prod}
       VIDEOS_STORAGE_DIR: /app/videos
-      # Working parity mode from run_bjj_stack.sh:
-      # backend runs in Docker, ai-service wrapper runs locally on the host (port 8081)
-      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://host.docker.internal:8081}
-      # Callback consumed by the local ai-service process running on the host
-      AI_CALLBACK_URL: ${AI_CALLBACK_URL:-http://localhost:8080/api/v1/analysis/webhook}
+      # Default to the host ai-service container exposed on port 8082.
+      # This keeps backend proxying aligned with the current RAG runtime.
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://host.docker.internal:8082}
+      # Callback consumed by the ai-service container running on the host.
+      # From that container, backend is reachable through the published host port.
+      AI_CALLBACK_URL: ${AI_CALLBACK_URL:-http://host.docker.internal:8080/api/v1/analysis/webhook}
     volumes:
       - ${HOST_VIDEOS_DIR:-/tmp/storage/videos}:/app/videos
     depends_on:

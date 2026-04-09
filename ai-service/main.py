@@ -21,7 +21,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from config import get_settings
-from routers import analysis
+from routers import analysis, rag
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -58,6 +58,18 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     app.state.settings = settings
 
+    from services.rag_service import RagService
+    from services.flywheel_service import FlywheelService
+
+    app.state.rag_service = RagService(settings)
+    logger.info("✓ RagService initialized (ChromaDB: %s)", settings.chroma_persist_directory)
+
+    app.state.flywheel_service = FlywheelService(
+        rag_service=app.state.rag_service,
+        settings=settings
+    )
+    logger.info("✓ FlywheelService initialized (vectorization + Roboflow upload)")
+
     # POC parity mode restores the architecture that was already working:
     # FastAPI receives requests/webhooks, while the actual frame analysis is
     # delegated to the proven Flask/PoC pipeline mounted under /opt/poc-python.
@@ -75,9 +87,7 @@ async def lifespan(app: FastAPI):
     from services.yolo_service import YoloService
     from services.rf_position_service import RFPositionService
     from services.gemini_vision_service import GeminiVisionService
-    from services.rag_service import RagService
     from services.agent_service import AgentService
-    from services.flywheel_service import FlywheelService
 
     # Initialize services
     app.state.geometry_service = GeometryService()
@@ -114,17 +124,8 @@ async def lifespan(app: FastAPI):
     else:
         logger.warning("⚠️  RoboflowTechniqueService unavailable — technique classification disabled")
 
-    app.state.rag_service = RagService(settings)
-    logger.info("✓ RagService initialized (ChromaDB: %s)", settings.chroma_persist_directory)
-
     app.state.agent_service = AgentService(app.state.rag_service, settings)
     logger.info("✓ AgentService initialized (LangChain + %s)", settings.gemini_model)
-
-    app.state.flywheel_service = FlywheelService(
-        vectorstore=app.state.rag_service.vectorstore,
-        settings=settings
-    )
-    logger.info("✓ FlywheelService initialized (vectorization + Roboflow upload)")
 
     from apscheduler.schedulers.asyncio import AsyncIOScheduler
     scheduler = AsyncIOScheduler()
@@ -202,6 +203,7 @@ async def log_raw_body(request: Request, call_next):
 
 # Include routers
 app.include_router(analysis.router)
+app.include_router(rag.router)
 
 
 # ---------------------------------------------------------------------------

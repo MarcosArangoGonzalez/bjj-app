@@ -1,5 +1,5 @@
 """Routers package for BJJ AI Service."""
 
-from . import analysis
+from . import analysis, rag
 
-__all__ = ["analysis"]
+__all__ = ["analysis", "rag"]

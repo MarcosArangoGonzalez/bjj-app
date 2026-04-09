@@ -1,9 +1,8 @@
-from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # External APIs
-    gemini_api_key: str = ""
+    gemini_api_key: str
     # Model for both AgentService and GeminiVisionService
     # gemini-1.5-flash: 15 RPM / 1500 RPD free tier (stable)
     # gemini-2.0-flash-exp: experimental, higher rate limits
@@ -30,21 +29,9 @@ class Settings(BaseSettings):
     # YOLO
     yolo_model_path: str = "./models/yolo11n-pose.pt"
     yolo_confidence_threshold: float = 0.5
-    yolo_analysis_fps: float = 2.0
 
     # RF Position Classifier (Phase 5C)
     rf_model_path: str = "./models/bjj_pose_classifier.pkl"
-    rf_label_mapping_path: str = "./models/label_mapping.json"
-
-    # POC parity mode: execute the proven yolov8_service.py pipeline as a sidecar
-    python_parity_mode: bool = True
-    poc_python_dir: str = "/opt/poc-python"
-    poc_python_bin: str = "python3"
-    spring_poc_enabled: bool = False
-    spring_poc_base_url: str = "http://localhost:8090"
-    spring_poc_timeout_seconds: float = 300.0
-    spring_poc_poll_interval_seconds: float = 2.0
-    spring_poc_max_wait_seconds: float = 300.0
 
     # Roboflow (Phase 5C - Data Flywheel + Phase 5D Technique Classifier)
     roboflow_api_key: str = ""
@@ -57,10 +44,7 @@ class Settings(BaseSettings):
     roboflow_technique_sample_rate: int = 3
 
     # ChromaDB
-    chroma_persist_directory: str = Field(
-        default="./chroma_db",
-        validation_alias=AliasChoices("CHROMA_PERSIST_DIRECTORY", "CHROMA_PERSIST_DIR"),
-    )
+    chroma_persist_directory: str = "./chroma_db"
     chroma_collection_name: str = "bjj_knowledge"
 
     # Embeddings (MUST match Java's 384-dim model)
@@ -82,7 +66,6 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
-        extra = "ignore"
 
 def get_settings():
     return Settings()

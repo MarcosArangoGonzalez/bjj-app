@@ -65,12 +65,7 @@ public class TagServiceImpl implements TagService {
      * </ul>
      */
     private String normalize(String raw) {
-        if (raw == null) return "";
-        return raw.trim()
-                  .toLowerCase()
-                  .replaceAll("[\\s\\-]+", "_")
-                  .replaceAll("[^a-z0-9_]", "")
-                  .replaceAll("_{2,}", "_");
+        return TagTaxonomy.normalizeTagName(raw);
     }
 
     /**
