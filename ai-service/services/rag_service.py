@@ -332,11 +332,15 @@ class RagService:
             if block_results:
                 return block_results
 
-        return self.vectorstore.similarity_search(
+        master_results = self.vectorstore.similarity_search(
             query,
             k=k,
             filter={"document_type": {"$eq": "master"}},
         )
+        if master_results:
+            return master_results
+        # Fall back to unfiltered — covers gold-standard PDF chunks without document_type
+        return self.vectorstore.similarity_search(query, k=k)
 
     def get_collection_stats(self) -> dict:
         """

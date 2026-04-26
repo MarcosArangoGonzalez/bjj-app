@@ -1,5 +1,5 @@
 import logging
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
@@ -17,6 +17,9 @@ class RagQueryFilters(BaseModel):
 class RagQueryRequest(BaseModel):
     query: str = Field(min_length=1)
     filters: Optional[RagQueryFilters] = None
+    session_summary: Optional[str] = None
+    publication_id: Optional[int] = None
+    debug: Optional[bool] = False
 
 
 class RagSource(BaseModel):
@@ -28,54 +31,17 @@ class RagSource(BaseModel):
 class RagQueryResponse(BaseModel):
     answer: str
     sources: List[RagSource]
+    # Phase 5D agentic extensions (optional — backward-compatible)
+    confidence: Optional[float] = None
+    warnings: Optional[List[str]] = None
+    mode: Optional[str] = None
+    session_summary: Optional[str] = None
+    agent_metrics: Optional[Dict[str, Any]] = None
 
 
 def _validate_internal_secret(secret: str | None, expected: str) -> None:
     if not secret or secret != expected:
         raise HTTPException(status_code=401, detail="Invalid or missing X-Internal-Secret header")
-
-
-def _build_fallback_answer(query: str, docs: list) -> str:
-    if not docs:
-        return (
-            "No he encontrado publicaciones relevantes en la base RAG para esa pregunta. "
-            "Prueba con otra técnica o con filtros más concretos."
-        )
-
-    first = docs[0]
-    metadata = first.metadata or {}
-    title = metadata.get("title") or "la publicación recuperada"
-    if metadata.get("document_type") == "block":
-        category = metadata.get("category") or "UNKNOWN"
-        technique = metadata.get("technique") or "unknown_technique"
-        start = metadata.get("start_timestamp")
-        prefix = (
-            f"Según {title}, el bloque más relevante es una {category.lower()} "
-            f"de {technique}"
-        )
-        if start is not None:
-            prefix += f" alrededor del segundo {start}"
-        extra = []
-        for doc in docs[1:3]:
-            doc_meta = doc.metadata or {}
-            if doc_meta.get("document_type") == "block":
-                extra.append(
-                    f"{doc_meta.get('category', 'BLOCK').lower()} {doc_meta.get('technique', 'unknown_technique')}"
-                )
-        if extra:
-            return (
-                f"{prefix}. La secuencia recuperada para responder \"{query}\" también incluye "
-                f"{', '.join(extra)}. Usa ese vídeo como referencia táctica principal."
-            )
-        return f"{prefix}. Usa ese vídeo como referencia táctica principal para responder \"{query}\"."
-
-    primary = metadata.get("primary_detected_class") or "unknown_technique"
-    tags = metadata.get("tag_names") or ""
-    return (
-        f"La publicación más relevante es {title}, centrada en {primary}. "
-        f"Los metadatos recuperados incluyen {tags}. "
-        f"Úsala como referencia principal para responder \"{query}\"."
-    )
 
 
 @router.post("/internal/rag/query", response_model=RagQueryResponse, tags=["rag"])
@@ -87,44 +53,54 @@ async def rag_query(
     settings = request.app.state.settings
     _validate_internal_secret(x_internal_secret, settings.internal_secret)
 
-    rag_service = request.app.state.rag_service
+    agent_graph_service = getattr(request.app.state, "agent_graph_service", None)
     filters = body.filters or RagQueryFilters()
+
+    if agent_graph_service is not None:
+        result = await agent_graph_service.run(
+            query=body.query,
+            category=filters.category,
+            technique=filters.technique,
+            session_summary=body.session_summary,
+            publication_id=body.publication_id,
+            publication=None,
+            debug=body.debug or False,
+        )
+        sources = [
+            RagSource(
+                publication_id=src.get("publication_id"),
+                title=src.get("title"),
+                block_index=src.get("block_index"),
+            )
+            for src in result.get("sources", [])
+        ]
+        return RagQueryResponse(
+            answer=result.get("answer", ""),
+            sources=sources,
+            confidence=result.get("confidence"),
+            warnings=result.get("warnings"),
+            mode=result.get("mode"),
+            session_summary=result.get("session_summary"),
+            agent_metrics=result.get("agent_metrics"),
+        )
+
+    # Fallback: direct RagService call (pre-5D compatibility)
+    logger.warning("AgentGraphService not initialized — falling back to direct RagService")
+    rag_service = request.app.state.rag_service
     docs = rag_service.query_documents(
         body.query,
         category=filters.category,
         technique=filters.technique,
         k=4,
     )
-
     if not docs:
-        return RagQueryResponse(answer=_build_fallback_answer(body.query, docs), sources=[])
-
-    answer: str
-    if getattr(settings, "gemini_api_key", ""):
-        try:
-            from langchain_google_genai import ChatGoogleGenerativeAI
-            from langchain_core.messages import HumanMessage
-
-            llm = ChatGoogleGenerativeAI(
-                model=settings.gemini_model,
-                temperature=settings.agent_temperature,
-                google_api_key=settings.gemini_api_key,
-            )
-            context = "\n\n---\n\n".join(doc.page_content for doc in docs)
-            prompt = (
-                "You are a BJJ tutor. Answer using ONLY the provided context. "
-                "Be specific, tactical, and concise. If the context is partial, say so.\n\n"
-                f"Context:\n{context}\n\n"
-                f"Question: {body.query}"
-            )
-            response = await llm.ainvoke([HumanMessage(content=prompt)])
-            answer = str(response.content)
-        except Exception as exc:  # noqa: BLE001
-            logger.error("LLM generation failed for RAG query '%s': %s", body.query, exc)
-            answer = _build_fallback_answer(body.query, docs)
-    else:
-        answer = _build_fallback_answer(body.query, docs)
-
+        return RagQueryResponse(
+            answer=(
+                "No he encontrado publicaciones relevantes en la base RAG para esa pregunta. "
+                "Prueba con otra técnica o con filtros más concretos."
+            ),
+            sources=[],
+        )
     sources = [
         RagSource(
             publication_id=doc.metadata.get("publication_id"),
@@ -133,4 +109,4 @@ async def rag_query(
         )
         for doc in docs
     ]
-    return RagQueryResponse(answer=answer, sources=sources)
+    return RagQueryResponse(answer=docs[0].page_content[:500], sources=sources)

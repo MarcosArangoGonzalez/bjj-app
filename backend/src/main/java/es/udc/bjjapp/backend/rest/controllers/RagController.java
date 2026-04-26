@@ -19,6 +19,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/rag")
@@ -93,10 +94,19 @@ public class RagController {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class RagQueryRequestDto {
         @NotBlank
         private String query;
         private RagQueryFiltersDto filters;
+
+        @JsonProperty("session_summary")
+        private String sessionSummary;
+
+        @JsonProperty("publication_id")
+        private Integer publicationId;
+
+        private Boolean debug;
 
         public String getQuery() {
             return query;
@@ -112,6 +122,30 @@ public class RagController {
 
         public void setFilters(RagQueryFiltersDto filters) {
             this.filters = filters;
+        }
+
+        public String getSessionSummary() {
+            return sessionSummary;
+        }
+
+        public void setSessionSummary(String sessionSummary) {
+            this.sessionSummary = sessionSummary;
+        }
+
+        public Integer getPublicationId() {
+            return publicationId;
+        }
+
+        public void setPublicationId(Integer publicationId) {
+            this.publicationId = publicationId;
+        }
+
+        public Boolean getDebug() {
+            return debug;
+        }
+
+        public void setDebug(Boolean debug) {
+            this.debug = debug;
         }
     }
 
@@ -149,9 +183,19 @@ public class RagController {
         }
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public static class RagQueryResponseDto {
         private String answer;
         private List<RagSourceDto> sources;
+        private Float confidence;
+        private List<String> warnings;
+        private String mode;
+
+        @JsonProperty("session_summary")
+        private String sessionSummary;
+
+        @JsonProperty("agent_metrics")
+        private Map<String, Object> agentMetrics;
 
         public String getAnswer() {
             return answer;
@@ -167,6 +211,46 @@ public class RagController {
 
         public void setSources(List<RagSourceDto> sources) {
             this.sources = sources;
+        }
+
+        public Float getConfidence() {
+            return confidence;
+        }
+
+        public void setConfidence(Float confidence) {
+            this.confidence = confidence;
+        }
+
+        public List<String> getWarnings() {
+            return warnings;
+        }
+
+        public void setWarnings(List<String> warnings) {
+            this.warnings = warnings;
+        }
+
+        public String getMode() {
+            return mode;
+        }
+
+        public void setMode(String mode) {
+            this.mode = mode;
+        }
+
+        public String getSessionSummary() {
+            return sessionSummary;
+        }
+
+        public void setSessionSummary(String sessionSummary) {
+            this.sessionSummary = sessionSummary;
+        }
+
+        public Map<String, Object> getAgentMetrics() {
+            return agentMetrics;
+        }
+
+        public void setAgentMetrics(Map<String, Object> agentMetrics) {
+            this.agentMetrics = agentMetrics;
         }
     }
 }

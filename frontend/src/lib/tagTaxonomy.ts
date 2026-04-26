@@ -5,6 +5,8 @@ const TAG_ALIASES: Record<string, string> = {
   "rnc": "rear_naked_choke",
   "sidecontrol": "side_control",
   "backcontrol": "back_control",
+  "ankle_lock": "straight_foot_lock",
+  "straight_ankle_lock": "straight_foot_lock",
 };
 
 export function normalizeTag(tag: string): string {

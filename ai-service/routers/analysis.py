@@ -21,30 +21,21 @@ import cv2
 import httpx
 import logging
 import os
-import re
 from collections import Counter, deque
 from pathlib import Path
 from typing import Dict, List, Optional
 
 from fastapi import APIRouter, BackgroundTasks
-from config import get_settings
 from models.schemas import (
     AnalysisRequest,
     DetectedFrameDto,
     WebhookPayload,
 )
-from services.poc_parity_service import PocParityService
-from services.spring_poc_client import SpringPocClient
 
 logger = logging.getLogger(__name__)
 
 # Shared secret read from environment (MUST match Java's project.ai-service.webhook-secret)
-# Accept both names while the stack is being migrated; Docker currently injects WEBHOOK_SECRET.
-_WEBHOOK_SECRET: str = (
-    os.environ.get("WEBHOOK_SECRET")
-    or os.environ.get("AI_WEBHOOK_SECRET")
-    or "dev-secret-change-in-prod"
-)
+_WEBHOOK_SECRET: str = os.environ.get("AI_WEBHOOK_SECRET", "dev-secret-change-in-prod")
 
 router = APIRouter()
 
@@ -285,103 +276,6 @@ class CombatStoryAggregator:
 _aggregate_combat_story = CombatStoryAggregator.aggregate
 
 
-def _normalize_story_category(raw_category: str | None) -> str:
-    value = str(raw_category or "").strip().upper().replace(" ", "_")
-    if value in {"SUBMISSION", "SWEEP", "CHOKE", "JOINT_LOCK"}:
-        return "SUBMISSION" if value != "SWEEP" else "TRANSITION"
-    if value in {"PASS", "TRANSITION", "TAKEDOWN", "REVERSAL"}:
-        return "TRANSITION"
-    return "POSITION"
-
-
-def _canonicalize_story_label(label: str | None) -> str:
-    normalized = re.sub(r"[^a-z0-9]+", "_", str(label or "").strip().lower()).strip("_")
-    aliases = {
-        "triangle_choke": "triangle",
-        "triangle": "triangle",
-        "rear_naked_choke": "rear_naked_choke",
-        "back_control": "back",
-        "guard": "closed_guard",
-        "closed_guard": "closed_guard",
-        "open_guard": "open_guard",
-        "half_guard": "half_guard",
-        "side_control": "side_control",
-        "guillotine_choke": "guillotine",
-        "takedown_entry": "takedown",
-        "takedown_attempt": "takedown",
-        "double_leg_takedown": "takedown",
-        "single_leg_takedown": "takedown",
-        "guard_pass_to_side_control": "guard_pass",
-        "guard_pass_to_mount": "guard_pass",
-    }
-    return aliases.get(normalized, normalized)
-
-
-def _default_story_status(category: str, confidence: float) -> str:
-    if category == "SUBMISSION":
-        return "Secured" if confidence >= 0.85 else "Attempted"
-    if category == "TRANSITION":
-        return "Completed"
-    return "Secured"
-
-
-def _parse_spring_tag(tag: Dict) -> Dict | None:
-    raw_name = str(tag.get("tagName", "")).strip()
-    if not raw_name:
-        return None
-
-    match = re.match(
-        r"^(?P<category>[A-Z_ ]+):\s*(?P<label>.+?)(?:\s+\((?P<status>[^)]+)\))?(?::\s*(?P<body>.*))?$",
-        raw_name,
-    )
-    if not match:
-        return None
-
-    category = _normalize_story_category(match.group("category"))
-    label = (match.group("label") or "").strip()
-    body = (match.group("body") or "").strip()
-    visuals: List[str] = []
-    visuals_match = re.search(r"\[Visuals:\s*(.*?)\]\s*$", body)
-    if visuals_match:
-        visuals = [item.strip() for item in visuals_match.group(1).split(",") if item.strip()]
-        body = body[:visuals_match.start()].strip()
-
-    confidence = int(round(float(tag.get("confidence", 0.0) or 0.0) * 100))
-    timestamp = round(float(tag.get("timestampSeconds", 0.0) or 0.0), 1)
-    technique = _canonicalize_story_label(label)
-
-    return {
-        "category": category,
-        "technique": technique,
-        "label": label,
-        "status": (match.group("status") or _default_story_status(category, confidence / 100.0)).strip(),
-        "description": body,
-        "visuals": visuals,
-        "confidence": confidence,
-        "start_timestamp": timestamp,
-        "duration": 1.0,
-    }
-
-
-def _spring_tag_to_frame(tag: Dict, auto_tag: bool, frame_index: int) -> DetectedFrameDto | None:
-    block = _parse_spring_tag(tag)
-    if block is None:
-        return None
-    confidence = float(tag.get("confidence", 0.0) or 0.0)
-    detected_class = str(block["technique"] or "scramble")
-    return DetectedFrameDto(
-        frame_index=frame_index,
-        timestamp_seconds=float(tag.get("timestampSeconds", 0.0) or 0.0),
-        detected_class=detected_class,
-        confidence=confidence,
-        joint_angles=None,
-        feedback=str(block.get("description") or ""),
-        visuals=block.get("visuals") or [],
-        suggested_tags=PocParityService._suggested_tags(auto_tag, detected_class, confidence),
-        player_role=PocParityService._infer_player_role(detected_class),
-    )
-
-
 def _compute_primary_class(combat_story: list) -> str:
     """
     Return the highest-hierarchy technique from the aggregated combat story.
@@ -605,80 +499,15 @@ async def process_video_task(request: AnalysisRequest) -> None:
         # Import services from main.py's app.state (avoid circular imports)
         from main import app
 
-        settings = get_settings()
+        yolo_service = app.state.yolo_service
+        rf_service = app.state.rf_service
+        geometry_service = app.state.geometry_service
+        agent_service = app.state.agent_service
 
         frames: List[DetectedFrameDto] = []
 
         # Translate video_url to a path/URL that OpenCV can open
         video_source = _resolve_video_source(request.video_url)
-
-        if settings.spring_poc_enabled:
-            if not Path(video_source).exists():
-                raise RuntimeError(
-                    "Spring PoC parity requires a local video file mounted in the shared volume. "
-                    f"Resolved source='{video_source}'."
-                )
-            logger.info(
-                "[publication_id=%d] Using Spring PoC wrapper at %s",
-                publication_id_int,
-                settings.spring_poc_base_url,
-            )
-            spring_result = SpringPocClient(settings).analyze_video(video_source)
-            tags = list(spring_result.get("tags", []) or [])
-            combat_story = [block for block in (_parse_spring_tag(tag) for tag in tags) if block is not None]
-            frames = [
-                frame
-                for frame in (
-                    _spring_tag_to_frame(tag, bool(request.auto_tag), index)
-                    for index, tag in enumerate(tags)
-                )
-                if frame is not None
-            ]
-            await _send_webhook_callback(
-                callback_url=request.callback_url,
-                publication_id=publication_id_int,
-                status="completed",
-                frames=frames,
-                combat_story=combat_story,
-                primary_detected_class=_compute_primary_class(combat_story),
-            )
-            return
-
-        # POC parity path: run the proven yolov8_service.py pipeline for local files.
-        # This restores the architecture that previously produced the expected results.
-        poc_parity = PocParityService(settings)
-        if settings.python_parity_mode and Path(video_source).exists() and poc_parity.is_available():
-            logger.info(
-                "[publication_id=%d] Using POC parity sidecar at %s",
-                publication_id_int,
-                poc_parity.poc_python_dir,
-            )
-            frames = poc_parity.analyze_local_video(
-                video_source,
-                auto_tag=bool(request.auto_tag),
-                biometric_tracking=bool(request.biometric_tracking),
-            )
-            combat_story = CombatStoryAggregator.aggregate(frames, settings.yolo_analysis_fps or 2.0)
-            await _send_webhook_callback(
-                callback_url=request.callback_url,
-                publication_id=publication_id_int,
-                status="completed",
-                frames=frames,
-                combat_story=combat_story,
-                primary_detected_class=_compute_primary_class(combat_story),
-            )
-            return
-
-        if settings.python_parity_mode:
-            raise RuntimeError(
-                "Python parity mode is enabled, but the PoC pipeline is not available for this video source. "
-                f"Resolved source='{video_source}', poc_dir='{poc_parity.poc_python_dir}'."
-            )
-
-        yolo_service = app.state.yolo_service
-        rf_service = app.state.rf_service
-        geometry_service = app.state.geometry_service
-        agent_service = app.state.agent_service
 
         # Download and process video
         cap = cv2.VideoCapture(video_source)
@@ -697,8 +526,7 @@ async def process_video_task(request: AnalysisRequest) -> None:
         # Temporal buffer: smooths RF position across last 10 frames.
         # Requires >60% majority to avoid false transitions.
         from constants.bjj_logic import get_position_base as _get_base
-        _position_buffer: deque = deque(maxlen=10)
-        _stable_position: str = ""  # last position that had a clear majority — never regresses to noise
+        _position_buffer: deque = deque(maxlen=5)
 
         # Role hysteresis: only commit to a new role after 5 consecutive identical detections.
         _role_buffer: deque = deque(maxlen=5)
@@ -730,28 +558,27 @@ async def process_video_task(request: AnalysisRequest) -> None:
                 # Step 3: RF position classification (Phase 5C)
                 rf_result = rf_service.classify_position(keypoints) if rf_service.is_available else None
 
-                # Step 3.5: Temporal smoothing — suppress single-frame noise.
-                # When no clear majority, hold the last stable position (hysteresis).
-                # This prevents rapid oscillation between similar positions.
+                # Step 3.5: Temporal smoothing — suppress single-frame noise
+                # Requires >60% majority in last 10 frames before accepting a position change.
                 if rf_result:
                     _position_buffer.append(rf_result["position"])
-                    if len(_position_buffer) >= 5:
+                    if len(_position_buffer) == 5:
                         counts = Counter(_position_buffer)
                         most_common_pos, most_count = counts.most_common(1)[0]
                         if most_count / len(_position_buffer) > 0.60:
-                            _stable_position = most_common_pos  # commit new stable position
-                        # No clear majority → hold last stable; fallback to current if no stable yet
-                        effective_pos = _stable_position if _stable_position else rf_result["position"]
-                        if effective_pos != rf_result["position"]:
+                            smoothed = most_common_pos
+                        else:
+                            smoothed = rf_result["position"]  # no clear majority → keep current
+                        if smoothed != rf_result["position"]:
                             logger.debug(
-                                "[publication_id=%d] Frame %d: temporal smooth %s → %s (stable=%s)",
+                                "[publication_id=%d] Frame %d: temporal smooth %s → %s",
                                 publication_id_int, frame_index,
-                                rf_result["position"], effective_pos, _stable_position,
+                                rf_result["position"], smoothed,
                             )
                             rf_result = {
                                 **rf_result,
-                                "position": effective_pos,
-                                "position_base": _get_base(effective_pos),
+                                "position": smoothed,
+                                "position_base": _get_base(smoothed),
                             }
 
                 # Step 3.7: S-Mount override (PoC heuristic)
@@ -927,6 +754,38 @@ async def process_video_task(request: AnalysisRequest) -> None:
             frame_index += 1
 
         cap.release()
+
+        # Step 11: Majority Voting stabilization (PoC logic)
+        # Prevents "flickering" between similar positions (e.g., Mount vs Side Control)
+        # only applies to positional classes, techniques (Armbar, etc.) are preserved.
+
+        def _derive_base(detected_class: str) -> str:
+            """Extract position base from detected_class (mount1 → mount)."""
+            pos_bases = {
+                "mount", "side_control", "back", "closed_guard", "open_guard",
+                "half_guard", "5050_guard", "turtle", "standing"
+            }
+            for base in pos_bases:
+                if detected_class.startswith(base):
+                    return base
+            return detected_class
+
+        pos_bases = {
+            "mount", "side_control", "back", "closed_guard", "open_guard",
+            "half_guard", "5050_guard", "turtle", "standing"
+        }
+
+        # Count frequency of base positions (derive from detected_class)
+        base_detections = [_derive_base(f.detected_class) for f in frames]
+        counts = Counter([b for b in base_detections if b in pos_bases])
+        if counts:
+            best_pos_base, _ = counts.most_common(1)[0]
+            logger.info("[publication_id=%d] Global stabilization winner: %s", publication_id_int, best_pos_base)
+            for i, f in enumerate(frames):
+                # If frame's base position is a positional class, enforce the winner
+                if base_detections[i] in pos_bases:
+                    # Update detected_class to match the winner base
+                    f.detected_class = best_pos_base
 
         # Build combat story from internally-accumulated frames
         combat_story = CombatStoryAggregator.aggregate(frames, fps)

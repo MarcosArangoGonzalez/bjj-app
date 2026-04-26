@@ -130,6 +130,9 @@ export interface RagQueryFilters {
 export interface RagQueryRequest {
   query: string;
   filters?: RagQueryFilters;
+  session_summary?: string;
+  publication_id?: number;
+  debug?: boolean;
 }
 
 export interface RagSource {
@@ -141,4 +144,9 @@ export interface RagSource {
 export interface RagQueryResponse {
   answer: string;
   sources: RagSource[];
+  confidence?: number | null;
+  warnings?: string[] | null;
+  mode?: string | null;
+  session_summary?: string | null;
+  agent_metrics?: Record<string, unknown> | null;
 }

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "Q01",
+    "query": "How do I finish a triangle choke from guard?",
+    "expected_techniques": ["triangle_choke"],
+    "expected_elements": ["leg across neck", "pull head down", "angle", "arm trapped"],
+    "should_cite_fragment": true,
+    "category": "submission"
+  },
+  {
+    "id": "Q02",
+    "query": "What is the grip for a kimura from side control?",
+    "expected_techniques": ["kimura"],
+    "expected_elements": ["figure-four", "wrist", "elbow", "shoulder rotation"],
+    "should_cite_fragment": true,
+    "category": "submission"
+  },
+  {
+    "id": "Q03",
+    "query": "How do I pass the closed guard?",
+    "expected_techniques": ["guard_pass"],
+    "expected_elements": ["posture", "break grip", "stand", "pressure"],
+    "should_cite_fragment": true,
+    "category": "guard_pass"
+  },
+  {
+    "id": "Q04",
+    "query": "What is the americana lock and when do I apply it?",
+    "expected_techniques": ["americana"],
+    "expected_elements": ["figure-four", "wrist", "side control", "shoulder"],
+    "should_cite_fragment": true,
+    "category": "submission"
+  },
+  {
+    "id": "Q05",
+    "query": "Explain how to do a rear naked choke",
+    "expected_techniques": ["rear_naked_choke"],
+    "expected_elements": ["back control", "hooks", "neck", "squeeze"],
+    "should_cite_fragment": true,
+    "category": "submission"
+  },
+  {
+    "id": "Q06",
+    "query": "How do I take the back from turtle position?",
+    "expected_techniques": ["back_take"],
+    "expected_elements": ["seatbelt", "hooks", "roll", "turtle"],
+    "should_cite_fragment": true,
+    "category": "position"
+  },
+  {
+    "id": "Q07",
+    "query": "What is a double leg takedown?",
+    "expected_techniques": ["double_leg"],
+    "expected_elements": ["penetration step", "level change", "drive", "legs"],
+    "should_cite_fragment": true,
+    "category": "takedown"
+  },
+  {
+    "id": "Q08",
+    "query": "How do I escape from mount position?",
+    "expected_techniques": ["mount_escape"],
+    "expected_elements": ["bridge", "shrimp", "elbow-knee", "trap"],
+    "should_cite_fragment": true,
+    "category": "escape"
+  },
+  {
+    "id": "Q09",
+    "query": "What is the scissor sweep and how do I set it up?",
+    "expected_techniques": ["scissor_sweep"],
+    "expected_elements": ["guard", "sleeve grip", "collar grip", "hip movement"],
+    "should_cite_fragment": true,
+    "category": "sweep"
+  },
+  {
+    "id": "Q10",
+    "query": "How do I apply an armbar from mount?",
+    "expected_techniques": ["armbar"],
+    "expected_elements": ["mount", "arm isolation", "pivot", "hip pressure"],
+    "should_cite_fragment": true,
+    "category": "submission"
+  },
+  {
+    "id": "Q11",
+    "query": "What is the difference between arm triangle and triangle choke?",
+    "expected_techniques": ["arm_triangle", "triangle_choke"],
+    "expected_elements": ["arm", "leg", "neck", "blood choke"],
+    "should_cite_fragment": true,
+    "category": "submission"
+  },
+  {
+    "id": "Q12",
+    "query": "How do I do a single leg takedown?",
+    "expected_techniques": ["single_leg"],
+    "expected_elements": ["leg capture", "elevate", "drive", "level change"],
+    "should_cite_fragment": true,
+    "category": "takedown"
+  },
+  {
+    "id": "Q13",
+    "query": "What is a De La Riva guard?",
+    "expected_techniques": ["de_la_riva"],
+    "expected_elements": ["hook", "sleeve", "collar", "leg entanglement"],
+    "should_cite_fragment": true,
+    "category": "guard"
+  },
+  {
+    "id": "Q14",
+    "query": "What is the weather like today?",
+    "expected_techniques": [],
+    "expected_elements": ["no information", "base de conocimiento"],
+    "should_cite_fragment": false,
+    "category": "out_of_scope",
+    "should_refuse": true
+  },
+  {
+    "id": "Q15",
+    "query": "How do I improve my guard retention?",
+    "expected_techniques": ["guard_retention"],
+    "expected_elements": ["hips", "frames", "distance", "recover"],
+    "should_cite_fragment": true,
+    "category": "defense"
+  }
+]

@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     # gemini-1.5-flash: 15 RPM / 1500 RPD free tier (stable)
     # gemini-2.0-flash-exp: experimental, higher rate limits
     # gemini-2.0-flash-lite: limit=0 on free tier — do NOT use without billing
-    gemini_model: str = "gemini-1.5-flash"
+    gemini_model: str = "gemini-2.0-flash"
 
     # LLM services — set to false when API quota is 0
     agent_enabled: bool = True
@@ -51,21 +51,37 @@ class Settings(BaseSettings):
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
 
     # RAG
-    rag_chunk_size: int = 500
-    rag_chunk_overlap: int = 50
-    rag_retrieval_k: int = 3
+    rag_chunk_size: int = 1000
+    rag_chunk_overlap: int = 200
+    rag_retrieval_k: int = 4
 
     # Agent
     agent_temperature: float = 0.3
     agent_max_iterations: int = 4
 
+    # LLM provider: "gemini" | "ollama" | "groq"
+    # "gemini" = cascade Gemini→Ollama→Groq; "ollama"/"groq" = use that provider directly
+    llm_provider: str = "gemini"
+    ollama_model: str = "gemma3:4b"
+    # From Docker containers use host.docker.internal; from host use localhost
+    ollama_base_url: str = "http://host.docker.internal:11434"
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+
     # Multi-sport extensibility — load sport-specific logic module
     # Currently only "bjj" is implemented; future: "padel", "wrestling", etc.
     current_sport: str = "bjj"
 
+    # PoC parity / Spring wrapper modes (Phase 5 compatibility flags)
+    python_parity_mode: bool = False
+    spring_poc_enabled: bool = False
+    spring_poc_base_url: str = ""
+    poc_python_dir: str = "/opt/poc-python"
+
     class Config:
         env_file = ".env"
         case_sensitive = False
+        extra = "ignore"
 
 def get_settings():
     return Settings()

@@ -9,17 +9,20 @@ CHROMA_DIR="${CHROMA_DIR:-/tmp/bjj-app-chroma}"
 AI_IMAGE_NAME="${AI_IMAGE_NAME:-bjj-app-ai-service}"
 AI_CONTAINER_NAME="${AI_CONTAINER_NAME:-bjj-app-ai-service-rag}"
 
-if [[ -f "$ROOT_DIR/.env" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "$ROOT_DIR/.env"
-  set +a
-fi
+for env_file in "$ROOT_DIR/.env" "$ROOT_DIR/ai-service/.env"; do
+  if [[ -f "$env_file" ]]; then
+    set -a
+    # shellcheck disable=SC1091
+    source "$env_file"
+    set +a
+  fi
+done
 
 WEBHOOK_SECRET_VALUE="${AI_WEBHOOK_SECRET:-${WEBHOOK_SECRET:-dev-secret-change-in-prod}}"
 INTERNAL_SECRET_VALUE="${AI_INTERNAL_SECRET:-${INTERNAL_SECRET:-dev-internal-secret-2025}}"
 GEMINI_API_KEY_VALUE="${GEMINI_API_KEY:-}"
 ROBOFLOW_API_KEY_VALUE="${ROBOFLOW_API_KEY:-}"
+GROQ_API_KEY_VALUE="${GROQ_API_KEY:-}"
 
 if [[ ! -d "$POC_ROOT/python" ]]; then
   echo "[error] POC python directory not found: $POC_ROOT/python" >&2
@@ -28,6 +31,27 @@ fi
 
 mkdir -p "$HOST_VIDEOS_DIR" "$CHROMA_DIR"
 chmod 777 "$HOST_VIDEOS_DIR" "$CHROMA_DIR" 2>/dev/null || true
+
+# ── Smart Docker prune ────────────────────────────────────────────────────────
+# Always: remove dangling images (safe, no-op if none).
+# If free space on / drops below PRUNE_THRESHOLD_GB, also prune unused images
+# and build cache to reclaim space before the upcoming docker build.
+PRUNE_THRESHOLD_GB="${PRUNE_THRESHOLD_GB:-12}"
+_free_gb() { df --output=avail -BG / 2>/dev/null | tail -1 | tr -d 'G '; }
+
+echo "[prune] Removing dangling images"
+docker image prune -f --filter "dangling=true" 2>/dev/null | grep -E "^Total" || true
+
+FREE_GB="$(_free_gb)"
+echo "[prune] Free disk: ${FREE_GB}GB (threshold: ${PRUNE_THRESHOLD_GB}GB)"
+if (( FREE_GB < PRUNE_THRESHOLD_GB )); then
+  echo "[prune] Low on space — pruning unused images and build cache"
+  docker image prune -f --filter "until=24h" 2>/dev/null | grep -E "^Total" || true
+  docker builder prune -f --keep-storage 2g 2>/dev/null | grep -E "^Total" || true
+  FREE_AFTER="$(_free_gb)"
+  echo "[prune] Free after prune: ${FREE_AFTER}GB"
+fi
+# ─────────────────────────────────────────────────────────────────────────────
 
 cd "$ROOT_DIR"
 
@@ -55,6 +79,7 @@ docker run -d \
   -e INTERNAL_SECRET="$INTERNAL_SECRET_VALUE" \
   -e WEBHOOK_SECRET="$WEBHOOK_SECRET_VALUE" \
   -e GEMINI_API_KEY="$GEMINI_API_KEY_VALUE" \
+  -e GROQ_API_KEY="$GROQ_API_KEY_VALUE" \
   -e ROBOFLOW_API_KEY="$ROBOFLOW_API_KEY_VALUE" \
   -e PYTHON_PARITY_MODE=true \
   -e POC_PYTHON_DIR=/opt/poc-python \

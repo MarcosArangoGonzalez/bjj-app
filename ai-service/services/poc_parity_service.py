@@ -69,6 +69,9 @@ TECHNIQUE_ALIASES = {
     "double_leg_takedown": "takedown",
     "single_leg_takedown": "takedown",
     "takedown_(frontal)": "takedown",
+    "straight_ankle_lock": "straight_foot_lock",
+    "ankle_lock": "straight_foot_lock",
+    "foot_lock": "straight_foot_lock",
 }
 
 POSITION_COMPATIBILITY = {
@@ -81,6 +84,8 @@ POSITION_COMPATIBILITY = {
     "turtle": {"guillotine", "kimura", "back_take"},
     "standing": {"takedown"},
 }
+
+FIFTY_FIFTY_LEG_LOCKS = {"heel_hook", "straight_foot_lock", "kneebar", "leg_lock"}
 
 
 class PocParityService:
@@ -198,10 +203,13 @@ class PocParityService:
         position = cls._normalize_position_label(frame.get("predictedPosition"))
         techniques = list(frame.get("allTechniques", []) or [])
         if techniques:
-            filtered = [
+            confident_candidates = [
                 item for item in techniques
                 if float(item.get("confidence", 0.0) or 0.0) >= MIN_TECHNIQUE_CONFIDENCE
-                and cls._is_compatible(item, position)
+            ]
+            filtered = [
+                item for item in confident_candidates
+                if cls._is_compatible(item, position)
             ]
             if filtered:
                 best = max(
@@ -214,7 +222,17 @@ class PocParityService:
                 label = cls._normalize_label(best.get("name"))
                 confidence = float(best.get("confidence", 0.0) or 0.0)
                 if label and label not in NOISE_LABELS:
+                    if position == "5050_guard":
+                        label = cls._force_fifty_fifty_leg_lock(label)
                     return label, confidence
+            if position == "5050_guard":
+                incompatible_submissions = [
+                    item for item in confident_candidates
+                    if str(item.get("type", "")).lower() != "position"
+                ]
+                if incompatible_submissions:
+                    confidence = max(float(item.get("confidence", 0.0) or 0.0) for item in incompatible_submissions)
+                    return "leg_lock", confidence
 
         confidence = float(frame.get("positionConfidence", frame.get("confidence", 0.0)) or 0.0)
         return position or "scramble", confidence
@@ -235,6 +253,8 @@ class PocParityService:
         label = cls._normalize_label(item.get("name"))
         if not label or label in NOISE_LABELS:
             return False
+        if position == "5050_guard":
+            return label in FIFTY_FIFTY_LEG_LOCKS or str(item.get("type", "")).lower() == "position"
         if label == position:
             return True
         item_type = str(item.get("type", "")).lower()
@@ -245,11 +265,21 @@ class PocParityService:
         allowed = POSITION_COMPATIBILITY.get(position)
         return allowed is None or label in allowed
 
+    @staticmethod
+    def _force_fifty_fifty_leg_lock(label: str) -> str:
+        normalized = str(label or "").strip().lower()
+        if normalized in {"heel_hook", "straight_foot_lock", "kneebar"}:
+            return normalized
+        return "leg_lock"
+
     @classmethod
     def _stabilize_non_position_labels(cls, frames: List[DetectedFrameDto]) -> List[DetectedFrameDto]:
         category_scores: Dict[str, Dict[str, float]] = {}
         for frame in frames:
             label = cls._normalize_label(frame.detected_class)
+            if label == "5050_guard":
+                frame.detected_class = label
+                continue
             frame.detected_class = label
             category = cls._category_for(label)
             if category == "position":

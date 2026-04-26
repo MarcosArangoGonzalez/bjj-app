@@ -254,7 +254,26 @@ _HARD_POSITIONS = {"5050_guard", "turtle", "takedown"}
 _MIN_RF_CONF_HARD = 0.40
 _MIN_CONFIDENCE = 0.50
 
+_LEG_LOCK_CANONICAL_LABELS = {
+    "heel_hook": "Heel Hook",
+    "inside_heel_hook": "Heel Hook",
+    "outside_heel_hook": "Heel Hook",
+    "straight_foot_lock": "Straight Foot Lock",
+    "straight_ankle_lock": "Straight Foot Lock",
+    "ankle_lock": "Straight Foot Lock",
+    "foot_lock": "Straight Foot Lock",
+    "kneebar": "Kneebar",
+    "leg_lock": "Leg Lock",
+}
+
+
+def _canonical_leg_lock_label(label: str | None) -> str:
+    normalized = str(label or "").strip().lower().replace(" ", "_")
+    return _LEG_LOCK_CANONICAL_LABELS.get(normalized, "Leg Lock")
+
 def _resolve_joint_lock(pos_base: str, joint_angles: Optional[Dict]) -> str:
+    if pos_base == "5050_guard":
+        return "Leg Lock"
     le = joint_angles.get("left_elbow_angle") if joint_angles else None
     re = joint_angles.get("right_elbow_angle") if joint_angles else None
     candidates = [a for a in [le, re] if a is not None]
@@ -373,6 +392,10 @@ def _check_vision_override(vision_result: Optional[Dict]) -> Optional[Tuple[str,
     if vision_result:
         v_technique = vision_result.get("technique") or vision_result.get("detected_class", "")
         v_conf = float(vision_result.get("confidence", 0.0))
+        rf_result = vision_result.get("rf_result") if isinstance(vision_result.get("rf_result"), dict) else None
+        pos_base = rf_result.get("position_base", "") if rf_result else ""
+        if pos_base == "5050_guard":
+            v_technique = _canonical_leg_lock_label(v_technique)
         if v_technique and v_technique.lower() != "technique_unknown" and v_conf > 0.65:
             logger.debug("Rule 2: Vision '%s' (conf=%.2f) wins", v_technique, v_conf)
             return v_technique, v_conf, "gemini_vision"
@@ -382,6 +405,10 @@ def _check_roboflow_rf_fusion(tech_class: Optional[str], tech_conf: float, rf_re
     if tech_class and tech_conf >= _MIN_CONFIDENCE and rf_result:
         from constants.bjj_logic import TECHNIQUE_TAGS
         pos_base = rf_result.get("position_base", "")
+        if pos_base == "5050_guard" and tech_class == "joint_lock":
+            score = round(tech_conf * 0.6 + rf_result.get("confidence", 0.0) * 0.4, 3)
+            logger.debug("Rule 3: 50/50 joint lock kept generic as Leg Lock (score=%.3f)", score)
+            return "Leg Lock", score, "rf_roboflow_5050_guard"
         specific_tags = TECHNIQUE_TAGS.get((pos_base, tech_class), [])
         if specific_tags:
             rf_conf = rf_result.get("confidence", 0.0)

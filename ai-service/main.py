@@ -64,6 +64,10 @@ async def lifespan(app: FastAPI):
     app.state.rag_service = RagService(settings)
     logger.info("✓ RagService initialized (ChromaDB: %s)", settings.chroma_persist_directory)
 
+    from services.agent_graph_service import AgentGraphService
+    app.state.agent_graph_service = AgentGraphService(app.state.rag_service, settings)
+    logger.info("✓ AgentGraphService initialized (Phase 5D intelligent knowledge system)")
+
     app.state.flywheel_service = FlywheelService(
         rag_service=app.state.rag_service,
         settings=settings

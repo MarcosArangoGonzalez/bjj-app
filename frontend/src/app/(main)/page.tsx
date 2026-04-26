@@ -195,6 +195,10 @@ function PublicationCard({ pub }: { pub: PublicationDto }) {
     ? `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`
     : null;
 
+  // Only attempt VideoThumbnail for remote/streamable URLs — local: files may not
+  // exist on disk yet (storage volume not mounted), which causes MIME errors in browser.
+  const showVideoThumb = !!playbackUrl && !pub.videoUrl?.startsWith("local:");
+
   return (
     <div
       style={{ background: "#1b1b1d", borderRadius: 6, overflow: "hidden", cursor: "pointer", transition: "background 0.2s" }}
@@ -206,8 +210,8 @@ function PublicationCard({ pub }: { pub: PublicationDto }) {
       <div style={{ aspectRatio: "16/9", background: "#0e0e10", position: "relative", overflow: "hidden" }}>
         {thumb ? (
           <img src={thumb} alt={pub.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        ) : playbackUrl ? (
-          <VideoThumbnail src={playbackUrl} title={pub.title} />
+        ) : showVideoThumb ? (
+          <VideoThumbnail src={playbackUrl!} title={pub.title} />
         ) : (
           <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <span className="material-symbols-outlined" style={{ fontSize: 40, color: "#353437" }}>video_library</span>

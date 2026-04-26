@@ -19,7 +19,9 @@ public final class TagTaxonomy {
             Map.entry("rear_naked", "rear_naked_choke"),
             Map.entry("rear_naked_choke_control", "rear_naked_choke"),
             Map.entry("sidecontrol", "side_control"),
-            Map.entry("backcontrol", "back_control")
+            Map.entry("backcontrol", "back_control"),
+            Map.entry("ankle_lock", "straight_foot_lock"),
+            Map.entry("straight_ankle_lock", "straight_foot_lock")
     );
 
     private static final Set<String> PRACTICE_TYPES = Set.of("gi", "nogi");

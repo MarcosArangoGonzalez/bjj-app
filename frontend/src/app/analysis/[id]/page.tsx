@@ -24,7 +24,9 @@ const CLASS_LABELS: Record<string, string> = {
   kimura:            "Kimura",
   guillotine:        "Guillotine",
   heel_hook:         "Heel Hook",
+  straight_foot_lock:"Straight Foot Lock",
   ankle_lock:        "Ankle Lock",
+  leg_lock:          "Leg Lock",
   omoplata:          "Omoplata",
   guard_bottom:      "Guard (Bottom)",
   guard_top:         "Guard (Top)",
@@ -48,8 +50,10 @@ const SUBMISSION_TAGS = new Set([
   "guillotine",
   "guillotine_choke",
   "heel_hook",
+  "straight_foot_lock",
   "ankle_lock",
   "straight_ankle_lock",
+  "leg_lock",
   "toe_hold",
   "americana",
   "omoplata",
@@ -891,7 +895,7 @@ function StatusBanner({ status, onStartAnalysis, canAnalyze }: {
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <span className="material-symbols-outlined" style={{ fontSize: 18, color: "#68dbae" }}>info</span>
         <span style={{ fontSize: "0.8125rem", color: "#bccac1", fontFamily: "'Manrope', sans-serif" }}>
-          This session hasn't been analyzed yet.
+          This session has not been analyzed yet.
         </span>
       </div>
       <button onClick={onStartAnalysis} style={{ background: "#26a37a", color: "#003121", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: "0.6875rem", textTransform: "uppercase", letterSpacing: "0.12em", padding: "0.5rem 1rem", border: "none", borderRadius: 4, cursor: "pointer" }}>

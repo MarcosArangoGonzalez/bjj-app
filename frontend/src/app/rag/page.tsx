@@ -21,6 +21,7 @@ export default function RagPage() {
   const [query, setQuery] = useState("como paso de mount a triangle");
   const [filters, setFilters] = useState<RagQueryFilters>(initialFilters);
   const [history, setHistory] = useState<Array<{ question: string; response: RagQueryResponse }>>([]);
+  const [sessionSummary, setSessionSummary] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) {
@@ -46,9 +47,13 @@ export default function RagPage() {
           category: filters.category?.trim() || undefined,
           technique: filters.technique?.trim() || undefined,
         },
+        session_summary: sessionSummary ?? undefined,
       }),
     onSuccess: (response) => {
       setHistory((current) => [{ question: query, response }, ...current]);
+      if (response.session_summary) {
+        setSessionSummary(response.session_summary);
+      }
     },
   });
 
@@ -76,6 +81,7 @@ export default function RagPage() {
 
   const handleClearHistory = () => {
     setHistory([]);
+    setSessionSummary(null);
   };
 
   if (!user) {
@@ -119,14 +125,23 @@ export default function RagPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             <div style={{ background: "#1b1b1d", borderRadius: 8, border: "1px solid rgba(104,219,174,0.15)", padding: "1.5rem" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: "1rem" }}>
-                <span style={{ fontSize: "0.6875rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.16em", color: "#68dbae" }}>
-                  Stateless RAG
-                </span>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span style={{ fontSize: "0.6875rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.16em", color: "#68dbae" }}>
+                    {sessionSummary ? "Conversational RAG" : "RAG Tutor"}
+                  </span>
+                  {sessionSummary && (
+                    <span style={{ fontSize: "0.5625rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#26a37a", background: "rgba(38,163,122,0.12)", border: "1px solid rgba(38,163,122,0.3)", borderRadius: 4, padding: "0.15rem 0.5rem" }}>
+                      Memory active
+                    </span>
+                  )}
+                </div>
                 <h1 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.8rem, 4vw, 3rem)", lineHeight: 1, textTransform: "uppercase" }}>
                   Ask The Video Library
                 </h1>
                 <p style={{ margin: 0, color: "#bccac1", lineHeight: 1.6, maxWidth: 700 }}>
-                  This screen queries the current RAG endpoint. It is not conversational memory yet. Each question is resolved independently against indexed master documents and combat-story blocks.
+                  {sessionSummary
+                    ? "Session memory is active — each question builds on the previous context."
+                    : "Ask a question to start the session. Memory activates after the first answer."}
                 </p>
               </div>
 
@@ -185,9 +200,21 @@ export default function RagPage() {
                   Latest Answer
                 </h2>
                 {latestResponse && (
-                  <span style={{ fontSize: "0.6875rem", color: "#87948c", textTransform: "uppercase", letterSpacing: "0.1em" }}>
-                    {latestResponse.sources.length} sources
-                  </span>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    {latestResponse.mode && (
+                      <span style={{ fontSize: "0.5625rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#87948c", background: "#1e1e22", border: "1px solid rgba(61,73,67,0.3)", borderRadius: 4, padding: "0.15rem 0.5rem" }}>
+                        {latestResponse.mode}
+                      </span>
+                    )}
+                    {latestResponse.confidence != null && (
+                      <span style={{ fontSize: "0.5625rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: latestResponse.confidence >= 0.7 ? "#68dbae" : latestResponse.confidence >= 0.4 ? "#fbbf24" : "#fca5a5", background: "#1e1e22", border: "1px solid rgba(61,73,67,0.3)", borderRadius: 4, padding: "0.15rem 0.5rem" }}>
+                        {Math.round(latestResponse.confidence * 100)}% conf
+                      </span>
+                    )}
+                    <span style={{ fontSize: "0.6875rem", color: "#87948c", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+                      {latestResponse.sources.length} sources
+                    </span>
+                  </div>
                 )}
               </div>
 
@@ -202,6 +229,15 @@ export default function RagPage() {
                   <p style={{ margin: 0, color: "#e5e1e4", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>
                     {latestResponse.answer}
                   </p>
+                  {latestResponse.warnings && latestResponse.warnings.length > 0 && (
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      {latestResponse.warnings.map((w) => (
+                        <span key={w} style={{ fontSize: "0.5625rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", color: "#fbbf24", background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", borderRadius: 4, padding: "0.15rem 0.5rem" }}>
+                          ⚠ {w}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   {latestEntry && (
                     <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                       <button
@@ -310,7 +346,7 @@ export default function RagPage() {
                 Scope Today
               </h3>
               <p style={{ margin: 0, color: "#bccac1", lineHeight: 1.7, fontSize: "0.875rem" }}>
-                This screen is the current RAG tutor. The future agent layer should sit on top of this retrieval base and keep short-term memory between turns.
+                Conversational memory is active via <code style={{ color: "#68dbae", fontSize: "0.75rem" }}>session_summary</code>. Each answer updates the context forwarded to the next query. Clear history to reset the session.
               </p>
             </div>
 

@@ -32,6 +32,15 @@ def test_engine():
     assert res4 == "Sweep", f"Fallo Caso 4: {res4}"
     print("✅ Caso 4: Manejo de None/Failsafe correcto")
 
+    # Caso 5: 50/50 nunca puede resolverse como Armbar
+    res5 = _subcategorize_technique(
+        "joint_lock",
+        {"left_elbow_angle": 175, "right_elbow_angle": 90},
+        {"position_base": "5050_guard"}
+    )
+    assert res5 == "Leg Lock", f"Fallo Caso 5: {res5}"
+    print("✅ Caso 5: joint_lock + 5050_guard -> Leg Lock")
+
     print("\n🏆 ¡Todos los tests de la Fase 2 han pasado con éxito!")
 
 if __name__ == "__main__":
