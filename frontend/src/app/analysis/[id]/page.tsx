@@ -394,7 +394,7 @@ function buildVerdictBlocksFromStory(story: CombatBlock[]): CombatBlock[] {
     const current = bestByCategory.get(category);
     const currentScore = (current?.confidence ?? 0) * 100 + (current?.duration ?? 0);
     const nextScore = (block.confidence ?? 0) * 100 + (block.duration ?? 0);
-    if (!current || nextScore > currentScore) {
+    if (!current || nextScore >= currentScore) {
       bestByCategory.set(category, block);
     }
   }
@@ -1290,9 +1290,11 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
   const detailedBlocks = combatStory && combatStory.length > 0
     ? combatStory
     : (annotations ? annotationsToBlocks(annotations) : []);
-  const verdictBlocks = pub && combatStory && combatStory.length > 0
-    ? buildCanonicalVerdictBlocks(pub)
-    : (annotations ? buildVerdictBlocksFromAnnotations(annotations) : []);
+  const verdictBlocks = combatStory && combatStory.length > 1
+    ? combatStory
+    : pub
+      ? buildCanonicalVerdictBlocks(pub)
+      : (annotations ? buildVerdictBlocksFromAnnotations(annotations) : []);
 
   return (
     <div style={{ background: "#131315", minHeight: "100vh", color: "#e5e1e4", fontFamily: "'Manrope', sans-serif" }}>
