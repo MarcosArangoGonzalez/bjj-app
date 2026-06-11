@@ -8,7 +8,7 @@ python-multipart==0.0.26
 # Computer Vision & YOLO
 ultralytics>=8.4.41
 opencv-python-headless==4.13.0.92
-numpy==2.2.6
+numpy==2.4.6
 apscheduler==3.11.0
 
 # LLM & Agent Framework
