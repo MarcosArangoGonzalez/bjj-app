@@ -19,7 +19,7 @@ langchain-ollama==0.3.10
 langchain-groq==0.3.8
 
 # Vector Database & Embeddings
-chromadb==1.5.8
+chromadb==1.5.9
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.11.0+cpu
 torchvision==0.26.0+cpu
