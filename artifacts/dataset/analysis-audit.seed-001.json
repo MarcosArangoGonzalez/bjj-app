@@ -1,0 +1,1202 @@
+{
+  "batch_id": "canon-seed-001",
+  "policy": {
+    "full_or_partial_match": "leave_poc_result",
+    "mismatch_or_invalid_analysis": "correct_to_json_failsafe",
+    "publication_tag_source": "review_json_seed"
+  },
+  "summary": {
+    "total": 22,
+    "completed": 22,
+    "full_match": 0,
+    "partial_match": 6,
+    "mismatch": 16,
+    "not_analyzed": 0,
+    "corrections_needed": 16,
+    "repaired": true
+  },
+  "publications": [
+    {
+      "publication_id": 71,
+      "row": 1,
+      "title": "Kipping Mount Escape",
+      "status": "COMPLETED",
+      "technique": "kipping_mount_escape",
+      "category": "escape",
+      "primary_position": "mount",
+      "primary_detected_class": "armbar",
+      "annotations": 157,
+      "story_blocks": 4,
+      "expected_tags": [
+        "escape",
+        "gi",
+        "kipping_mount_escape",
+        "mount",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "kipping_mount_escape",
+        "mount"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "gi",
+        "kipping_mount_escape",
+        "mount",
+        "nogi"
+      ],
+      "poc_detected_tags": [
+        "side_control",
+        "armbar",
+        "guard_pass",
+        "americana",
+        "back_take"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "escape",
+        "gi",
+        "kipping_mount_escape",
+        "mount",
+        "nogi"
+      ]
+    },
+    {
+      "publication_id": 72,
+      "row": 2,
+      "title": "Basic Side Control Escape",
+      "status": "COMPLETED",
+      "technique": "basic_side_control_escape",
+      "category": "escape",
+      "primary_position": "side_control",
+      "primary_detected_class": "rear_naked_choke",
+      "annotations": 290,
+      "story_blocks": 9,
+      "expected_tags": [
+        "basic_side_control_escape",
+        "escape",
+        "gi",
+        "nogi",
+        "side_control"
+      ],
+      "strong_match_tags": [
+        "basic_side_control_escape",
+        "escape",
+        "side_control"
+      ],
+      "publication_tags_before": [
+        "basic_side_control_escape",
+        "escape",
+        "gi",
+        "nogi",
+        "side_control"
+      ],
+      "poc_detected_tags": [
+        "back",
+        "rear_naked_choke",
+        "kimura"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "basic_side_control_escape",
+        "escape",
+        "gi",
+        "nogi",
+        "side_control"
+      ]
+    },
+    {
+      "publication_id": 73,
+      "row": 3,
+      "title": "Basic Back Escape",
+      "status": "COMPLETED",
+      "technique": "basic_back_escape",
+      "category": "escape",
+      "primary_position": "back_control",
+      "primary_detected_class": "rear_naked_choke",
+      "annotations": 299,
+      "story_blocks": 4,
+      "expected_tags": [
+        "back_control",
+        "basic_back_escape",
+        "escape",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "basic_back_escape",
+        "escape"
+      ],
+      "publication_tags_before": [
+        "back_control",
+        "basic_back_escape",
+        "escape",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [
+        "back",
+        "rear_naked_choke"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "back_control",
+        "basic_back_escape",
+        "escape",
+        "gi",
+        "nogi"
+      ]
+    },
+    {
+      "publication_id": 74,
+      "row": 4,
+      "title": "Standing Closed Guard Break / Escape",
+      "status": "COMPLETED",
+      "technique": "basic_standing_closed_guard_escape",
+      "category": "guard_pass",
+      "primary_position": "closed_guard",
+      "primary_detected_class": "leg_lock",
+      "annotations": 73,
+      "story_blocks": 4,
+      "expected_tags": [
+        "basic_standing_closed_guard_escape",
+        "closed_guard",
+        "gi",
+        "guard_pass",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "basic_standing_closed_guard_escape",
+        "closed_guard",
+        "guard_pass"
+      ],
+      "publication_tags_before": [
+        "basic_standing_closed_guard_escape",
+        "closed_guard",
+        "gi",
+        "guard_pass",
+        "nogi"
+      ],
+      "poc_detected_tags": [
+        "5050_guard",
+        "leg_lock"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "basic_standing_closed_guard_escape",
+        "closed_guard",
+        "gi",
+        "guard_pass",
+        "nogi"
+      ]
+    },
+    {
+      "publication_id": 75,
+      "row": 5,
+      "title": "Knee Cut / Knee Slice Pass",
+      "status": "COMPLETED",
+      "technique": "knee_cut_pass",
+      "category": "guard_pass",
+      "primary_position": "half_guard",
+      "primary_detected_class": "kimura",
+      "annotations": 295,
+      "story_blocks": 6,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "knee_cut_pass",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "guard_pass",
+        "half_guard",
+        "knee_cut_pass"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "knee_cut_pass",
+        "nogi"
+      ],
+      "poc_detected_tags": [
+        "turtle",
+        "kimura",
+        "back_take",
+        "guillotine"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "knee_cut_pass",
+        "nogi"
+      ]
+    },
+    {
+      "publication_id": 76,
+      "row": 6,
+      "title": "Toreando / Bullfighter Pass",
+      "status": "COMPLETED",
+      "technique": "toreando_pass",
+      "category": "guard_pass",
+      "primary_position": "open_guard",
+      "primary_detected_class": "armbar",
+      "annotations": 37,
+      "story_blocks": 1,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard",
+        "toreando_pass"
+      ],
+      "strong_match_tags": [
+        "guard_pass",
+        "open_guard",
+        "toreando_pass"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard",
+        "toreando_pass"
+      ],
+      "poc_detected_tags": [
+        "open_guard",
+        "armbar",
+        "guard_pass"
+      ],
+      "poc_overlap_expected": [
+        "guard_pass",
+        "open_guard"
+      ],
+      "poc_overlap_strong": [
+        "guard_pass",
+        "open_guard"
+      ],
+      "match_level": "partial_match",
+      "action": "leave_poc_result",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 77,
+      "row": 7,
+      "title": "Over-Under Pass",
+      "status": "COMPLETED",
+      "technique": "over_under_pass",
+      "category": "guard_pass",
+      "primary_position": "half_guard",
+      "primary_detected_class": "guillotine",
+      "annotations": 226,
+      "story_blocks": 8,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "nogi",
+        "over_under_pass"
+      ],
+      "strong_match_tags": [
+        "guard_pass",
+        "half_guard",
+        "over_under_pass"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "nogi",
+        "over_under_pass"
+      ],
+      "poc_detected_tags": [
+        "turtle",
+        "guillotine",
+        "back_take"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "nogi",
+        "over_under_pass"
+      ]
+    },
+    {
+      "publication_id": 78,
+      "row": 8,
+      "title": "Double-Under Stack Pass",
+      "status": "COMPLETED",
+      "technique": "double_under_pass",
+      "category": "guard_pass",
+      "primary_position": "open_guard",
+      "primary_detected_class": "takedown",
+      "annotations": 239,
+      "story_blocks": 1,
+      "expected_tags": [
+        "double_under_pass",
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard"
+      ],
+      "strong_match_tags": [
+        "double_under_pass",
+        "guard_pass",
+        "open_guard"
+      ],
+      "publication_tags_before": [
+        "double_under_pass",
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard"
+      ],
+      "poc_detected_tags": [
+        "standing",
+        "takedown"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "double_under_pass",
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard"
+      ]
+    },
+    {
+      "publication_id": 79,
+      "row": 9,
+      "title": "North-South Pass",
+      "status": "COMPLETED",
+      "technique": "north_south_pass",
+      "category": "guard_pass",
+      "primary_position": "open_guard",
+      "primary_detected_class": "Scramble",
+      "annotations": 149,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "north_south_pass",
+        "open_guard"
+      ],
+      "strong_match_tags": [
+        "guard_pass",
+        "north_south_pass",
+        "open_guard"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "north_south_pass",
+        "open_guard"
+      ],
+      "poc_detected_tags": [
+        "standing"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "no_story_blocks"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "north_south_pass",
+        "open_guard"
+      ]
+    },
+    {
+      "publication_id": 80,
+      "row": 10,
+      "title": "Scissor Sweep",
+      "status": "COMPLETED",
+      "technique": "scissor_sweep",
+      "category": "sweep",
+      "primary_position": "closed_guard, open_guard",
+      "primary_detected_class": "armbar",
+      "annotations": 218,
+      "story_blocks": 6,
+      "expected_tags": [
+        "closed_guard",
+        "gi",
+        "open_guard",
+        "scissor_sweep",
+        "sweep"
+      ],
+      "strong_match_tags": [
+        "closed_guard",
+        "open_guard",
+        "scissor_sweep",
+        "sweep"
+      ],
+      "publication_tags_before": [
+        "closed_guard",
+        "gi",
+        "open_guard",
+        "scissor_sweep",
+        "sweep"
+      ],
+      "poc_detected_tags": [
+        "closed_guard",
+        "armbar",
+        "guard_pass",
+        "triangle"
+      ],
+      "poc_overlap_expected": [
+        "closed_guard"
+      ],
+      "poc_overlap_strong": [
+        "closed_guard"
+      ],
+      "match_level": "partial_match",
+      "action": "leave_poc_result",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 81,
+      "row": 11,
+      "title": "Hip Bump Sweep",
+      "status": "COMPLETED",
+      "technique": "hip_bump_sweep",
+      "category": "sweep",
+      "primary_position": "closed_guard",
+      "primary_detected_class": "armbar",
+      "annotations": 5,
+      "story_blocks": 5,
+      "expected_tags": [
+        "closed_guard",
+        "gi",
+        "hip_bump_sweep",
+        "nogi",
+        "sweep"
+      ],
+      "strong_match_tags": [
+        "closed_guard",
+        "hip_bump_sweep",
+        "sweep"
+      ],
+      "publication_tags_before": [
+        "closed_guard",
+        "gi",
+        "hip_bump_sweep",
+        "nogi",
+        "sweep"
+      ],
+      "poc_detected_tags": [
+        "guard_pass_to_side_control",
+        "triangle_choke",
+        "closed_guard",
+        "armbar",
+        "takedown"
+      ],
+      "poc_overlap_expected": [
+        "closed_guard"
+      ],
+      "poc_overlap_strong": [
+        "closed_guard"
+      ],
+      "match_level": "partial_match",
+      "action": "leave_poc_result",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 82,
+      "row": 12,
+      "title": "Butterfly Sweep",
+      "status": "COMPLETED",
+      "technique": "butterfly_sweep",
+      "category": "sweep",
+      "primary_position": "butterfly_guard",
+      "primary_detected_class": "kimura",
+      "annotations": 11,
+      "story_blocks": 12,
+      "expected_tags": [
+        "butterfly_guard",
+        "butterfly_sweep",
+        "gi",
+        "nogi",
+        "sweep"
+      ],
+      "strong_match_tags": [
+        "butterfly_guard",
+        "butterfly_sweep",
+        "sweep"
+      ],
+      "publication_tags_before": [
+        "butterfly_guard",
+        "butterfly_sweep",
+        "gi",
+        "nogi",
+        "sweep"
+      ],
+      "poc_detected_tags": [
+        "guillotine",
+        "side_control",
+        "armbar_from_mount",
+        "kimura",
+        "armbar",
+        "guard_pass_to_mount",
+        "rear_naked_choke",
+        "takedown",
+        "mount_transition",
+        "americana"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "butterfly_guard",
+        "butterfly_sweep",
+        "gi",
+        "nogi",
+        "sweep"
+      ]
+    },
+    {
+      "publication_id": 83,
+      "row": 13,
+      "title": "Closed Guard Armbar",
+      "status": "COMPLETED",
+      "technique": "closed_guard_armbar",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "primary_detected_class": "kimura",
+      "annotations": 6,
+      "story_blocks": 8,
+      "expected_tags": [
+        "closed_guard",
+        "closed_guard_armbar",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "closed_guard",
+        "closed_guard_armbar",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "closed_guard",
+        "closed_guard_armbar",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "guard_pass_to_mount",
+        "side_control",
+        "rear_naked_choke",
+        "kimura",
+        "americana",
+        "armbar"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "closed_guard",
+        "closed_guard_armbar",
+        "gi",
+        "nogi",
+        "submission"
+      ]
+    },
+    {
+      "publication_id": 84,
+      "row": 14,
+      "title": "Closed Guard Triangle",
+      "status": "COMPLETED",
+      "technique": "closed_guard_triangle",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "primary_detected_class": "americana",
+      "annotations": 8,
+      "story_blocks": 8,
+      "expected_tags": [
+        "closed_guard",
+        "closed_guard_triangle",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "closed_guard",
+        "closed_guard_triangle",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "closed_guard",
+        "closed_guard_triangle",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "guard_pass_to_side_control",
+        "guillotine",
+        "armbar",
+        "takedown",
+        "5050_guard",
+        "americana",
+        "rear_naked_choke",
+        "triangle_choke"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "closed_guard",
+        "closed_guard_triangle",
+        "gi",
+        "nogi",
+        "submission"
+      ]
+    },
+    {
+      "publication_id": 85,
+      "row": 15,
+      "title": "Rear Naked Choke",
+      "status": "COMPLETED",
+      "technique": "rear_naked_choke",
+      "category": "submission",
+      "primary_position": "back_control",
+      "primary_detected_class": "kimura",
+      "annotations": 10,
+      "story_blocks": 11,
+      "expected_tags": [
+        "back_control",
+        "gi",
+        "nogi",
+        "rear_naked_choke",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "rear_naked_choke",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "back_control",
+        "gi",
+        "nogi",
+        "rear_naked_choke",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "armbar",
+        "guard_pass_to_side_control",
+        "armbar_from_mount",
+        "standing",
+        "kimura",
+        "guard_pass_to_mount",
+        "rear_naked_choke",
+        "takedown",
+        "guillotine",
+        "americana"
+      ],
+      "poc_overlap_expected": [
+        "rear_naked_choke"
+      ],
+      "poc_overlap_strong": [
+        "rear_naked_choke"
+      ],
+      "match_level": "partial_match",
+      "action": "leave_poc_result",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 86,
+      "row": 16,
+      "title": "Closed Guard Guillotine",
+      "status": "COMPLETED",
+      "technique": "closed_guard_guillotine",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "primary_detected_class": "americana",
+      "annotations": 7,
+      "story_blocks": 7,
+      "expected_tags": [
+        "closed_guard",
+        "closed_guard_guillotine",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "closed_guard",
+        "closed_guard_guillotine",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "closed_guard",
+        "closed_guard_guillotine",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "guillotine",
+        "guard_pass_to_mount",
+        "triangle_choke",
+        "takedown",
+        "americana",
+        "turtle",
+        "armbar_from_mount"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "closed_guard",
+        "closed_guard_guillotine",
+        "gi",
+        "nogi",
+        "submission"
+      ]
+    },
+    {
+      "publication_id": 87,
+      "row": 17,
+      "title": "Side Control Kimura",
+      "status": "COMPLETED",
+      "technique": "side_control_kimura",
+      "category": "submission",
+      "primary_position": "side_control",
+      "primary_detected_class": "kimura",
+      "annotations": 3,
+      "story_blocks": 4,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_kimura",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "side_control",
+        "side_control_kimura",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_kimura",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "armbar",
+        "guillotine",
+        "kimura"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_kimura",
+        "submission"
+      ]
+    },
+    {
+      "publication_id": 88,
+      "row": 18,
+      "title": "Side Control Americana",
+      "status": "COMPLETED",
+      "technique": "side_control_americana",
+      "category": "submission",
+      "primary_position": "side_control",
+      "primary_detected_class": "rear_naked_choke",
+      "annotations": 6,
+      "story_blocks": 7,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_americana",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "side_control",
+        "side_control_americana",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_americana",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "takedown",
+        "armbar_from_mount",
+        "guard_pass_to_mount",
+        "rear_naked_choke",
+        "americana",
+        "turtle"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_americana",
+        "submission"
+      ]
+    },
+    {
+      "publication_id": 89,
+      "row": 19,
+      "title": "Mount Arm Triangle",
+      "status": "COMPLETED",
+      "technique": "mount_arm_triangle",
+      "category": "submission",
+      "primary_position": "mount",
+      "primary_detected_class": "kimura",
+      "annotations": 8,
+      "story_blocks": 10,
+      "expected_tags": [
+        "gi",
+        "mount",
+        "mount_arm_triangle",
+        "nogi",
+        "submission"
+      ],
+      "strong_match_tags": [
+        "mount",
+        "mount_arm_triangle",
+        "submission"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "mount",
+        "mount_arm_triangle",
+        "nogi",
+        "submission"
+      ],
+      "poc_detected_tags": [
+        "armbar",
+        "side_control",
+        "back_take_from_side_control",
+        "armbar_from_mount",
+        "guillotine",
+        "kimura",
+        "triangle_choke",
+        "americana"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "gi",
+        "mount",
+        "mount_arm_triangle",
+        "nogi",
+        "submission"
+      ]
+    },
+    {
+      "publication_id": 90,
+      "row": 20,
+      "title": "Single Leg",
+      "status": "COMPLETED",
+      "technique": "single_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "guillotine",
+      "annotations": 5,
+      "story_blocks": 5,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "single_leg",
+        "standing",
+        "takedown"
+      ],
+      "strong_match_tags": [
+        "single_leg",
+        "standing",
+        "takedown"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "nogi",
+        "single_leg",
+        "standing",
+        "takedown"
+      ],
+      "poc_detected_tags": [
+        "guard_pass_to_mount",
+        "guillotine",
+        "takedown_entry",
+        "standing",
+        "takedown"
+      ],
+      "poc_overlap_expected": [
+        "standing",
+        "takedown"
+      ],
+      "poc_overlap_strong": [
+        "standing",
+        "takedown"
+      ],
+      "match_level": "partial_match",
+      "action": "leave_poc_result",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 91,
+      "row": 21,
+      "title": "Double Leg",
+      "status": "COMPLETED",
+      "technique": "double_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "rear_naked_choke",
+      "annotations": 3,
+      "story_blocks": 4,
+      "expected_tags": [
+        "double_leg",
+        "gi",
+        "nogi",
+        "standing",
+        "takedown"
+      ],
+      "strong_match_tags": [
+        "double_leg",
+        "standing",
+        "takedown"
+      ],
+      "publication_tags_before": [
+        "double_leg",
+        "gi",
+        "nogi",
+        "standing",
+        "takedown"
+      ],
+      "poc_detected_tags": [
+        "guillotine",
+        "armbar",
+        "rear_naked_choke"
+      ],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "mismatch",
+      "action": "correct_to_json_failsafe",
+      "correction_reasons": [
+        "poc_mismatch"
+      ],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": true,
+      "publication_tags_after": [
+        "double_leg",
+        "gi",
+        "nogi",
+        "standing",
+        "takedown"
+      ]
+    },
+    {
+      "publication_id": 92,
+      "row": 22,
+      "title": "Turtle Back Take",
+      "status": "COMPLETED",
+      "technique": "turtle_back_take",
+      "category": "transition",
+      "primary_position": "turtle",
+      "primary_detected_class": "kimura",
+      "annotations": 7,
+      "story_blocks": 8,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "transition",
+        "turtle",
+        "turtle_back_take"
+      ],
+      "strong_match_tags": [
+        "transition",
+        "turtle",
+        "turtle_back_take"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "nogi",
+        "transition",
+        "turtle",
+        "turtle_back_take"
+      ],
+      "poc_detected_tags": [
+        "guillotine",
+        "guard_pass_to_mount",
+        "back_take_from_side_control",
+        "turtle",
+        "armbar_from_mount",
+        "kimura",
+        "americana"
+      ],
+      "poc_overlap_expected": [
+        "turtle"
+      ],
+      "poc_overlap_strong": [
+        "turtle"
+      ],
+      "match_level": "partial_match",
+      "action": "leave_poc_result",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    }
+  ]
+}

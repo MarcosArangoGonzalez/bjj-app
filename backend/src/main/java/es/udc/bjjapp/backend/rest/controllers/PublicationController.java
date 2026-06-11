@@ -11,10 +11,12 @@ import es.udc.bjjapp.backend.model.exceptions.InstanceNotFoundException;
 import es.udc.bjjapp.backend.model.exceptions.PermissionException;
 import es.udc.bjjapp.backend.model.services.Block;
 import es.udc.bjjapp.backend.model.services.PublicationService;
+import es.udc.bjjapp.backend.model.services.StorageService;
 import es.udc.bjjapp.backend.model.services.TagTaxonomy;
 import es.udc.bjjapp.backend.rest.dtos.AnnotationDto;
 import es.udc.bjjapp.backend.rest.dtos.CreatePublicationDto;
 import es.udc.bjjapp.backend.rest.dtos.PublicationDto;
+import es.udc.bjjapp.backend.rest.dtos.RagReviewDto;
 import es.udc.bjjapp.backend.rest.dtos.UpdatePublicationDto;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -34,9 +36,11 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.Duration;
 import java.util.UUID;
 
 import java.util.List;
@@ -60,13 +64,15 @@ public class PublicationController {
     private PublicationService publicationService;
 
     @Autowired
+    private StorageService storageService;
+
+    @Autowired
     private AnnotationDao annotationDao;
 
     @Autowired
     private PublicationDao publicationDao;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     // -------------------------------------------------------------------------
     // Mappers
@@ -81,6 +87,11 @@ public class PublicationController {
         dto.setSourceType(inferSourceType(p.getVideoUrl()));
         dto.setStatus(p.getStatus());
         dto.setPublished(p.isPublished());
+        dto.setKnowledgeUnitsCreated(p.isKnowledgeUnitsCreated());
+        dto.setRagReviewed(p.isRagReviewed());
+        dto.setRagEnabled(p.isRagEnabled());
+        dto.setRagReviewedBy(p.getRagReviewedBy());
+        dto.setRagReviewedAt(p.getRagReviewedAt());
         dto.setPrimaryDetectedClass(p.getPrimaryDetectedClass());
         dto.setPracticeType(TagTaxonomy.extractPracticeType(p.getTags()));
         dto.setPracticeTypes(TagTaxonomy.extractPracticeTypes(p.getTags()));
@@ -96,6 +107,15 @@ public class PublicationController {
         dto.setCuratorName(p.getCuratorName());
         dto.setCuratedAt(p.getCuratedAt());
         dto.setCurated(p.isCurated());
+        dto.setCanonicalDataset(p.isCanonicalDataset());
+        dto.setDatasetBatchId(p.getDatasetBatchId());
+        dto.setTreeId(p.getTreeId());
+        dto.setTreeName(p.getTreeName());
+        dto.setTreeType(p.getTreeType());
+        dto.setTreeSubtype(p.getTreeSubtype());
+        dto.setTreePathNames(p.getTreePathNames());
+        dto.setClipStartSeconds(p.getClipStartSeconds());
+        dto.setClipEndSeconds(p.getClipEndSeconds());
         dto.setMetadataConfidence(p.getMetadataConfidence());
         dto.setCreatedAt(p.getCreatedAt());
         dto.setUpdatedAt(p.getUpdatedAt());
@@ -180,7 +200,30 @@ public class PublicationController {
                 dto.getDescription(),
                 dto.getVideoUrl(),
                 dto.getTags() != null ? dto.getTags() : List.of());
+        created.setCanonicalDataset(dto.isCanonicalDataset());
+        created.setDatasetBatchId(blankToNull(dto.getDatasetBatchId()));
+        created.setTreeId(blankToNull(dto.getTreeId()));
+        created.setTreeName(blankToNull(dto.getTreeName()));
+        created.setTreeType(blankToNull(dto.getTreeType()));
+        created.setTreeSubtype(blankToNull(dto.getTreeSubtype()));
+        created.setTreePathNames(dto.getTreePathNames());
+        created.setClipStartSeconds(dto.getClipStartSeconds());
+        created.setClipEndSeconds(dto.getClipEndSeconds());
+        created.setPrimaryTechnique(blankToNull(dto.getPrimaryTechnique()));
+        created.setPrimaryPosition(blankToNull(dto.getPrimaryPosition()));
+        created.setLanguage(blankToNull(dto.getLanguage()));
+        created.setLevelTarget(blankToNull(dto.getLevelTarget()));
+        created.setCurated(dto.isCanonicalDataset());
+        publicationDao.save(created);
         return toDto(created);
+    }
+
+    private String blankToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
     }
 
     /**
@@ -288,6 +331,14 @@ public class PublicationController {
         return toDto(publicationService.publishPublication(userId, id));
     }
 
+    @PostMapping("/{id}/rag-review")
+    public PublicationDto reviewPublicationForRag(
+            @AuthenticationPrincipal Long reviewerUserId,
+            @PathVariable Long id,
+            @RequestBody RagReviewDto dto) throws InstanceNotFoundException, PermissionException {
+        return toDto(publicationService.reviewPublicationForRag(reviewerUserId, id, dto.isRagEnabled()));
+    }
+
     /**
      * Get all AI-generated annotations (feedback frames) for a publication.
      */
@@ -315,39 +366,71 @@ public class PublicationController {
     }
 
     /**
-     * Streams a locally uploaded video file for browser playback.
-     * Only applies to publications whose videoUrl uses the local: scheme.
+     * Returns a video for browser playback.
+     * - local: scheme → streams from local filesystem (dev only)
+     * - R2 object key (videos/...) → 302 redirect to a presigned R2 GET URL (production)
      */
     @GetMapping("/{id}/video")
-    public ResponseEntity<Resource> streamLocalVideo(@PathVariable Long id)
+    public ResponseEntity<?> streamOrRedirectVideo(@PathVariable Long id)
             throws InstanceNotFoundException {
         Publication pub = publicationService.findPublicationById(id);
         String videoUrl = pub.getVideoUrl();
 
-        if (videoUrl == null || !videoUrl.startsWith("local:")) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Publication does not reference a local video");
+        if (videoUrl == null || videoUrl.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No video attached to this publication");
         }
 
-        String storedName = videoUrl.substring("local:".length()).trim();
-        if (storedName.isBlank() || storedName.contains("/") || storedName.contains("\\") || storedName.contains("..")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid local video reference");
+        if (videoUrl.startsWith("local:")) {
+            String storedName = videoUrl.substring("local:".length()).trim();
+            if (storedName.isBlank() || storedName.contains("/") || storedName.contains("\\") || storedName.contains("..")) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid local video reference");
+            }
+            Path path = Paths.get(videosStorageDir).resolve(storedName).normalize();
+            Path baseDir = Paths.get(videosStorageDir).normalize();
+            if (!path.startsWith(baseDir) || !Files.exists(path) || !Files.isReadable(path)) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Local video file not found");
+            }
+            Resource resource = new FileSystemResource(path);
+            MediaType mediaType = MediaTypeFactory.getMediaType(path.getFileName().toString())
+                    .orElse(MediaType.APPLICATION_OCTET_STREAM);
+            return ResponseEntity.ok()
+                    .contentType(mediaType)
+                    .contentLength(path.toFile().length())
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + storedName + "\"")
+                    .body(resource);
         }
 
-        Path path = Paths.get(videosStorageDir).resolve(storedName).normalize();
-        Path baseDir = Paths.get(videosStorageDir).normalize();
-        if (!path.startsWith(baseDir) || !Files.exists(path) || !Files.isReadable(path)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Local video file not found");
+        // R2 object key — redirect to presigned URL
+        if (storageService.isR2Enabled()) {
+            String presignedUrl = storageService.presignDownload(videoUrl, Duration.ofMinutes(60));
+            return ResponseEntity.status(HttpStatus.FOUND)
+                    .location(URI.create(presignedUrl))
+                    .build();
         }
 
-        Resource resource = new FileSystemResource(path);
-        MediaType mediaType = MediaTypeFactory.getMediaType(path.getFileName().toString())
-                .orElse(MediaType.APPLICATION_OCTET_STREAM);
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Video not accessible in this environment");
+    }
 
-        return ResponseEntity.ok()
-                .contentType(mediaType)
-                .contentLength(path.toFile().length())
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + storedName + "\"")
-                .body(resource);
+    /**
+     * Generates a presigned PUT URL so the frontend can upload directly to Cloudflare R2.
+     * Returns the objectKey (stored as videoUrl in the Publication) and the upload URL.
+     * Falls back gracefully if R2 is not configured (for local dev).
+     */
+    @PostMapping("/presigned-upload")
+    public Map<String, String> presignedUpload(
+            @AuthenticationPrincipal Long userId,
+            @RequestBody Map<String, String> body) {
+        String filename = body.getOrDefault("filename", "video.mp4");
+        String contentType = body.getOrDefault("contentType", "video/mp4");
+
+        if (!storageService.isR2Enabled()) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                    "R2 storage is not configured. Use the /upload endpoint for local dev.");
+        }
+
+        String objectKey = storageService.generateObjectKey(filename);
+        String uploadUrl = storageService.presignUpload(objectKey, contentType, Duration.ofMinutes(15));
+        return Map.of("objectKey", objectKey, "uploadUrl", uploadUrl);
     }
 
     /**

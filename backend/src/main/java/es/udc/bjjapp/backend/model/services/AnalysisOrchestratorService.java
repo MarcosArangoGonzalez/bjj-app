@@ -19,6 +19,8 @@ public interface AnalysisOrchestratorService {
      */
     void startAnalysis(Long publicationId, boolean autoTag, boolean biometricTracking) throws InstanceNotFoundException;
 
+    void startAnalysis(Long publicationId, boolean autoTag, boolean biometricTracking, boolean force) throws InstanceNotFoundException;
+
     /**
      * Processes the webhook callback from the Python AI microservice.
      * <p>

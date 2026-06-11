@@ -19,11 +19,16 @@ Critical: Frame-level errors never crash the pipeline. LLM failure → feedback=
 import asyncio
 import cv2
 import httpx
+import json
 import logging
 import os
+import re
+import tempfile
 from collections import Counter, deque
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
+from urllib.parse import urlparse
 
 from fastapi import APIRouter, BackgroundTasks
 from models.schemas import (
@@ -88,6 +93,145 @@ def _resolve_video_source(video_url: str) -> str:
     # ── Direct URL ── pass through
     logger.debug("[PathTranslator] Direct URL, no translation needed: %s", video_url)
     return video_url
+
+
+def _is_youtube_short(video_url: str | None) -> bool:
+    if not video_url:
+        return False
+    parsed = urlparse(video_url)
+    return "youtube.com" in parsed.netloc.lower() and parsed.path.startswith("/shorts/")
+
+
+def _download_for_poc(request: AnalysisRequest) -> tuple[str, tempfile.TemporaryDirectory | None]:
+    """Return a local video path for the proven PoC pipeline."""
+    video_url = request.video_url or ""
+    if video_url.startswith("local:"):
+        filename = video_url[len("local:"):]
+        local_path = _LOCAL_STORAGE_DIR / filename
+        if not local_path.exists():
+            raise FileNotFoundError(f"Local video file not found: {local_path}")
+        return str(local_path), None
+
+    tmpdir = tempfile.TemporaryDirectory(prefix="bjj-poc-video-")
+    output_template = str(Path(tmpdir.name) / "source.%(ext)s")
+
+    try:
+        import yt_dlp
+        download_ranges = None
+        is_short = _is_youtube_short(video_url)
+        if not is_short and request.clip_start_seconds is not None and request.clip_end_seconds is not None:
+            if request.clip_end_seconds <= request.clip_start_seconds:
+                raise ValueError("clip_end_seconds must be greater than clip_start_seconds")
+            download_ranges = yt_dlp.utils.download_range_func(
+                None,
+                [(float(request.clip_start_seconds), float(request.clip_end_seconds))],
+            )
+        elif not is_short and (request.clip_start_seconds is None) != (request.clip_end_seconds is None):
+            raise ValueError("Both clip_start_seconds and clip_end_seconds are required for long-form clips")
+
+        ydl_opts = {
+            "format": "best[ext=mp4]/best",
+            "outtmpl": output_template,
+            "quiet": True,
+            "no_warnings": True,
+            "noplaylist": True,
+        }
+        if download_ranges is not None:
+            ydl_opts["download_ranges"] = download_ranges
+            ydl_opts["force_keyframes_at_cuts"] = True
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            ydl.download([video_url])
+    except Exception:
+        tmpdir.cleanup()
+        raise
+
+    files = sorted(Path(tmpdir.name).glob("source.*"))
+    if not files:
+        tmpdir.cleanup()
+        raise RuntimeError("yt-dlp did not produce a local video for PoC analysis")
+    return str(files[0]), tmpdir
+
+
+def _normalize_poc_label(label: str | None) -> str:
+    normalized = re.sub(r"[^a-z0-9]+", "_", str(label or "").strip().lower()).strip("_")
+    aliases = {
+        "triangle": "triangle_choke",
+        "guillotine_choke": "guillotine",
+        "back_control": "back",
+        "guard": "closed_guard",
+        "50_50_guard": "5050_guard",
+    }
+    return aliases.get(normalized, normalized)
+
+
+def _poc_tag_to_story_block(tag: dict[str, Any]) -> dict[str, Any] | None:
+    raw_name = str(tag.get("tagName") or tag.get("name") or tag.get("label") or "").strip()
+    if not raw_name:
+        return None
+    match = re.match(r"^(?P<category>[A-Z_ ]+):\s*(?P<label>.+?)(?:\s+\((?P<status>[^)]+)\))?(?::\s*(?P<body>.*))?$", raw_name)
+    if match:
+        category = match.group("category").strip().upper().replace(" ", "_")
+        label = match.group("label").strip()
+        status = (match.group("status") or ("Attempted" if category == "SUBMISSION" else "Completed")).strip()
+        body = (match.group("body") or "").strip()
+    else:
+        label = raw_name
+        normalized = _normalize_poc_label(label)
+        category = CombatStoryAggregator._categorize(normalized)
+        status = CombatStoryAggregator._get_status(category)
+        body = ""
+
+    visuals: list[str] = []
+    visuals_match = re.search(r"\[Visuals:\s*(.*?)\]\s*$", body)
+    if visuals_match:
+        visuals = [item.strip() for item in visuals_match.group(1).split(",") if item.strip()]
+        body = body[:visuals_match.start()].strip()
+
+    confidence_raw = float(tag.get("confidence", tag.get("score", 0.0)) or 0.0)
+    confidence = int(round(confidence_raw * 100)) if confidence_raw <= 1.0 else int(round(confidence_raw))
+    timestamp = round(float(tag.get("timestampSeconds", tag.get("timestamp", 0.0)) or 0.0), 1)
+    technique = _normalize_poc_label(label) or "scramble"
+    return {
+        "category": category,
+        "technique": technique,
+        "label": technique,
+        "status": status,
+        "description": body or _story_description(category, technique, None, visuals),
+        "visuals": visuals,
+        "confidence": confidence,
+        "start_timestamp": timestamp,
+        "duration": 1.0,
+    }
+
+
+def _poc_tag_to_frame(tag: dict[str, Any], auto_tag: bool) -> DetectedFrameDto | None:
+    block = _poc_tag_to_story_block(tag)
+    if block is None:
+        return None
+    confidence = float(tag.get("confidence", tag.get("score", 0.0)) or 0.0)
+    if confidence > 1.0:
+        confidence = confidence / 100.0
+    detected_class = str(block["technique"] or "scramble")
+    timestamp = float(block.get("start_timestamp") or 0.0)
+    suggested_tags = [{"tag": detected_class, "confidence": round(confidence, 3)}] if auto_tag else None
+    return DetectedFrameDto(
+        frame_index=int(round(timestamp * 2)),
+        timestamp_seconds=timestamp,
+        detected_class=detected_class,
+        confidence=confidence,
+        joint_angles=None,
+        feedback=str(block.get("description") or ""),
+        visuals=list(block.get("visuals") or []),
+        suggested_tags=suggested_tags,
+        player_role=None,
+    )
+
+
+def _convert_spring_poc_result(video_dto: dict[str, Any], auto_tag: bool) -> tuple[list[DetectedFrameDto], list[dict[str, Any]]]:
+    tags = list(video_dto.get("tags") or [])
+    story = [block for block in (_poc_tag_to_story_block(tag) for tag in tags) if block is not None]
+    frames = [frame for frame in (_poc_tag_to_frame(tag, auto_tag) for tag in tags) if frame is not None]
+    return frames, story
 
 
 # ---------------------------------------------------------------------------
@@ -407,6 +551,41 @@ def _generate_visuals(joint_angles_dict: Optional[dict], geometry_result: list) 
 # Webhook callback (from POC - proven implementation)
 # ---------------------------------------------------------------------------
 
+def _limit_webhook_frames(frames: List[DetectedFrameDto] | None, max_frames: int) -> List[DetectedFrameDto] | None:
+    if not frames or max_frames <= 0 or len(frames) <= max_frames:
+        return frames
+    if max_frames == 1:
+        return [frames[0]]
+
+    step = (len(frames) - 1) / float(max_frames - 1)
+    indices = sorted({round(index * step) for index in range(max_frames)})
+    return [frames[index] for index in indices]
+
+
+def _persist_raw_poc_result(settings: Any, publication_id: int, payload: Dict[str, Any], source: str) -> None:
+    raw_log_path = Path(getattr(settings, "raw_poc_json_log_path", "") or "")
+    if not raw_log_path:
+        return
+    try:
+        raw_log_path.parent.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "ts": datetime.now(timezone.utc).isoformat(),
+            "publicationId": publication_id,
+            "source": source,
+            "rawPocResult": payload,
+        }
+        with raw_log_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, ensure_ascii=False, default=str) + "\n")
+        logger.info(
+            "[publication_id=%d] Raw PoC JSON persisted from %s at %s",
+            publication_id,
+            source,
+            raw_log_path,
+        )
+    except OSError as exc:
+        logger.warning("[publication_id=%d] Could not persist raw PoC JSON at %s: %s", publication_id, raw_log_path, exc)
+
+
 async def _send_webhook_callback(
     callback_url: str,
     publication_id: int,
@@ -494,17 +673,85 @@ async def process_video_task(request: AnalysisRequest) -> None:
         request.auto_tag,
         request.biometric_tracking
     )
+    frames: List[DetectedFrameDto] = []
+    fps = 30.0
+    max_webhook_frames = 600
 
     try:
         # Import services from main.py's app.state (avoid circular imports)
         from main import app
+        from config import settings
+        max_webhook_frames = int(getattr(settings, "max_webhook_frames", max_webhook_frames))
+
+        if settings.python_parity_mode:
+            tmpdir = None
+            try:
+                local_video_path, tmpdir = _download_for_poc(request)
+                if settings.spring_poc_enabled:
+                    from services.spring_poc_client import SpringPocClient
+
+                    logger.info(
+                        "[publication_id=%d] Spring PoC enabled — sending video to %s",
+                        publication_id_int,
+                        settings.spring_poc_base_url,
+                    )
+                    video_dto = SpringPocClient(settings).analyze_video(local_video_path)
+                    _persist_raw_poc_result(settings, publication_id_int, video_dto, "spring_poc")
+                    frames, combat_story = _convert_spring_poc_result(
+                        video_dto,
+                        auto_tag=bool(request.auto_tag),
+                    )
+                    logger.info(
+                        "[publication_id=%d] Spring PoC completed — %d frames, %d story blocks",
+                        publication_id_int,
+                        len(frames),
+                        len(combat_story),
+                    )
+                else:
+                    from services.poc_parity_service import PocParityService
+
+                    poc_service = PocParityService(settings)
+                    if not poc_service.is_available():
+                        raise RuntimeError(f"PoC pipeline not available at {settings.poc_python_dir}")
+                    frames = poc_service.analyze_local_video(
+                        local_video_path,
+                        auto_tag=bool(request.auto_tag),
+                        biometric_tracking=bool(request.biometric_tracking),
+                        publication_id=publication_id_int,
+                    )
+                    combat_story = CombatStoryAggregator.aggregate(frames, fps)
+                webhook_frames = _limit_webhook_frames(frames, max_webhook_frames)
+                if webhook_frames is not frames:
+                    logger.info(
+                        "[publication_id=%d] Webhook frame payload sampled — %d/%d frames",
+                        publication_id_int,
+                        len(webhook_frames or []),
+                        len(frames),
+                    )
+                await _send_webhook_callback(
+                    callback_url=request.callback_url,
+                    publication_id=publication_id_int,
+                    status="completed",
+                    frames=webhook_frames,
+                    combat_story=combat_story,
+                    primary_detected_class=_compute_primary_class(combat_story),
+                )
+                logger.info(
+                    "[publication_id=%d] POC parity webhook sent — %d/%d frames, %d story blocks",
+                    publication_id_int,
+                    len(webhook_frames or []),
+                    len(frames),
+                    len(combat_story),
+                )
+                return
+            finally:
+                if tmpdir is not None:
+                    tmpdir.cleanup()
 
         yolo_service = app.state.yolo_service
         rf_service = app.state.rf_service
         geometry_service = app.state.geometry_service
         agent_service = app.state.agent_service
-
-        frames: List[DetectedFrameDto] = []
 
         # Translate video_url to a path/URL that OpenCV can open
         video_source = _resolve_video_source(request.video_url)
@@ -826,16 +1073,42 @@ async def process_video_task(request: AnalysisRequest) -> None:
             )
 
         filtered_frames = [_filter_frame_by_settings(f) for f in frames]
+        webhook_frames = _limit_webhook_frames(filtered_frames, max_webhook_frames)
+        if webhook_frames is not filtered_frames:
+            logger.info(
+                "[publication_id=%d] Webhook frame payload sampled — %d/%d frames",
+                publication_id_int,
+                len(webhook_frames or []),
+                len(filtered_frames),
+            )
 
         # Send webhook with filtered frames (respecting user settings)
         await _send_webhook_callback(
             callback_url=request.callback_url,
             publication_id=publication_id_int,
             status="completed",
-            frames=filtered_frames,  # ✅ Filtered by user settings
+            frames=webhook_frames,
             combat_story=combat_story,
             primary_detected_class=_compute_primary_class(combat_story),
         )
+
+        # Auto-index into ChromaDB (non-blocking, never breaks the pipeline)
+        try:
+            from main import app as _app
+            rag_service = getattr(_app.state, "rag_service", None)
+            if rag_service is not None:
+                publication_payload = {
+                    "id": publication_id_int,
+                    "title": str(request.publication_id),
+                    "combatStory": combat_story,
+                    "primaryDetectedClass": _compute_primary_class(combat_story),
+                    "tagNames": [],
+                    "curated": False,
+                }
+                rag_service.index_publication(publication_payload)
+                logger.info("[publication_id=%d] Auto-indexed into ChromaDB", publication_id_int)
+        except Exception as _idx_exc:
+            logger.warning("[publication_id=%d] ChromaDB auto-index failed (non-fatal): %s", publication_id_int, _idx_exc)
 
     except Exception as exc:
         logger.exception(
@@ -868,13 +1141,21 @@ async def process_video_task(request: AnalysisRequest) -> None:
             )
 
         filtered_error_frames = [_filter_frame_by_settings(f) for f in frames] if frames else None
+        webhook_error_frames = _limit_webhook_frames(filtered_error_frames, max_webhook_frames)
+        if webhook_error_frames is not filtered_error_frames:
+            logger.info(
+                "[publication_id=%d] Error webhook frame payload sampled — %d/%d frames",
+                publication_id_int,
+                len(webhook_error_frames or []),
+                len(filtered_error_frames or []),
+            )
 
         # Error webhook with filtered partial frames if available
         await _send_webhook_callback(
             callback_url=request.callback_url,
             publication_id=publication_id_int,
             status="error",
-            frames=filtered_error_frames,  # ✅ Filtered by user settings
+            frames=webhook_error_frames,
             error_message=str(exc),
             combat_story=partial_story if partial_story else None,
             primary_detected_class=_compute_primary_class(partial_story) if partial_story else None,

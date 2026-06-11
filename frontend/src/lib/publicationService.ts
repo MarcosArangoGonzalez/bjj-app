@@ -68,6 +68,16 @@ export async function publishPublication(id: number): Promise<PublicationDto> {
   return res.data;
 }
 
+export async function reviewPublicationForRag(
+  id: number,
+  ragEnabled: boolean
+): Promise<PublicationDto> {
+  const res = await api.post<PublicationDto>(`/api/v1/publications/${id}/rag-review`, {
+    ragEnabled,
+  });
+  return res.data;
+}
+
 export async function getAnnotations(
   publicationId: number
 ): Promise<AnnotationDto[]> {
@@ -77,15 +87,59 @@ export async function getAnnotations(
   return res.data;
 }
 
-export async function uploadVideo(file: File): Promise<{ videoUrl: string }> {
+/** Legacy local upload — used when R2 is not configured (dev environment). */
+export async function uploadVideoLocal(file: File): Promise<{ videoUrl: string }> {
   const form = new FormData();
   form.append("file", file);
-  // undefined removes the axios-instance default "application/json",
-  // letting axios detect FormData and set the correct multipart boundary automatically.
   const res = await api.post<{ videoUrl: string }>("/api/v1/publications/upload", form, {
     headers: { "Content-Type": undefined },
   });
   return res.data;
+}
+
+/** Get a presigned S3/R2 PUT URL from the backend. */
+export async function getPresignedUploadUrl(
+  filename: string,
+  contentType: string
+): Promise<{ objectKey: string; uploadUrl: string }> {
+  const res = await api.post<{ objectKey: string; uploadUrl: string }>(
+    "/api/v1/publications/presigned-upload",
+    { filename, contentType }
+  );
+  return res.data;
+}
+
+/** Upload a file directly to R2 (or any S3-compatible store) using a presigned PUT URL. */
+export async function uploadToStorage(uploadUrl: string, file: File): Promise<void> {
+  const response = await fetch(uploadUrl, {
+    method: "PUT",
+    body: file,
+    headers: { "Content-Type": file.type },
+  });
+  if (!response.ok) {
+    throw new Error(`Storage upload failed: ${response.status} ${response.statusText}`);
+  }
+}
+
+/**
+ * Upload a video file, choosing the right path automatically:
+ * - If the backend supports R2 presigned URLs → upload directly to R2.
+ * - Otherwise (local dev without R2) → fall back to multipart upload.
+ * Returns the videoUrl / objectKey to pass to createPublication().
+ */
+export async function uploadVideo(file: File): Promise<{ videoUrl: string }> {
+  try {
+    const { objectKey, uploadUrl } = await getPresignedUploadUrl(file.name, file.type);
+    await uploadToStorage(uploadUrl, file);
+    return { videoUrl: objectKey };
+  } catch (err: unknown) {
+    const status = (err as { response?: { status?: number } })?.response?.status;
+    if (status === 503) {
+      // R2 not configured — fall back to local upload (dev only)
+      return uploadVideoLocal(file);
+    }
+    throw err;
+  }
 }
 
 export async function getMyPublications(): Promise<PublicationDto[]> {
@@ -112,10 +166,11 @@ export async function getCombatStory(id: number): Promise<CombatBlock[]> {
 export async function startAnalysis(
   publicationId: number,
   autoTag = true,
-  biometricTracking = false
+  biometricTracking = false,
+  force = false
 ): Promise<void> {
   await api.post(`/api/v1/analysis/${publicationId}/start`, null, {
-    params: { autoTag, biometricTracking },
+    params: { autoTag, biometricTracking, force },
   });
 }
 

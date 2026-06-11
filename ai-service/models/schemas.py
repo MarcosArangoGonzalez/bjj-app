@@ -180,6 +180,8 @@ class AnalysisRequest(BaseModel):
 
     publication_id: Optional[str] = Field(default=None, description="Spring Boot Publication ID")
     video_url: Optional[str] = Field(default=None, description="Video URL (http/https) or local file reference (local:<filename>)")
+    clip_start_seconds: Optional[float] = Field(default=None, description="Optional clip start for long-form videos")
+    clip_end_seconds: Optional[float] = Field(default=None, description="Optional clip end for long-form videos")
     callback_url: Optional[str] = Field(default=None, description="URL to POST results to when processing completes")
     user_belt: Optional[str] = Field(default="white", description="User belt level (white/blue/purple/brown/black)")
     auto_tag: Optional[bool] = Field(default=True, description="Whether to auto-tag detected BJJ techniques")

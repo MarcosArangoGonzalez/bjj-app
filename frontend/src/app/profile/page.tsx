@@ -288,9 +288,9 @@ export default function ProfilePage() {
                   return (
                     <div
                       key={pub.id}
-                      onClick={() => pub.status === "COMPLETED" && router.push(`/analysis/${pub.id}`)}
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem 1.25rem", background: "#1b1b1d", borderRadius: 4, border: "1px solid rgba(61,73,67,0.12)", cursor: pub.status === "COMPLETED" ? "pointer" : "default", transition: "border-color 0.15s" }}
-                      onMouseEnter={e => { if (pub.status === "COMPLETED") (e.currentTarget as HTMLElement).style.borderColor = "rgba(104,219,174,0.25)"; }}
+                      onClick={() => router.push(`/analysis/${pub.id}`)}
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem 1.25rem", background: "#1b1b1d", borderRadius: 4, border: "1px solid rgba(61,73,67,0.12)", cursor: "pointer", transition: "border-color 0.15s" }}
+                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(104,219,174,0.25)"; }}
                       onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(61,73,67,0.12)"; }}
                     >
                       <div style={{ flex: 1, minWidth: 0 }}>
@@ -306,9 +306,7 @@ export default function ProfilePage() {
                         <span style={{ fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: statusColor }}>
                           {pub.status}
                         </span>
-                        {pub.status === "COMPLETED" && (
-                          <span className="material-symbols-outlined" style={{ fontSize: 16, color: "#47464c" }}>chevron_right</span>
-                        )}
+                        <span className="material-symbols-outlined" style={{ fontSize: 16, color: "#47464c" }}>chevron_right</span>
                       </div>
                     </div>
                   );

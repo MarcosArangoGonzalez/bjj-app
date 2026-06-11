@@ -1,0 +1,630 @@
+{
+  "batch_id": "canon-seed-001",
+  "summary": {
+    "total": 22,
+    "ok": 21,
+    "needs_review": 1,
+    "completed": 10,
+    "repaired": true
+  },
+  "publications": [
+    {
+      "publication_id": 71,
+      "row": 1,
+      "title": "Kipping Mount Escape",
+      "status": "COMPLETED",
+      "technique": "kipping_mount_escape",
+      "primary_detected_class": "armbar",
+      "annotations": 157,
+      "story_blocks": 4,
+      "expected_tags": [
+        "escape",
+        "gi",
+        "kipping_mount_escape",
+        "mount",
+        "nogi"
+      ],
+      "actual_tags": [
+        "escape",
+        "gi",
+        "kipping_mount_escape",
+        "mount",
+        "nogi"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 72,
+      "row": 2,
+      "title": "Basic Side Control Escape",
+      "status": "COMPLETED",
+      "technique": "basic_side_control_escape",
+      "primary_detected_class": "rear_naked_choke",
+      "annotations": 290,
+      "story_blocks": 9,
+      "expected_tags": [
+        "basic_side_control_escape",
+        "escape",
+        "gi",
+        "nogi",
+        "side_control"
+      ],
+      "actual_tags": [
+        "basic_side_control_escape",
+        "escape",
+        "gi",
+        "nogi",
+        "side_control"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 73,
+      "row": 3,
+      "title": "Basic Back Escape",
+      "status": "COMPLETED",
+      "technique": "basic_back_escape",
+      "primary_detected_class": "rear_naked_choke",
+      "annotations": 299,
+      "story_blocks": 4,
+      "expected_tags": [
+        "back_control",
+        "basic_back_escape",
+        "escape",
+        "gi",
+        "nogi"
+      ],
+      "actual_tags": [
+        "back_control",
+        "basic_back_escape",
+        "escape",
+        "gi",
+        "nogi"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 74,
+      "row": 4,
+      "title": "Standing Closed Guard Break / Escape",
+      "status": "COMPLETED",
+      "technique": "basic_standing_closed_guard_escape",
+      "primary_detected_class": "leg_lock",
+      "annotations": 73,
+      "story_blocks": 4,
+      "expected_tags": [
+        "basic_standing_closed_guard_escape",
+        "closed_guard",
+        "gi",
+        "guard_pass",
+        "nogi"
+      ],
+      "actual_tags": [
+        "basic_standing_closed_guard_escape",
+        "closed_guard",
+        "gi",
+        "guard_pass",
+        "nogi"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 75,
+      "row": 5,
+      "title": "Knee Cut / Knee Slice Pass",
+      "status": "COMPLETED",
+      "technique": "knee_cut_pass",
+      "primary_detected_class": "kimura",
+      "annotations": 295,
+      "story_blocks": 6,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "knee_cut_pass",
+        "nogi"
+      ],
+      "actual_tags": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "knee_cut_pass",
+        "nogi"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 76,
+      "row": 6,
+      "title": "Toreando / Bullfighter Pass",
+      "status": "COMPLETED",
+      "technique": "toreando_pass",
+      "primary_detected_class": "armbar",
+      "annotations": 37,
+      "story_blocks": 1,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard",
+        "toreando_pass"
+      ],
+      "actual_tags": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard",
+        "toreando_pass"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 77,
+      "row": 7,
+      "title": "Over-Under Pass",
+      "status": "COMPLETED",
+      "technique": "over_under_pass",
+      "primary_detected_class": "guillotine",
+      "annotations": 226,
+      "story_blocks": 8,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "nogi",
+        "over_under_pass"
+      ],
+      "actual_tags": [
+        "gi",
+        "guard_pass",
+        "half_guard",
+        "nogi",
+        "over_under_pass"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 78,
+      "row": 8,
+      "title": "Double-Under Stack Pass",
+      "status": "COMPLETED",
+      "technique": "double_under_pass",
+      "primary_detected_class": "takedown",
+      "annotations": 239,
+      "story_blocks": 1,
+      "expected_tags": [
+        "double_under_pass",
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard"
+      ],
+      "actual_tags": [
+        "double_under_pass",
+        "gi",
+        "guard_pass",
+        "nogi",
+        "open_guard"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 79,
+      "row": 9,
+      "title": "North-South Pass",
+      "status": "COMPLETED",
+      "technique": "north_south_pass",
+      "primary_detected_class": "Scramble",
+      "annotations": 149,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "north_south_pass",
+        "open_guard"
+      ],
+      "actual_tags": [
+        "gi",
+        "guard_pass",
+        "nogi",
+        "north_south_pass",
+        "open_guard"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "needs_review",
+      "reasons": [
+        "no_story_blocks"
+      ]
+    },
+    {
+      "publication_id": 80,
+      "row": 10,
+      "title": "Scissor Sweep",
+      "status": "COMPLETED",
+      "technique": "scissor_sweep",
+      "primary_detected_class": "armbar",
+      "annotations": 218,
+      "story_blocks": 6,
+      "expected_tags": [
+        "closed_guard",
+        "gi",
+        "open_guard",
+        "scissor_sweep",
+        "sweep"
+      ],
+      "actual_tags": [
+        "closed_guard",
+        "gi",
+        "open_guard",
+        "scissor_sweep",
+        "sweep"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 81,
+      "row": 11,
+      "title": "Hip Bump Sweep",
+      "status": "UPLOADED",
+      "technique": "hip_bump_sweep",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "closed_guard",
+        "gi",
+        "hip_bump_sweep",
+        "nogi",
+        "sweep"
+      ],
+      "actual_tags": [
+        "closed_guard",
+        "gi",
+        "hip_bump_sweep",
+        "nogi",
+        "sweep"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 82,
+      "row": 12,
+      "title": "Butterfly Sweep",
+      "status": "UPLOADED",
+      "technique": "butterfly_sweep",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "butterfly_guard",
+        "butterfly_sweep",
+        "gi",
+        "nogi",
+        "sweep"
+      ],
+      "actual_tags": [
+        "butterfly_guard",
+        "butterfly_sweep",
+        "gi",
+        "nogi",
+        "sweep"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 83,
+      "row": 13,
+      "title": "Closed Guard Armbar",
+      "status": "UPLOADED",
+      "technique": "closed_guard_armbar",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "closed_guard",
+        "closed_guard_armbar",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "actual_tags": [
+        "closed_guard",
+        "closed_guard_armbar",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 84,
+      "row": 14,
+      "title": "Closed Guard Triangle",
+      "status": "UPLOADED",
+      "technique": "closed_guard_triangle",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "closed_guard",
+        "closed_guard_triangle",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "actual_tags": [
+        "closed_guard",
+        "closed_guard_triangle",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 85,
+      "row": 15,
+      "title": "Rear Naked Choke",
+      "status": "UPLOADED",
+      "technique": "rear_naked_choke",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "gi",
+        "nogi",
+        "rear_naked_choke",
+        "submission"
+      ],
+      "actual_tags": [
+        "back_control",
+        "gi",
+        "nogi",
+        "rear_naked_choke",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 86,
+      "row": 16,
+      "title": "Closed Guard Guillotine",
+      "status": "UPLOADED",
+      "technique": "closed_guard_guillotine",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "closed_guard",
+        "closed_guard_guillotine",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "actual_tags": [
+        "closed_guard",
+        "closed_guard_guillotine",
+        "gi",
+        "nogi",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 87,
+      "row": 17,
+      "title": "Side Control Kimura",
+      "status": "UPLOADED",
+      "technique": "side_control_kimura",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_kimura",
+        "submission"
+      ],
+      "actual_tags": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_kimura",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 88,
+      "row": 18,
+      "title": "Side Control Americana",
+      "status": "UPLOADED",
+      "technique": "side_control_americana",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_americana",
+        "submission"
+      ],
+      "actual_tags": [
+        "gi",
+        "nogi",
+        "side_control",
+        "side_control_americana",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 89,
+      "row": 19,
+      "title": "Mount Arm Triangle",
+      "status": "UPLOADED",
+      "technique": "mount_arm_triangle",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "mount",
+        "mount_arm_triangle",
+        "nogi",
+        "submission"
+      ],
+      "actual_tags": [
+        "gi",
+        "mount",
+        "mount_arm_triangle",
+        "nogi",
+        "submission"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 90,
+      "row": 20,
+      "title": "Single Leg",
+      "status": "UPLOADED",
+      "technique": "single_leg",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "single_leg",
+        "standing",
+        "takedown"
+      ],
+      "actual_tags": [
+        "gi",
+        "nogi",
+        "single_leg",
+        "standing",
+        "takedown"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 91,
+      "row": 21,
+      "title": "Double Leg",
+      "status": "UPLOADED",
+      "technique": "double_leg",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "double_leg",
+        "gi",
+        "nogi",
+        "standing",
+        "takedown"
+      ],
+      "actual_tags": [
+        "double_leg",
+        "gi",
+        "nogi",
+        "standing",
+        "takedown"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    },
+    {
+      "publication_id": 92,
+      "row": 22,
+      "title": "Turtle Back Take",
+      "status": "UPLOADED",
+      "technique": "turtle_back_take",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "transition",
+        "turtle",
+        "turtle_back_take"
+      ],
+      "actual_tags": [
+        "gi",
+        "nogi",
+        "transition",
+        "turtle",
+        "turtle_back_take"
+      ],
+      "missing_expected_tags": [],
+      "extra_tags": [],
+      "verdict": "ok",
+      "reasons": []
+    }
+  ]
+}

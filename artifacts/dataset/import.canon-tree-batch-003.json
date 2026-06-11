@@ -1,0 +1,252 @@
+{
+  "batch_id": "canon-tree-batch-003",
+  "summary": {
+    "imported": 22,
+    "skipped": 0,
+    "failed": 0
+  },
+  "results": [
+    {
+      "row": 1,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 191,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=nxdE2JUOlSY",
+        "treeId": "sweep_scissor",
+        "title": "Short and Sweet Closed Guard Scissor Sweep Lesson"
+      }
+    },
+    {
+      "row": 2,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 192,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=gzDOmnLaPrg",
+        "treeId": "sweep_sickle",
+        "title": "Opponent Standing Sweep - Sickle Sweep (Cosens Martial Arts)"
+      }
+    },
+    {
+      "row": 3,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 193,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=aoyScppYR1E",
+        "treeId": "sweep_single_leg_x",
+        "title": "Single leg X transition to X guard sweep"
+      }
+    },
+    {
+      "row": 4,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 194,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=t5Dta_ffw2c",
+        "treeId": "sweep_tripod",
+        "title": "Tripod Sweep | BJJ Technique"
+      }
+    },
+    {
+      "row": 5,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 195,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=rgg7K3_i9T0",
+        "treeId": "sweep_x_guard",
+        "title": "How to Technical Stand-up Sweep - From Butterfly Guard to X-"
+      }
+    },
+    {
+      "row": 6,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 196,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=194gqX41S0Q",
+        "treeId": "takedown_ankle_pick",
+        "title": "David Taylor Technique: Outside Step Outside Reach Ankle Pic"
+      }
+    },
+    {
+      "row": 7,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 197,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=VQYSuO61VsA",
+        "treeId": "takedown_arm_drag_to_single_leg",
+        "title": "Arm Drag to Single Leg Snag - Cary Kolat Wrestling Moves"
+      }
+    },
+    {
+      "row": 8,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 198,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=Us3OqvjOgw4",
+        "treeId": "takedown_body_lock",
+        "title": "THE KING OF ALL TAKEDOWNS: THE BODY LOCK TAKEDOWN FOR ALL GR"
+      }
+    },
+    {
+      "row": 9,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 117,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+        "treeId": "takedown_collardrag",
+        "title": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown"
+      }
+    },
+    {
+      "row": 10,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 199,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=dhZgpDHCARw",
+        "treeId": "takedown_double_leg",
+        "title": "Double Leg Takedown Technique - MMA Manchester"
+      }
+    },
+    {
+      "row": 11,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 200,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=nl0ptH3Q5TQ",
+        "treeId": "takedown_harai_goshi",
+        "title": "Technique Breakdown: Ali Aliev Harai Goshi"
+      }
+    },
+    {
+      "row": 12,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 201,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=UDsUynhPvZQ",
+        "treeId": "takedown_inside_trip",
+        "title": "Henry Cejudo Teaches Demetrious Johnson \"The Inside Trip\": T"
+      }
+    },
+    {
+      "row": 13,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 202,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=YTwpxcWcq0U",
+        "treeId": "takedown_knee_pick",
+        "title": "How to Takedown in MMA Using the Knee Pick with Jamie Crowde"
+      }
+    },
+    {
+      "row": 14,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 203,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=HiHGWG9wJbU",
+        "treeId": "takedown_outside_trip",
+        "title": "Inside & Outside Leg Trip Takedowns - Brazilian Jiu-Jitsu - "
+      }
+    },
+    {
+      "row": 15,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 204,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=livVKE7i19Y",
+        "treeId": "takedown_single_leg",
+        "title": "Renzo Gracie Northern Valley - Single Leg Takedown"
+      }
+    },
+    {
+      "row": 16,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 205,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=40C3CFPxoEQ",
+        "treeId": "takedown_snap_down",
+        "title": "Front Headlock Snap Down | Austin Martial Arts"
+      }
+    },
+    {
+      "row": 17,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 206,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=_oz_t6B0Ctw",
+        "treeId": "takedown_uchi_mata",
+        "title": "Uchi Mata Instructional: Trailer"
+      }
+    },
+    {
+      "row": 18,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 207,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=nwHGAwRtKRI",
+        "treeId": "transition_false_reap_to_saddle",
+        "title": "Craig Jones Fixes his ADCC False Reap Mistake | B-Team Techn"
+      }
+    },
+    {
+      "row": 19,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 208,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=1DiA3n7-zfs",
+        "treeId": "transition_k_guard_to_backside_50_50",
+        "title": "K Guard to Backside 50/50 Heel Hook"
+      }
+    },
+    {
+      "row": 20,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 209,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=cnPGpacC0Xc",
+        "treeId": "transition_k_guard_to_matrix",
+        "title": "K  Guard to Taking the Back | 6"
+      }
+    },
+    {
+      "row": 21,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 210,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=1fGNEy3HIrA",
+        "treeId": "transition_mount_to_back",
+        "title": "Tips and Tricks for Controls and Submissions from Back Mount"
+      }
+    },
+    {
+      "row": 22,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-003",
+        "id": 173,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+        "treeId": "transition_side_control_to_mount",
+        "title": "How to Do a Kimura from Side Control | MMA Submissions"
+      }
+    }
+  ]
+}

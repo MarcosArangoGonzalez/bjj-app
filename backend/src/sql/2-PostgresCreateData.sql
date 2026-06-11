@@ -19,6 +19,18 @@ VALUES (
 )
 ON CONFLICT (username) DO NOTHING;
 
+INSERT INTO users (username, password, firstname, lastname, email, belt, role)
+VALUES (
+    'ADMIN',
+    '$2a$10$7EqJtq98hPqEX7fNZaFWoO5Yw5vZQn9Pj8xjM8f6k9Wf0bU4fS9p2',
+    'App',
+    'Canon',
+    'admin@bjjapp.local',
+    'BLACK',
+    2
+)
+ON CONFLICT (username) DO NOTHING;
+
 -- ┌──────────────────────────────────────────────────────────────────────────┐
 -- │  2. TAG CATALOGUE                                                       │
 -- │  Add new tags here. ON CONFLICT (name) DO NOTHING keeps it safe.        │

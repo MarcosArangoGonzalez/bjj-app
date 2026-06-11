@@ -27,6 +27,9 @@ public class PublicationServiceImpl implements PublicationService {
     @Autowired
     private PermissionChecker permissionChecker;
 
+    @Autowired
+    private KnowledgeUnitService knowledgeUnitService;
+
     // ────────────────────────────────────────────────────────────────────────────────
     // CRUD
     // ────────────────────────────────────────────────────────────────────────────────
@@ -61,7 +64,7 @@ public class PublicationServiceImpl implements PublicationService {
                 .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
 
         // Solo el propietario puede editar
-        if (!publication.getUser().getId().equals(userId)) {
+        if (!isOwnerOrAdmin(publication, curator)) {
             throw new PermissionException();
         }
 
@@ -90,12 +93,12 @@ public class PublicationServiceImpl implements PublicationService {
     public void deletePublication(Long userId, Long publicationId)
             throws InstanceNotFoundException, PermissionException {
 
-        permissionChecker.checkUser(userId);
+        User requester = permissionChecker.checkUser(userId);
 
         Publication publication = publicationDao.findById(publicationId)
                 .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
 
-        if (!publication.getUser().getId().equals(userId)) {
+        if (!isOwnerOrAdmin(publication, requester)) {
             throw new PermissionException();
         }
 
@@ -145,12 +148,12 @@ public class PublicationServiceImpl implements PublicationService {
     public Publication publishPublication(Long userId, Long publicationId)
             throws InstanceNotFoundException, PermissionException {
 
-        permissionChecker.checkUser(userId);
+        User requester = permissionChecker.checkUser(userId);
 
         Publication publication = publicationDao.findById(publicationId)
                 .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
 
-        if (!publication.getUser().getId().equals(userId)) {
+        if (!isOwnerOrAdmin(publication, requester)) {
             throw new PermissionException();
         }
 
@@ -174,7 +177,48 @@ public class PublicationServiceImpl implements PublicationService {
             throw new IllegalArgumentException("At least one canonical technical tag is required before publishing the session");
         }
 
-        publication.setPublished(!publication.isPublished()); // toggle
+        boolean nextPublished = !publication.isPublished();
+        publication.setPublished(nextPublished); // toggle
+        if (nextPublished) {
+            knowledgeUnitService.regenerateForPublication(publication);
+            publication.setKnowledgeUnitsCreated(true);
+            publication.setRagReviewed(false);
+            publication.setRagEnabled(false);
+            publication.setRagReviewedBy(null);
+            publication.setRagReviewedAt(null);
+            publication.setVectorized(false);
+        } else {
+            publication.setRagEnabled(false);
+            publication.setVectorized(false);
+        }
+        return publication;
+    }
+
+    @Override
+    public Publication reviewPublicationForRag(Long reviewerUserId, Long publicationId, boolean ragEnabled)
+            throws InstanceNotFoundException, PermissionException {
+
+        User reviewer = permissionChecker.checkUser(reviewerUserId);
+        if (reviewer.getRole() != User.RoleType.ADMIN && reviewer.getRole() != User.RoleType.PROFESSOR) {
+            throw new PermissionException();
+        }
+
+        Publication publication = publicationDao.findById(publicationId)
+                .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
+
+        if (publication.getStatus() != Publication.PublicationStatus.COMPLETED || !publication.isPublished()) {
+            throw new IllegalArgumentException("Publication must be published and COMPLETED before RAG review");
+        }
+        if (!publication.isKnowledgeUnitsCreated()) {
+            knowledgeUnitService.regenerateForPublication(publication);
+            publication.setKnowledgeUnitsCreated(true);
+        }
+
+        publication.setRagReviewed(true);
+        publication.setRagEnabled(ragEnabled);
+        publication.setRagReviewedBy(reviewerUserId);
+        publication.setRagReviewedAt(LocalDateTime.now());
+        publication.setVectorized(false);
         return publication;
     }
 
@@ -249,6 +293,11 @@ public class PublicationServiceImpl implements PublicationService {
         String last = curator.getLastName() != null ? curator.getLastName().trim() : "";
         String full = (first + " " + last).trim();
         return full.isEmpty() ? curator.getUserName() : full;
+    }
+
+    private boolean isOwnerOrAdmin(Publication publication, User requester) {
+        return requester.getRole() == User.RoleType.ADMIN
+                || (publication.getUser() != null && publication.getUser().getId().equals(requester.getId()));
     }
 
     private String inferSourceType(String videoUrl) {

@@ -52,10 +52,11 @@ public class AnnotationController {
             Authentication authentication,
             @PathVariable Long publicationId,
             @RequestParam(defaultValue = "true") boolean autoTag,
-            @RequestParam(defaultValue = "false") boolean biometricTracking) throws InstanceNotFoundException {
+            @RequestParam(defaultValue = "false") boolean biometricTracking,
+            @RequestParam(defaultValue = "false") boolean force) throws InstanceNotFoundException {
 
         Long userId = (Long) authentication.getPrincipal();
-        analysisOrchestratorService.startAnalysis(publicationId, autoTag, biometricTracking);
+        analysisOrchestratorService.startAnalysis(publicationId, autoTag, biometricTracking, force);
     }
 
     /**

@@ -16,6 +16,7 @@ import tempfile
 import os
 import time
 from typing import TYPE_CHECKING, Optional
+from collections import defaultdict
 from config import Settings
 
 if TYPE_CHECKING:
@@ -59,6 +60,14 @@ class FlywheelService:
             for index in range(0, len(publications), self.batch_size)
         ]
 
+    def _group_units_by_publication(self, units: list[dict]) -> list[dict]:
+        grouped: dict[str, list[dict]] = defaultdict(list)
+        for unit in units:
+            pub_id = unit.get("publicationId")
+            if pub_id is not None:
+                grouped[str(pub_id)].append(unit)
+        return [{"id": pub_id, "knowledgeUnits": pub_units} for pub_id, pub_units in grouped.items()]
+
     async def run_vectorization(self) -> dict:
         """
         Vectorization loop: Fetch pending publications from Java → Embed → Store → Mark vectorized.
@@ -94,17 +103,19 @@ class FlywheelService:
                     logger.warning("[Flywheel] internal_secret not configured - Java may reject request")
 
                 response = await client.get(
-                    f"{self.settings.java_callback_url.rsplit('/api/v1', 1)[0]}/api/v1/publications/vectorization-pending",
+                    f"{self.settings.java_callback_url.rsplit('/api/v1', 1)[0]}/api/v1/publications/knowledge-units-pending",
                     headers=headers
                 )
                 response.raise_for_status()
-                publications = response.json()
+                knowledge_units = response.json()
 
+            publications = self._group_units_by_publication(knowledge_units)
             total_publications = len(publications)
             batches = self._iter_batches(publications)
             logger.info(
-                "[Flywheel] Found %d publications pending vectorization (%d batches)",
+                "[Flywheel] Found %d publications pending vectorization from %d Knowledge Units (%d batches)",
                 total_publications,
+                len(knowledge_units),
                 len(batches),
             )
 
@@ -128,7 +139,14 @@ class FlywheelService:
                             batch_failed += 1
                             continue
 
-                        counts = self.rag_service.index_publication(pub)
+                        units = pub.get("knowledgeUnits") or []
+                        if not units:
+                            logger.warning("[Flywheel] Publication %s has no Knowledge Units - skipping", pub_id)
+                            failed_count += 1
+                            batch_failed += 1
+                            continue
+
+                        counts = self.rag_service.index_knowledge_units(pub_id, units)
 
                         # Mark as vectorized in Java
                         async with httpx.AsyncClient(timeout=30.0) as client:

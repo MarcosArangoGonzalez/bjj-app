@@ -1,0 +1,26 @@
+\chapter{Base tecnológica}
+\label{chap:tecnologia}
+
+\lettrine{L}{a} solución combina tecnologías web, persistencia relacional, visión artificial y modelos de lenguaje. La selección busca separar la gestión transaccional de las tareas de inferencia y aprovechar el ecosistema más adecuado para cada responsabilidad.
+
+\section{Frontend}
+
+La interfaz utiliza Next.js 16, React 19 y TypeScript. Next.js proporciona enrutamiento mediante App Router y generación de la aplicación web. TanStack React Query gestiona datos remotos, caché y polling, mientras Zustand conserva el estado de autenticación. Axios centraliza las peticiones HTTP y Tailwind CSS define los estilos.
+
+\section{Backend transaccional}
+
+El backend utiliza Java 25 y Spring Boot 4. Spring Web expone la \gls{api} \gls{rest}; Spring Security aplica autenticación y autorización; y Spring Data JPA gestiona la persistencia. MapStruct realiza conversiones entre entidades y DTO, JJWT genera tokens y Springdoc publica la especificación OpenAPI.
+
+Las pruebas utilizan JUnit, Mockito y Testcontainers. Este último permite ejecutar pruebas de integración sobre PostgreSQL real, evitando diferencias con bases de datos en memoria.
+
+\section{Servicio de inteligencia artificial}
+
+El servicio Python se implementa con FastAPI y Pydantic. OpenCV y Ultralytics procesan el vídeo y estiman la pose. El clasificador de posiciones utiliza scikit-learn y un modelo \gls{rf}. LangChain coordina las llamadas a modelos y los agentes especializados. ChromaDB almacena la colección vectorial operativa y sentence-transformers genera \glspl{embedding} de 384 dimensiones.
+
+\section{Persistencia e infraestructura}
+
+PostgreSQL 16 es la fuente de verdad transaccional. La extensión pgvector permite almacenar vectores y crear índices \gls{hnsw}. Docker Compose coordina los servicios en desarrollo. Los vídeos pueden residir en almacenamiento local o en un servicio compatible con S3. La comunicación interna utiliza \gls{http}, secretos de servicio y webhooks.
+
+\section{Herramientas de desarrollo}
+
+Maven y npm gestionan la construcción de backend y frontend. Git mantiene el historial. Los scripts Python preparan conjuntos de vídeos, ejecutan análisis por lotes y evalúan el tutor. La memoria se construye con XeLaTeX mediante \texttt{latexmk}.

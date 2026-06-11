@@ -1,0 +1,1902 @@
+{
+  "version": "2026-05-08",
+  "dataset_name": "bjj-rag-tree-expanded",
+  "target_total": 130,
+  "max_duration_seconds": 240,
+  "default_language": "en",
+  "targets": [
+    {
+      "technique": "back_take_arm_drag_to_back",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Arm Drag to Back Take BJJ technique short",
+        "Arm Drag to Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_chair_sit",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Chair Sit Back Take BJJ technique short",
+        "Chair Sit Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_crab_ride",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Crab Ride Back Take BJJ technique short",
+        "Crab Ride Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_berimbolo_gi",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Gi Berimbolo Back Take BJJ technique short",
+        "Gi Berimbolo Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_dlr_gi",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Gi DLR Back Take BJJ technique short",
+        "Gi DLR Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_gift_wrap",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Gift Wrap Back Take BJJ technique short",
+        "Gift Wrap Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_matrix",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Matrix Back Take BJJ technique short",
+        "Matrix Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "back_take_turtle",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Turtle Back Take BJJ technique short",
+        "Turtle Back Take jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_baseball_bat_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Baseball Bat Choke Defense BJJ technique short",
+        "Baseball Bat Choke Defense jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_bow_and_arrow_defense",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Bow-and-Arrow Defense BJJ technique short",
+        "Bow-and-Arrow Defense jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_clock_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Clock Choke Defense BJJ technique short",
+        "Clock Choke Defense jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_cross_collar_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Cross Collar Choke Defense BJJ technique short",
+        "Cross Collar Choke Defense jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_gi_ezekiel_defense",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Gi Ezekiel Defense BJJ technique short",
+        "Gi Ezekiel Defense jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_lapel_guard_unwrap",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lapel Guard Unwrap BJJ technique short",
+        "Lapel Guard Unwrap jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_lasso_guard_clear",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lasso Guard Clear BJJ technique short",
+        "Lasso Guard Clear jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_loop_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Loop Choke Defense BJJ technique short",
+        "Loop Choke Defense jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_spider_guard_grip_break",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Spider Guard Grip Break BJJ technique short",
+        "Spider Guard Grip Break jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_worm_guard_lapel_clear",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Worm Guard Lapel Clear BJJ technique short",
+        "Worm Guard Lapel Clear jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_collar_sleeve_knee_cut",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar-Sleeve Knee Cut BJJ technique short",
+        "Collar-Sleeve Knee Cut jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_double_under_lapel_control",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Double-Under Pass with Lapel Control BJJ technique short",
+        "Double-Under Pass with Lapel Control jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_lapel_pin",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lapel Pin Pass BJJ technique short",
+        "Lapel Pin Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_lasso_smash",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lasso Smash Pass BJJ technique short",
+        "Lasso Smash Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_leg_drag_pant_grip",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Leg Drag with Pant Grip BJJ technique short",
+        "Leg Drag with Pant Grip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_pant_grip_toreando",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Pant Grip Toreando Pass BJJ technique short",
+        "Pant Grip Toreando Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_sleeve_drag",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Sleeve Drag Pass BJJ technique short",
+        "Sleeve Drag Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_spider_leg_drag",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Spider Guard Leg Drag Pass BJJ technique short",
+        "Spider Guard Leg Drag Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_stack_collar_grip",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Stack Pass with Collar Grip BJJ technique short",
+        "Stack Pass with Collar Grip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_worm_guard_lapel_clear",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Worm Guard Lapel-Clear Pass BJJ technique short",
+        "Worm Guard Lapel-Clear Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_brabo_lapel_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Brabo Choke with Lapel BJJ technique short",
+        "Brabo Choke with Lapel jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_lapel_triangle_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lapel-Assisted Triangle Choke BJJ technique short",
+        "Lapel-Assisted Triangle Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_gi_armbar_sleeve_control",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Armbar with Sleeve Control BJJ technique short",
+        "Armbar with Sleeve Control jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_lapel_americana",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lapel-Assisted Americana BJJ technique short",
+        "Lapel-Assisted Americana jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_gi_omoplata_sleeve_control",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Omoplata with Sleeve Control BJJ technique short",
+        "Omoplata with Sleeve Control jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_collar_sleeve_omoplata",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar-Sleeve Omoplata BJJ technique short",
+        "Collar-Sleeve Omoplata jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_collar_sleeve_triangle",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar-Sleeve Triangle BJJ technique short",
+        "Collar-Sleeve Triangle jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_lasso_omoplata",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lasso to Omoplata BJJ technique short",
+        "Lasso to Omoplata jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_spider_triangle",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Spider Guard Triangle BJJ technique short",
+        "Spider Guard Triangle jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_collar_sleeve_ankle_pick",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar-Sleeve Ankle Pick Sweep BJJ technique short",
+        "Collar-Sleeve Ankle Pick Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_dlr_tripod_gi",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Gi DLR Tripod Sweep BJJ technique short",
+        "Gi DLR Tripod Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_lasso",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Lasso Sweep BJJ technique short",
+        "Lasso Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_spider_scissor",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Spider Guard Scissor Sweep BJJ technique short",
+        "Spider Guard Scissor Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_spider_tripod",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Spider Guard Tripod Sweep BJJ technique short",
+        "Spider Guard Tripod Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_worm_guard",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Worm Guard Sweep BJJ technique short",
+        "Worm Guard Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_collar_drag",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar Drag BJJ technique short",
+        "Collar Drag jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_collar_sleeve_foot_sweep",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar-Sleeve Foot Sweep BJJ technique short",
+        "Collar-Sleeve Foot Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_harai_goshi_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Harai Goshi with Gi Grips BJJ technique short",
+        "Harai Goshi with Gi Grips jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_kouchi_gari_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Kouchi Gari with Gi Grips BJJ technique short",
+        "Kouchi Gari with Gi Grips jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_osoto_gari_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Osoto Gari with Collar Grip BJJ technique short",
+        "Osoto Gari with Collar Grip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_ouchi_gari_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Ouchi Gari with Lapel Grip BJJ technique short",
+        "Ouchi Gari with Lapel Grip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_sumi_gaeshi_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Sumi Gaeshi with Gi Grip BJJ technique short",
+        "Sumi Gaeshi with Gi Grip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_tomoe_nage",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Tomoe Nage BJJ technique short",
+        "Tomoe Nage jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_uchi_mata_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Uchi Mata with Gi Grips BJJ technique short",
+        "Uchi Mata with Gi Grips jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "guard_pull_collar_sleeve",
+      "category": "guard_pull",
+      "primary_position": "gi_guard_pull",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Guard Pull from Collar-Sleeve BJJ technique short",
+        "Guard Pull from Collar-Sleeve jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_body_lock",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Body Lock Pass BJJ technique short",
+        "Body Lock Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_double_under",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Double-Under Stack Pass BJJ technique short",
+        "Double-Under Stack Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_headquarters",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Headquarters Passing BJJ technique short",
+        "Headquarters Passing jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_knee_cut",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Knee Cut / Knee Slice Pass BJJ technique short",
+        "Knee Cut / Knee Slice Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_leg_drag",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Leg Drag Pass BJJ technique short",
+        "Leg Drag Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_north_south",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "North-South Pass BJJ technique short",
+        "North-South Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_over_under",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Over-Under Pass BJJ technique short",
+        "Over-Under Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_stack",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Stack Pass BJJ technique short",
+        "Stack Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_basic_standing_closed_guard_escape",
+      "category": "pass",
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Standing Closed Guard Break / Escape BJJ technique short",
+        "Standing Closed Guard Break / Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_toreando",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Toreando / Bullfighter Pass BJJ technique short",
+        "Toreando / Bullfighter Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "pass_x_pass",
+      "category": "pass",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "X-Pass BJJ technique short",
+        "X-Pass jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_basic_back_escape",
+      "category": "escape",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Basic Back Escape BJJ technique short",
+        "Basic Back Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_basic_side_control",
+      "category": "escape",
+      "primary_position": "side_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Basic Side Control Escape BJJ technique short",
+        "Basic Side Control Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_mount_elbow_knee",
+      "category": "escape",
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Elbow-Knee Mount Escape BJJ technique short",
+        "Elbow-Knee Mount Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_ghost_escape",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Ghost Escape BJJ technique short",
+        "Ghost Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_kipping_mount_escape",
+      "category": "escape",
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Kipping Mount Escape BJJ technique short",
+        "Kipping Mount Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_mount_trap_and_roll",
+      "category": "escape",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Trap and Roll / Upa Escape BJJ technique short",
+        "Trap and Roll / Upa Escape jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "escape_turtle_recover_guard",
+      "category": "escape",
+      "primary_position": "turtle",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Turtle Recover Guard BJJ technique short",
+        "Turtle Recover Guard jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_americana",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Americana BJJ technique short",
+        "Americana jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_anaconda",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Anaconda Choke BJJ technique short",
+        "Anaconda Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_arm_triangle",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Arm Triangle BJJ technique short",
+        "Arm Triangle jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_armbar",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Armbar BJJ technique short",
+        "Armbar jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_baseball_bat_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Baseball Bat Choke BJJ technique short",
+        "Baseball Bat Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_bow_and_arrow",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Bow-and-Arrow Choke BJJ technique short",
+        "Bow-and-Arrow Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_calf_slicer",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Calf Slicer BJJ technique short",
+        "Calf Slicer jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_clock_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Clock Choke BJJ technique short",
+        "Clock Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_closed_guard_armbar",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Closed Guard Armbar BJJ technique short",
+        "Closed Guard Armbar jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_closed_guard_guillotine",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Closed Guard Guillotine BJJ technique short",
+        "Closed Guard Guillotine jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_closed_guard_triangle",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Closed Guard Triangle BJJ technique short",
+        "Closed Guard Triangle jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_cross_collar_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Cross Collar Choke BJJ technique short",
+        "Cross Collar Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_darce",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "D’Arce Choke BJJ technique short",
+        "D’Arce Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_ezekiel_gi",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Ezekiel Choke BJJ technique short",
+        "Ezekiel Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_guillotine",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Guillotine BJJ technique short",
+        "Guillotine jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_inside_heel_hook",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Inside Heel Hook BJJ technique short",
+        "Inside Heel Hook jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_kimura",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Kimura BJJ technique short",
+        "Kimura jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_kneebar",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Kneebar BJJ technique short",
+        "Kneebar jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_loop_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Loop Choke BJJ technique short",
+        "Loop Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_mount_arm_triangle",
+      "category": "submission",
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Mount Arm Triangle BJJ technique short",
+        "Mount Arm Triangle jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_no_gi_ezekiel",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "No-Gi Ezekiel BJJ technique short",
+        "No-Gi Ezekiel jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_north_south_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "North-South Choke BJJ technique short",
+        "North-South Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_omoplata",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Omoplata BJJ technique short",
+        "Omoplata jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_outside_heel_hook",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Outside Heel Hook BJJ technique short",
+        "Outside Heel Hook jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_paper_cutter_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Paper Cutter Choke BJJ technique short",
+        "Paper Cutter Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_rear_naked_choke",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Rear Naked Choke BJJ technique short",
+        "Rear Naked Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_side_control_americana",
+      "category": "submission",
+      "primary_position": "side_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Side Control Americana BJJ technique short",
+        "Side Control Americana jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_side_control_kimura",
+      "category": "submission",
+      "primary_position": "side_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Side Control Kimura BJJ technique short",
+        "Side Control Kimura jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_straight_ankle_lock",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Straight Ankle Lock BJJ technique short",
+        "Straight Ankle Lock jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_toe_hold",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Toe Hold BJJ technique short",
+        "Toe Hold jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "submission_triangle",
+      "category": "submission",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Triangle Choke BJJ technique short",
+        "Triangle Choke jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_butterfly",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Butterfly Sweep BJJ technique short",
+        "Butterfly Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_dogfight_knee_tap",
+      "category": "sweep",
+      "primary_position": "half_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Dogfight Knee Tap Sweep BJJ technique short",
+        "Dogfight Knee Tap Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_flower_pendulum",
+      "category": "sweep",
+      "primary_position": "closed_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Flower / Pendulum Sweep BJJ technique short",
+        "Flower / Pendulum Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_hip_bump",
+      "category": "sweep",
+      "primary_position": "closed_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Hip Bump Sweep BJJ technique short",
+        "Hip Bump Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_k_guard",
+      "category": "sweep",
+      "primary_position": "modern_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "K-Guard Sweep BJJ technique short",
+        "K-Guard Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_old_school",
+      "category": "sweep",
+      "primary_position": "half_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Old School Sweep BJJ technique short",
+        "Old School Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_scissor",
+      "category": "sweep",
+      "primary_position": "closed_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Scissor Sweep BJJ technique short",
+        "Scissor Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_sickle",
+      "category": "sweep",
+      "primary_position": "open_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Sickle Sweep BJJ technique short",
+        "Sickle Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_single_leg_x",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Single-Leg X Sweep BJJ technique short",
+        "Single-Leg X Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_tripod",
+      "category": "sweep",
+      "primary_position": "open_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Tripod Sweep BJJ technique short",
+        "Tripod Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "sweep_x_guard",
+      "category": "sweep",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "X-Guard Technical Stand-Up Sweep BJJ technique short",
+        "X-Guard Technical Stand-Up Sweep jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_ankle_pick",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Ankle Pick BJJ technique short",
+        "Ankle Pick jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_arm_drag_to_single_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Arm Drag to Single Leg BJJ technique short",
+        "Arm Drag to Single Leg jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_body_lock",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Body Lock Takedown BJJ technique short",
+        "Body Lock Takedown jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_collardrag",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Collar Drag BJJ technique short",
+        "Collar Drag jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_double_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Double Leg BJJ technique short",
+        "Double Leg jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_harai_goshi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Harai Goshi BJJ technique short",
+        "Harai Goshi jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_inside_trip",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Inside Trip BJJ technique short",
+        "Inside Trip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_knee_pick",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Knee Pick BJJ technique short",
+        "Knee Pick jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_outside_trip",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Outside Trip BJJ technique short",
+        "Outside Trip jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_single_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Single Leg BJJ technique short",
+        "Single Leg jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_snap_down",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Snap Down BJJ technique short",
+        "Snap Down jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "takedown_uchi_mata",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Uchi Mata BJJ technique short",
+        "Uchi Mata jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "transition_false_reap_to_saddle",
+      "category": "transition",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "False Reap to Saddle BJJ technique short",
+        "False Reap to Saddle jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "transition_k_guard_to_backside_50_50",
+      "category": "transition",
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "K-Guard to Backside 50/50 BJJ technique short",
+        "K-Guard to Backside 50/50 jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "transition_k_guard_to_matrix",
+      "category": "transition",
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "K-Guard to Matrix BJJ technique short",
+        "K-Guard to Matrix jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "transition_mount_to_back",
+      "category": "transition",
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Mount to Back BJJ technique short",
+        "Mount to Back jiu jitsu tutorial"
+      ]
+    },
+    {
+      "technique": "transition_side_control_to_mount",
+      "category": "transition",
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "target_count": 1,
+      "search_queries": [
+        "Side Control to Mount BJJ technique short",
+        "Side Control to Mount jiu jitsu tutorial"
+      ]
+    }
+  ]
+}

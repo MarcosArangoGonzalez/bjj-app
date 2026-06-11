@@ -1,0 +1,31 @@
+\chapter{Material adicional}
+
+\section{Matriz de trazabilidad}
+
+\begin{longtable}{p{0.08\textwidth}p{0.25\textwidth}p{0.28\textwidth}p{0.23\textwidth}}
+\toprule
+\textbf{Obj.} & \textbf{Implementación} & \textbf{Evidencia} & \textbf{Estado} \\
+\midrule
+O1 & Spring Boot y FastAPI separados & Capas y contratos internos & Implementado \\
+O2 & YOLO, Random Forest y geometría & Servicio Python y pruebas de paridad & Precisión limitada \\
+O3 & Etiquetas, pgvector y HNSW & DAO e índices SQL & Parcial \\
+O4 & Agentes de consulta, plan y vídeo & Endpoints y conjunto dorado & Evaluación pendiente \\
+O5 & Vista de análisis y timeline & Next.js y combat story & Implementado \\
+O6 & JWT y tres roles & Spring Security & Implementado \\
+O7 & Servicios desacoplados & Contratos y módulos & No validado en otro deporte \\
+O8 & Auditoría y script RAG & Artefactos y evaluación & En curso \\
+\bottomrule
+\end{longtable}
+
+\section{Instrucciones de reproducción}
+
+\begin{lstlisting}[language=bash]
+docker compose up -d --build
+docker compose ps
+docker compose exec ai-service \
+  python scripts/evaluate_rag.py --seed
+\end{lstlisting}
+
+\section{Contenido de la entrega}
+
+La entrega electrónica incluirá la memoria en PDF, el resumen independiente y, si procede, un archivo comprimido con el código e instrucciones. Los nombres seguirán las normas de la FIC y no contendrán espacios, acentos ni la letra ñ.

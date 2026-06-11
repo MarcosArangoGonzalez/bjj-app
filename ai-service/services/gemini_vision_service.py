@@ -7,7 +7,6 @@ Activates when:
 - Contradiction detected between YOLO and RF
 - Technique outside YOLO_RELIABLE_CLASSES (Lapel Choke, Forward Roll)
 """
-import google.generativeai as genai
 import base64
 import cv2
 import json
@@ -77,6 +76,7 @@ class GeminiVisionService:
                 logger.warning("⚠️  Gemini API key not configured - Vision fallback disabled")
                 return
 
+            import google.generativeai as genai
             genai.configure(api_key=settings.gemini_api_key)
             self.model = genai.GenerativeModel(settings.gemini_model)
             self.is_available = True

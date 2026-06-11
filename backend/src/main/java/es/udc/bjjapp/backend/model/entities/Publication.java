@@ -62,6 +62,21 @@ public class Publication {
     @Column(name = "vectorized", nullable = false)
     private boolean vectorized = false;
 
+    @Column(name = "knowledge_units_created", nullable = false)
+    private boolean knowledgeUnitsCreated = false;
+
+    @Column(name = "rag_reviewed", nullable = false)
+    private boolean ragReviewed = false;
+
+    @Column(name = "rag_enabled", nullable = false)
+    private boolean ragEnabled = false;
+
+    @Column(name = "rag_reviewed_by")
+    private Long ragReviewedBy;
+
+    @Column(name = "rag_reviewed_at")
+    private LocalDateTime ragReviewedAt;
+
     @Column(name = "primary_detected_class", length = 60)
     private String primaryDetectedClass;
 
@@ -98,6 +113,34 @@ public class Publication {
 
     @Column(name = "curated", nullable = false)
     private boolean curated = false;
+
+    @Column(name = "canonical_dataset", nullable = false)
+    private boolean canonicalDataset = false;
+
+    @Column(name = "dataset_batch_id", length = 120)
+    private String datasetBatchId;
+
+    @Column(name = "tree_id", length = 160)
+    private String treeId;
+
+    @Column(name = "tree_name", length = 180)
+    private String treeName;
+
+    @Column(name = "tree_type", length = 60)
+    private String treeType;
+
+    @Column(name = "tree_subtype", length = 80)
+    private String treeSubtype;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "tree_path_names", columnDefinition = "jsonb")
+    private List<String> treePathNames;
+
+    @Column(name = "clip_start_seconds")
+    private Double clipStartSeconds;
+
+    @Column(name = "clip_end_seconds")
+    private Double clipEndSeconds;
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "metadata_confidence", columnDefinition = "jsonb")
@@ -238,6 +281,46 @@ public class Publication {
         this.vectorized = vectorized;
     }
 
+    public boolean isKnowledgeUnitsCreated() {
+        return knowledgeUnitsCreated;
+    }
+
+    public void setKnowledgeUnitsCreated(boolean knowledgeUnitsCreated) {
+        this.knowledgeUnitsCreated = knowledgeUnitsCreated;
+    }
+
+    public boolean isRagReviewed() {
+        return ragReviewed;
+    }
+
+    public void setRagReviewed(boolean ragReviewed) {
+        this.ragReviewed = ragReviewed;
+    }
+
+    public boolean isRagEnabled() {
+        return ragEnabled;
+    }
+
+    public void setRagEnabled(boolean ragEnabled) {
+        this.ragEnabled = ragEnabled;
+    }
+
+    public Long getRagReviewedBy() {
+        return ragReviewedBy;
+    }
+
+    public void setRagReviewedBy(Long ragReviewedBy) {
+        this.ragReviewedBy = ragReviewedBy;
+    }
+
+    public LocalDateTime getRagReviewedAt() {
+        return ragReviewedAt;
+    }
+
+    public void setRagReviewedAt(LocalDateTime ragReviewedAt) {
+        this.ragReviewedAt = ragReviewedAt;
+    }
+
     public String getPrimaryDetectedClass() {
         return primaryDetectedClass;
     }
@@ -332,6 +415,78 @@ public class Publication {
 
     public void setCurated(boolean curated) {
         this.curated = curated;
+    }
+
+    public boolean isCanonicalDataset() {
+        return canonicalDataset;
+    }
+
+    public void setCanonicalDataset(boolean canonicalDataset) {
+        this.canonicalDataset = canonicalDataset;
+    }
+
+    public String getDatasetBatchId() {
+        return datasetBatchId;
+    }
+
+    public void setDatasetBatchId(String datasetBatchId) {
+        this.datasetBatchId = datasetBatchId;
+    }
+
+    public String getTreeId() {
+        return treeId;
+    }
+
+    public void setTreeId(String treeId) {
+        this.treeId = treeId;
+    }
+
+    public String getTreeName() {
+        return treeName;
+    }
+
+    public void setTreeName(String treeName) {
+        this.treeName = treeName;
+    }
+
+    public String getTreeType() {
+        return treeType;
+    }
+
+    public void setTreeType(String treeType) {
+        this.treeType = treeType;
+    }
+
+    public String getTreeSubtype() {
+        return treeSubtype;
+    }
+
+    public void setTreeSubtype(String treeSubtype) {
+        this.treeSubtype = treeSubtype;
+    }
+
+    public List<String> getTreePathNames() {
+        return treePathNames;
+    }
+
+    public void setTreePathNames(List<String> treePathNames) {
+        this.treePathNames = treePathNames;
+    }
+
+    public Double getClipStartSeconds() {
+        return clipStartSeconds;
+    }
+
+    public void setClipStartSeconds(Double clipStartSeconds) {
+        this.clipStartSeconds = clipStartSeconds;
+    }
+
+    public Double getClipEndSeconds() {
+        return clipEndSeconds;
+    }
+
+    public void setClipEndSeconds(Double clipEndSeconds) {
+        this.clipEndSeconds = clipEndSeconds;
     }
 
     public Map<String, Object> getMetadataConfidence() {

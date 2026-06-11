@@ -107,6 +107,8 @@ export default function RagPage() {
             </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <Link href="/training-plan" style={{ fontSize: "0.75rem", color: "#a78bfa", textDecoration: "none" }}>Training Plan</Link>
+            <Link href="/video-debug" style={{ fontSize: "0.75rem", color: "#fb923c", textDecoration: "none" }}>Video Debug</Link>
             <div style={{ display: "flex", alignItems: "center", gap: 6, background: "#2a2a2c", padding: "0.3rem 0.75rem", borderRadius: 4, border: "1px solid rgba(61,73,67,0.15)" }}>
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: beltColor, display: "inline-block" }} />
               <span style={{ fontSize: "0.5625rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
@@ -250,21 +252,46 @@ export default function RagPage() {
                     </div>
                   )}
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                    {latestResponse.sources.map((source, index) => (
-                      <Link
-                        key={`${source.publication_id ?? "unknown"}-${source.block_index ?? "master"}-${index}`}
-                        href={source.publication_id ? `/analysis/${source.publication_id}` : "#"}
-                        style={{ background: "#111214", border: "1px solid rgba(61,73,67,0.16)", borderRadius: 6, padding: "0.85rem 1rem", textDecoration: "none", display: "block" }}
-                      >
-                        <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#e5e1e4" }}>
-                          {source.title ?? "Untitled source"}
-                        </div>
-                        <div style={{ marginTop: 4, fontSize: "0.6875rem", color: "#87948c", textTransform: "uppercase", letterSpacing: "0.1em" }}>
-                          publication #{source.publication_id ?? "?"}
-                          {source.block_index != null ? ` · block ${source.block_index}` : " · master document"}
-                        </div>
-                      </Link>
-                    ))}
+                    {latestResponse.sources.map((source, index) => {
+                      const ts = source.timestamp_start_ms != null
+                        ? `${(source.timestamp_start_ms / 1000).toFixed(1)}s`
+                        : null;
+                      const score = source.relevance_score != null
+                        ? `${Math.round(source.relevance_score * 100)}%`
+                        : null;
+                      return (
+                        <Link
+                          key={source.knowledge_unit_id ?? `src-${index}`}
+                          href={source.publication_id ? `/analysis/${source.publication_id}` : "#"}
+                          style={{ background: source.is_primary_evidence ? "#111820" : "#111214", border: `1px solid ${source.is_primary_evidence ? "rgba(104,219,174,0.25)" : "rgba(61,73,67,0.16)"}`, borderRadius: 6, padding: "0.85rem 1rem", textDecoration: "none", display: "block" }}
+                        >
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 }}>
+                            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#e5e1e4" }}>
+                              {source.title ?? "Untitled source"}
+                            </div>
+                            {score && (
+                              <span style={{ fontSize: "0.5625rem", fontWeight: 700, color: "#68dbae", background: "rgba(104,219,174,0.1)", border: "1px solid rgba(104,219,174,0.2)", borderRadius: 4, padding: "0.15rem 0.4rem", whiteSpace: "nowrap" }}>
+                                {score}
+                              </span>
+                            )}
+                          </div>
+                          <div style={{ marginTop: 4, fontSize: "0.6875rem", color: "#87948c", textTransform: "uppercase", letterSpacing: "0.1em" }}>
+                            {source.unit_type ?? source.segment_type ?? "doc"}
+                            {ts ? ` · ${ts}` : ""}
+                            {source.technique ? ` · ${source.technique}` : ""}
+                          </div>
+                          {source.visuals && source.visuals.length > 0 && (
+                            <div style={{ marginTop: 6, display: "flex", gap: 4, flexWrap: "wrap" }}>
+                              {source.visuals.slice(0, 3).map((v) => (
+                                <span key={v} style={{ fontSize: "0.5625rem", color: "#bccac1", background: "#1e1e22", borderRadius: 4, padding: "0.1rem 0.4rem" }}>
+                                  {v}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}

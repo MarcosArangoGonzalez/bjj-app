@@ -1,0 +1,50 @@
+\chapter{Requisitos del sistema}
+\label{chap:requisitos}
+
+\section{Actores}
+
+\texttt{USER} consume y publica contenido; \texttt{PROFESSOR} puede validar conocimiento; y \texttt{ADMIN} administra y revisa. Los servicios internos actúan como participantes técnicos autenticados mediante secretos independientes del \gls{jwt}.
+
+\section{Requisitos funcionales}
+
+\begin{longtable}{p{0.12\textwidth}p{0.76\textwidth}}
+\toprule
+\textbf{Código} & \textbf{Descripción} \\
+\midrule
+RF-01 & Registrar usuarios, iniciar sesión y proteger operaciones mediante JWT. \\
+RF-02 & Crear publicaciones desde ficheros locales, URL directas o YouTube. \\
+RF-03 & Iniciar un análisis y consultar su estado. \\
+RF-04 & Detectar posiciones o técnicas y generar anotaciones temporales. \\
+RF-05 & Mostrar una línea temporal y feedback biomecánico. \\
+RF-06 & Buscar publicaciones por texto, etiquetas y similitud semántica. \\
+RF-07 & Consultar un tutor técnico con fuentes. \\
+RF-08 & Generar un plan de entrenamiento. \\
+RF-09 & Depurar técnicamente un vídeo analizado. \\
+RF-10 & Revisar conocimiento mediante un rol experto. \\
+\bottomrule
+\end{longtable}
+
+\section{Requisitos no funcionales}
+
+\begin{itemize}
+  \item \textbf{Seguridad}: autenticación, autorización por rol y secretos internos.
+  \item \textbf{Disponibilidad}: el fallo de un modelo generativo no invalida el análisis visual.
+  \item \textbf{Mantenibilidad}: separación entre interfaz, lógica, persistencia e inferencia.
+  \item \textbf{Trazabilidad}: estados y fuentes visibles.
+  \item \textbf{Portabilidad}: servicios contenedorizados y configuración por entorno.
+  \item \textbf{Rendimiento}: procesamiento asíncrono e índices vectoriales.
+\end{itemize}
+
+\section{Casos de uso principales}
+
+\subsection{Analizar un vídeo}
+
+El usuario crea una publicación y solicita el análisis. El backend exige el estado \texttt{UPLOADED}, delega en Python y marca \texttt{PROCESSING}. FastAPI procesa en segundo plano y envía un webhook autenticado. Spring persiste anotaciones, etiquetas y \gls{combatstory}; termina en \texttt{COMPLETED} o \texttt{ERROR}.
+
+\subsection{Consultar el tutor}
+
+El usuario formula una pregunta y puede limitarla por técnica. Java actúa como fachada; Python clasifica la intención, recupera conocimiento, genera y verifica la respuesta. La salida contiene texto, fuentes, confianza y advertencias.
+
+\subsection{Validar conocimiento}
+
+Un \texttt{PROFESSOR} o \texttt{ADMIN} revisa una publicación y registra su decisión. La validación aumenta la prioridad de la evidencia y distingue contenido automático de contenido curado.

@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # External APIs
-    gemini_api_key: str
+    gemini_api_key: str = ""
     # Model for both AgentService and GeminiVisionService
     # gemini-1.5-flash: 15 RPM / 1500 RPD free tier (stable)
     # gemini-2.0-flash-exp: experimental, higher rate limits
@@ -53,7 +53,13 @@ class Settings(BaseSettings):
     # RAG
     rag_chunk_size: int = 1000
     rag_chunk_overlap: int = 200
-    rag_retrieval_k: int = 4
+    rag_retrieval_k: int = 6
+
+    # RAG retrieval score thresholds per intent
+    rag_min_score_qa: float = 0.58
+    rag_min_score_plan: float = 0.50
+    rag_min_score_debug: float = 0.62
+    rag_min_score_followup: float = 0.54
 
     # Agent
     agent_temperature: float = 0.3
@@ -76,7 +82,16 @@ class Settings(BaseSettings):
     python_parity_mode: bool = False
     spring_poc_enabled: bool = False
     spring_poc_base_url: str = ""
+    spring_poc_timeout_seconds: float = 600.0
+    spring_poc_poll_interval_seconds: float = 5.0
+    spring_poc_max_wait_seconds: float = 600.0
     poc_python_dir: str = "/opt/poc-python"
+    poc_python_bin: str = "python3"
+    poc_subprocess_timeout_seconds: float = 900.0
+    rf_label_mapping_path: str = "./models/label_mapping.json"
+    yolo_analysis_fps: float = 5.0
+    max_webhook_frames: int = 600
+    raw_poc_json_log_path: str = "videos/raw-poc-json/raw-poc-results.jsonl"
 
     class Config:
         env_file = ".env"

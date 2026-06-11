@@ -71,6 +71,7 @@ Thumbs.db
 *.pt
 *.weights
 *.onnx
+ai-service/videos/raw-poc-json/
 # IGNORE RECOGNITION DATASET
 /datasets/
 *.mp4
@@ -83,6 +84,8 @@ Thumbs.db
 
 # --- Non-code files ---
 *.md
+!README.md
+!rag_deep_research.md
 *.rules
 .cursorrules
 AGENTS.md
@@ -92,6 +95,9 @@ gemini.md
 
 # --- Frontend generated/scaffold dirs ---
 frontend/bjj-platform/
+
+# --- Deployment build outputs ---
+.deploy/
 
 # --- Test scripts ---
 backend/test_signup.js

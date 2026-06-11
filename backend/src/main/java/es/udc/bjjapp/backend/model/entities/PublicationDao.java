@@ -11,9 +11,17 @@ public interface PublicationDao extends JpaRepository<Publication, Long>, Custom
 
     List<Publication> findByUserIdOrderByCreatedAtDesc(Long userId);
 
+    Optional<Publication> findFirstByVideoUrl(String videoUrl);
+
+    List<Publication> findByDatasetBatchIdOrderByCreatedAtAsc(String datasetBatchId);
+
     // Phase 5C: Data Flywheel - find publications pending vectorization
     List<Publication> findByVectorizedFalseAndStatus(Publication.PublicationStatus status);
 
+    List<Publication> findByVectorizedFalseAndRagEnabledTrueAndStatus(Publication.PublicationStatus status);
+
     List<Publication> findByStatusOrderByCreatedAtAsc(Publication.PublicationStatus status);
+
+    List<Publication> findByStatusAndRagEnabledTrueOrderByCreatedAtAsc(Publication.PublicationStatus status);
 
 }

@@ -1,0 +1,21 @@
+{
+  "batch_id": "canon-tree-batch-001",
+  "summary": {
+    "imported": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "results": [
+    {
+      "row": 1,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 211,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=e_c7G5T_ZR8",
+        "treeId": "back_take_arm_drag_to_back",
+        "title": "BJJ Techniques: Arm Drag to Back Take by Gordon Ryan"
+      }
+    }
+  ]
+}

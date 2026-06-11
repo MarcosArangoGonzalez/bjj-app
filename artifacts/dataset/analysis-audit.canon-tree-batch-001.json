@@ -1,0 +1,1792 @@
+{
+  "batch_id": "canon-tree-batch-001",
+  "policy": {
+    "full_or_partial_match": "leave_poc_result",
+    "mismatch_or_invalid_analysis": "correct_to_json_failsafe",
+    "publication_tag_source": "review_json_seed"
+  },
+  "summary": {
+    "total": 48,
+    "completed": 0,
+    "full_match": 0,
+    "partial_match": 0,
+    "mismatch": 0,
+    "not_analyzed": 48,
+    "corrections_needed": 0,
+    "repaired": true
+  },
+  "publications": [
+    {
+      "publication_id": 93,
+      "row": 1,
+      "title": "Arm drag to back | Bjj takedown",
+      "status": "UPLOADED",
+      "technique": "back_take_arm_drag_to_back",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_arm_drag_to_back",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_arm_drag_to_back"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_arm_drag_to_back",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 94,
+      "row": 2,
+      "title": "Chair Sit Series",
+      "status": "UPLOADED",
+      "technique": "back_take_chair_sit",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_chair_sit",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_chair_sit"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_chair_sit",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 95,
+      "row": 3,
+      "title": "Crab Ride Hook Option by Giancarlo Bodoni",
+      "status": "UPLOADED",
+      "technique": "back_take_crab_ride",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_crab_ride",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_crab_ride"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_crab_ride",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 96,
+      "row": 4,
+      "title": "BJJ Guard Pass Idea #6 - Berimbolo Back Take Pass - demonstr",
+      "status": "UPLOADED",
+      "technique": "back_take_berimbolo_gi",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_berimbolo_gi",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_berimbolo_gi"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_berimbolo_gi",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 97,
+      "row": 5,
+      "title": "Best Reverse De La Riva Jiu Jitsu No Gi BJJ  2022 #shorts",
+      "status": "UPLOADED",
+      "technique": "back_take_dlr_gi",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_dlr_gi",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_dlr_gi"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_dlr_gi",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 98,
+      "row": 6,
+      "title": "GIFT WRAP to Take the Back (Sitting Method) - No Gi BJJ/Jiu-",
+      "status": "UPLOADED",
+      "technique": "back_take_gift_wrap",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_gift_wrap",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_gift_wrap"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_gift_wrap",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 99,
+      "row": 7,
+      "title": "Bjj technique: breaking the De la riva guard and taking the ",
+      "status": "UPLOADED",
+      "technique": "back_take_matrix",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_matrix",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_matrix"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_matrix",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 100,
+      "row": 8,
+      "title": "How to Take the Back From Turtle Like a Black Belt!",
+      "status": "UPLOADED",
+      "technique": "back_take_turtle",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_turtle",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_turtle"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_turtle",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 101,
+      "row": 9,
+      "title": "Bjj jiujitsu baseball choke counter",
+      "status": "UPLOADED",
+      "technique": "escape_baseball_bat_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_baseball_bat_choke_defense",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_baseball_bat_choke_defense"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_baseball_bat_choke_defense",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 102,
+      "row": 10,
+      "title": "BOW AND ARROW DEFENCE",
+      "status": "UPLOADED",
+      "technique": "escape_bow_and_arrow_defense",
+      "category": "escape",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_bow_and_arrow_defense",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_bow_and_arrow_defense"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_bow_and_arrow_defense",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 103,
+      "row": 11,
+      "title": "Clock choke escape",
+      "status": "UPLOADED",
+      "technique": "escape_clock_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_clock_choke_defense",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_clock_choke_defense"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_clock_choke_defense",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 105,
+      "row": 13,
+      "title": "Combat Applications of the Back Ezekiel by John Danaher",
+      "status": "UPLOADED",
+      "technique": "escape_gi_ezekiel_defense",
+      "category": "escape",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_gi_ezekiel_defense",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_gi_ezekiel_defense"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_gi_ezekiel_defense",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 106,
+      "row": 14,
+      "title": "The Best Lapel Guard For Beginners in Jiu Jitsu (with Daniel",
+      "status": "UPLOADED",
+      "technique": "escape_lapel_guard_unwrap",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_lapel_guard_unwrap",
+        "gi",
+        "gi_guard_escape"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_lapel_guard_unwrap",
+        "gi_guard_escape"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_lapel_guard_unwrap",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "gi_guard_escape"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 107,
+      "row": 15,
+      "title": "How to Pass The Lasso Guard ( Deep or Shallow )",
+      "status": "UPLOADED",
+      "technique": "escape_lasso_guard_clear",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_lasso_guard_clear",
+        "gi",
+        "gi_guard_escape"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_lasso_guard_clear",
+        "gi_guard_escape"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_lasso_guard_clear",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "gi_guard_escape"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 108,
+      "row": 16,
+      "title": "Cross Collar Loop Choke Defense by Stephen Whittier",
+      "status": "UPLOADED",
+      "technique": "escape_loop_choke_defense",
+      "category": "escape",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_loop_choke_defense",
+        "gi"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_loop_choke_defense"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_loop_choke_defense",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 109,
+      "row": 17,
+      "title": "Marcelo Garcia Spider Guard Grip Break",
+      "status": "UPLOADED",
+      "technique": "escape_spider_guard_grip_break",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_spider_guard_grip_break",
+        "gi",
+        "gi_guard_escape"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_spider_guard_grip_break",
+        "gi_guard_escape"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_spider_guard_grip_break",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "gi_guard_escape"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 110,
+      "row": 18,
+      "title": "Passing Worm Guard Tarikoplata",
+      "status": "UPLOADED",
+      "technique": "escape_worm_guard_lapel_clear",
+      "category": "escape",
+      "primary_position": "gi_guard_escape",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "escape",
+        "escape_worm_guard_lapel_clear",
+        "gi",
+        "gi_guard_escape"
+      ],
+      "strong_match_tags": [
+        "escape",
+        "escape_worm_guard_lapel_clear",
+        "gi_guard_escape"
+      ],
+      "publication_tags_before": [
+        "escape",
+        "escape_worm_guard_lapel_clear",
+        "gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "gi_guard_escape"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 111,
+      "row": 19,
+      "title": "RTC BJJ Technique | Back Take From Collar/Sleeve Guard Serie",
+      "status": "UPLOADED",
+      "technique": "pass_collar_sleeve_knee_cut",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_collar_sleeve_knee_cut"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_collar_sleeve_knee_cut"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_collar_sleeve_knee_cut"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 112,
+      "row": 20,
+      "title": "Double under pass - lapel variation",
+      "status": "UPLOADED",
+      "technique": "pass_double_under_lapel_control",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_double_under_lapel_control"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_double_under_lapel_control"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_double_under_lapel_control"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 113,
+      "row": 21,
+      "title": "Jiu Jitsu Pin Pass",
+      "status": "UPLOADED",
+      "technique": "pass_lapel_pin",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_lapel_pin"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_lapel_pin"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_lapel_pin"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 114,
+      "row": 22,
+      "title": "Hip Smash Pass from HQ against Lasso recover",
+      "status": "UPLOADED",
+      "technique": "pass_lasso_smash",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_lasso_smash"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_lasso_smash"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_lasso_smash"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 115,
+      "row": 23,
+      "title": "Switching to an Inside Leg Pant Grip by John Danaher",
+      "status": "UPLOADED",
+      "technique": "pass_leg_drag_pant_grip",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_leg_drag_pant_grip"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_leg_drag_pant_grip"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_leg_drag_pant_grip"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 116,
+      "row": 24,
+      "title": "Passing De La Riva When Your Pant is Controlled",
+      "status": "UPLOADED",
+      "technique": "pass_pant_grip_toreando",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_pant_grip_toreando"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_pant_grip_toreando"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_pant_grip_toreando"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 118,
+      "row": 26,
+      "title": "Spider Guard Pass - Foot Stomp to Leg Drag",
+      "status": "UPLOADED",
+      "technique": "pass_spider_leg_drag",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_spider_leg_drag"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_spider_leg_drag"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_spider_leg_drag"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 119,
+      "row": 27,
+      "title": "De La Riva stack pass with options. #bjj #bjjlifestyle #stac",
+      "status": "UPLOADED",
+      "technique": "pass_stack_collar_grip",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_stack_collar_grip"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_stack_collar_grip"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_stack_collar_grip"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 120,
+      "row": 28,
+      "title": "The HISTORY OF THE LAPEL Guard, Lapel Passing and now WORM W",
+      "status": "UPLOADED",
+      "technique": "pass_worm_guard_lapel_clear",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "pass",
+        "pass_worm_guard_lapel_clear"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_worm_guard_lapel_clear"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "pass",
+        "pass_worm_guard_lapel_clear"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 121,
+      "row": 29,
+      "title": "Lapel Brabo Choke From Top Half Guard",
+      "status": "UPLOADED",
+      "technique": "submission_brabo_lapel_choke",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_brabo_lapel_choke"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_brabo_lapel_choke"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_brabo_lapel_choke"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 122,
+      "row": 30,
+      "title": "Lapel Triangle Choke set up",
+      "status": "UPLOADED",
+      "technique": "submission_lapel_triangle_choke",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_lapel_triangle_choke"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_lapel_triangle_choke"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_lapel_triangle_choke"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 123,
+      "row": 31,
+      "title": "Quick Armbar Finisher from Guard - NoGi Armbar Juji Gatame f",
+      "status": "UPLOADED",
+      "technique": "submission_gi_armbar_sleeve_control",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_gi_armbar_sleeve_control"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_gi_armbar_sleeve_control"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_gi_armbar_sleeve_control"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 124,
+      "row": 32,
+      "title": "Chaining Together Triangle and Omoplata  by Mikey Musumeci",
+      "status": "UPLOADED",
+      "technique": "submission_gi_omoplata_sleeve_control",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_gi_omoplata_sleeve_control"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_gi_omoplata_sleeve_control"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_gi_omoplata_sleeve_control"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 125,
+      "row": 33,
+      "title": "Omaplata Options Preview: Collar Sleeve Attack",
+      "status": "UPLOADED",
+      "technique": "submission_collar_sleeve_omoplata",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_collar_sleeve_omoplata"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_collar_sleeve_omoplata"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_collar_sleeve_omoplata"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 126,
+      "row": 34,
+      "title": "3 Attacks From BJJ Collar & Sleeve Guard",
+      "status": "UPLOADED",
+      "technique": "submission_collar_sleeve_triangle",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_collar_sleeve_triangle"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_collar_sleeve_triangle"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_collar_sleeve_triangle"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 127,
+      "row": 35,
+      "title": "Lasso guard series. Omoplata sweep.",
+      "status": "UPLOADED",
+      "technique": "submission_lasso_omoplata",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_lasso_omoplata"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_lasso_omoplata"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_lasso_omoplata"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 128,
+      "row": 36,
+      "title": "Triangle choke from spider guard",
+      "status": "UPLOADED",
+      "technique": "submission_spider_triangle",
+      "category": "submission",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "submission",
+        "submission_spider_triangle"
+      ],
+      "strong_match_tags": [
+        "submission",
+        "submission_spider_triangle"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "submission",
+        "submission_spider_triangle"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 129,
+      "row": 37,
+      "title": "Collar Sleeve X Guard sweep",
+      "status": "UPLOADED",
+      "technique": "sweep_collar_sleeve_ankle_pick",
+      "category": "sweep",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "sweep",
+        "sweep_collar_sleeve_ankle_pick"
+      ],
+      "strong_match_tags": [
+        "sweep",
+        "sweep_collar_sleeve_ankle_pick"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "sweep",
+        "sweep_collar_sleeve_ankle_pick"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 130,
+      "row": 38,
+      "title": "De La Riva Guard: Tripod Sweep setup drill",
+      "status": "UPLOADED",
+      "technique": "sweep_dlr_tripod_gi",
+      "category": "sweep",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "sweep",
+        "sweep_dlr_tripod_gi"
+      ],
+      "strong_match_tags": [
+        "sweep",
+        "sweep_dlr_tripod_gi"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "sweep",
+        "sweep_dlr_tripod_gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 131,
+      "row": 39,
+      "title": "Nine Lives Technique: Lasso Sweep with Mike Short",
+      "status": "UPLOADED",
+      "technique": "sweep_lasso",
+      "category": "sweep",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "sweep",
+        "sweep_lasso"
+      ],
+      "strong_match_tags": [
+        "sweep",
+        "sweep_lasso"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "sweep",
+        "sweep_lasso"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 132,
+      "row": 40,
+      "title": "scissor sweep from spider guard stepping outside",
+      "status": "UPLOADED",
+      "technique": "sweep_spider_scissor",
+      "category": "sweep",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "sweep",
+        "sweep_spider_scissor"
+      ],
+      "strong_match_tags": [
+        "sweep",
+        "sweep_spider_scissor"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "sweep",
+        "sweep_spider_scissor"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 133,
+      "row": 41,
+      "title": "Spider Guard: The Tripod Sweep",
+      "status": "UPLOADED",
+      "technique": "sweep_spider_tripod",
+      "category": "sweep",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "sweep",
+        "sweep_spider_tripod"
+      ],
+      "strong_match_tags": [
+        "sweep",
+        "sweep_spider_tripod"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "sweep",
+        "sweep_spider_tripod"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 134,
+      "row": 42,
+      "title": "Lapel guard (worm guard) sweep ,backtake and submission : Mo",
+      "status": "UPLOADED",
+      "technique": "sweep_worm_guard",
+      "category": "sweep",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "sweep",
+        "sweep_worm_guard"
+      ],
+      "strong_match_tags": [
+        "sweep",
+        "sweep_worm_guard"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "sweep",
+        "sweep_worm_guard"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 135,
+      "row": 43,
+      "title": "Harai Goshi | Brazilian Jiu Jitsu",
+      "status": "UPLOADED",
+      "technique": "takedown_harai_goshi_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "standing",
+        "takedown",
+        "takedown_harai_goshi_gi"
+      ],
+      "strong_match_tags": [
+        "standing",
+        "takedown",
+        "takedown_harai_goshi_gi"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "takedown",
+        "takedown_harai_goshi_gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "standing"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 136,
+      "row": 44,
+      "title": "Krasniqi's Osoto-Gari",
+      "status": "UPLOADED",
+      "technique": "takedown_osoto_gari_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "standing",
+        "takedown",
+        "takedown_osoto_gari_gi"
+      ],
+      "strong_match_tags": [
+        "standing",
+        "takedown",
+        "takedown_osoto_gari_gi"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "takedown",
+        "takedown_osoto_gari_gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "standing"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 137,
+      "row": 45,
+      "title": "Waist-Grip Ouchi Gari",
+      "status": "UPLOADED",
+      "technique": "takedown_ouchi_gari_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "standing",
+        "takedown",
+        "takedown_ouchi_gari_gi"
+      ],
+      "strong_match_tags": [
+        "standing",
+        "takedown",
+        "takedown_ouchi_gari_gi"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "takedown",
+        "takedown_ouchi_gari_gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "standing"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 138,
+      "row": 46,
+      "title": "Sumi Gaeshi (Corner Reversal)",
+      "status": "UPLOADED",
+      "technique": "takedown_sumi_gaeshi_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "standing",
+        "takedown",
+        "takedown_sumi_gaeshi_gi"
+      ],
+      "strong_match_tags": [
+        "standing",
+        "takedown",
+        "takedown_sumi_gaeshi_gi"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "takedown",
+        "takedown_sumi_gaeshi_gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "standing"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 139,
+      "row": 47,
+      "title": "Tomoe Nage to Juji Gatame & Balloon Sweep",
+      "status": "UPLOADED",
+      "technique": "takedown_tomoe_nage",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "standing",
+        "takedown",
+        "takedown_tomoe_nage"
+      ],
+      "strong_match_tags": [
+        "standing",
+        "takedown",
+        "takedown_tomoe_nage"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "takedown",
+        "takedown_tomoe_nage"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "standing"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 140,
+      "row": 48,
+      "title": "FREE LESSON: ULTIMATE UCHIMATA: GI - Sticker to Uchimata",
+      "status": "UPLOADED",
+      "technique": "takedown_uchi_mata_gi",
+      "category": "takedown",
+      "primary_position": "standing",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "standing",
+        "takedown",
+        "takedown_uchi_mata_gi"
+      ],
+      "strong_match_tags": [
+        "standing",
+        "takedown",
+        "takedown_uchi_mata_gi"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "takedown",
+        "takedown_uchi_mata_gi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "standing"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 141,
+      "row": 49,
+      "title": "The Gi Bodylock Butterfly Guard Pass",
+      "status": "UPLOADED",
+      "technique": "pass_body_lock",
+      "category": "pass",
+      "primary_position": "",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "gi",
+        "nogi",
+        "pass",
+        "pass_body_lock"
+      ],
+      "strong_match_tags": [
+        "pass",
+        "pass_body_lock"
+      ],
+      "publication_tags_before": [
+        "gi",
+        "nogi",
+        "pass",
+        "pass_body_lock"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [],
+      "publication_tags_extra": [],
+      "corrected": false
+    },
+    {
+      "publication_id": 211,
+      "row": 50,
+      "title": "BJJ Techniques: Arm Drag to Back Take by Gordon Ryan",
+      "status": "UPLOADED",
+      "technique": "back_take_arm_drag_to_back",
+      "category": "back_take",
+      "primary_position": "back_control",
+      "primary_detected_class": "",
+      "annotations": 0,
+      "story_blocks": 0,
+      "expected_tags": [
+        "back_control",
+        "back_take",
+        "back_take_arm_drag_to_back",
+        "gi",
+        "nogi"
+      ],
+      "strong_match_tags": [
+        "back_control",
+        "back_take",
+        "back_take_arm_drag_to_back"
+      ],
+      "publication_tags_before": [
+        "back_take",
+        "back_take_arm_drag_to_back",
+        "gi",
+        "nogi"
+      ],
+      "poc_detected_tags": [],
+      "poc_overlap_expected": [],
+      "poc_overlap_strong": [],
+      "match_level": "not_analyzed",
+      "action": "pending_analysis",
+      "correction_reasons": [],
+      "publication_tags_missing_expected": [
+        "back_control"
+      ],
+      "publication_tags_extra": [],
+      "corrected": false
+    }
+  ]
+}

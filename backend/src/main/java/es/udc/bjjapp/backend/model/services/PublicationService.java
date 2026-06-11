@@ -59,6 +59,13 @@ public interface PublicationService {
                         throws InstanceNotFoundException, PermissionException;
 
         /**
+         * Manual RAG review performed by a PROFESSOR or ADMIN.
+         * Review enables/disables eligibility for Chroma indexing.
+         */
+        Publication reviewPublicationForRag(Long reviewerUserId, Long publicationId, boolean ragEnabled)
+                        throws InstanceNotFoundException, PermissionException;
+
+        /**
          * Returns tags that co-occur with the given keywords and/or selected tags
          * in COMPLETED publications, ordered by frequency descending.
          * Already-selected tags are excluded from the result.

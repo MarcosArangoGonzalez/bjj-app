@@ -21,7 +21,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from config import get_settings
-from routers import analysis, rag
+from routers import analysis, rag, rag_v2
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -63,6 +63,14 @@ async def lifespan(app: FastAPI):
 
     app.state.rag_service = RagService(settings)
     logger.info("✓ RagService initialized (ChromaDB: %s)", settings.chroma_persist_directory)
+
+    # F: Seed reference knowledge — always runs (delete+upsert is idempotent)
+    try:
+        from services.rag_seed import seed_quality_documents
+        seeded = seed_quality_documents(app.state.rag_service)
+        logger.info("✓ RAG seed documents loaded: %d reference chunks", seeded)
+    except Exception as _seed_exc:
+        logger.warning("⚠️  RAG seed failed (non-fatal): %s", _seed_exc)
 
     from services.agent_graph_service import AgentGraphService
     app.state.agent_graph_service = AgentGraphService(app.state.rag_service, settings)
@@ -208,6 +216,7 @@ async def log_raw_body(request: Request, call_next):
 # Include routers
 app.include_router(analysis.router)
 app.include_router(rag.router)
+app.include_router(rag_v2.router)
 
 
 # ---------------------------------------------------------------------------

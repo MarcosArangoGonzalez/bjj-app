@@ -1,0 +1,28 @@
+\chapter{Introducción al desarrollo realizado}
+\label{chap:desenvolvemento}
+
+\section{Metodología}
+
+El proyecto siguió un desarrollo iterativo e incremental adaptado a un único desarrollador. Cada iteración produjo un resultado verificable y mantuvo separados backend, frontend y servicio de inteligencia artificial.
+
+\section{Iteraciones}
+
+\begin{enumerate}
+  \item Investigación del dominio y creación del prototipo de reconocimiento.
+  \item Implementación de usuarios, publicaciones, etiquetas y seguridad.
+  \item Integración del análisis asíncrono mediante FastAPI y webhook.
+  \item Incorporación de búsqueda vectorial y tutor RAG.
+  \item Migración del clasificador y heurísticas del prototipo.
+  \item Especialización del tutor, validación experta y preparación del conjunto de vídeos.
+  \item Evaluación, estabilización, documentación y memoria.
+\end{enumerate}
+
+\section{Evolución respecto al anteproyecto}
+
+El anteproyecto proponía YOLOv8-pose y React. Durante el desarrollo se adoptaron YOLOv11-pose y Next.js, manteniendo respectivamente el análisis por puntos corporales y el ecosistema React. La integración inicial de modelos en Java fue sustituida por un servicio Python, reduciendo el acoplamiento del backend transaccional con las bibliotecas de visión y RAG.
+
+El tutor evolucionó desde una consulta RAG sin estado a un grafo propio con agentes especializados. Esta ampliación mantiene los objetivos aprobados de responder preguntas, recomendar contenido y planificar entrenamientos, pero añade trazabilidad, verificación y control de información insuficiente.
+
+\section{Relación con el prototipo}
+
+\texttt{bjj-video-recognition-poc} cumplió dos funciones: banco experimental independiente y origen de componentes migrados. El modelo Random Forest, las 35 características normalizadas, las reglas geométricas y el historial temporal se adaptaron al servicio final. El prototipo se conserva para experimentos aislados, pero la aplicación de referencia es \texttt{bjj-app}.

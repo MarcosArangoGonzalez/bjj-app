@@ -1,0 +1,59 @@
+\chapter{Planificación y análisis de costes}
+\label{chap:planificacion}
+
+\section{Planificación temporal}
+
+La tabla \ref{tab:fases} resume las fases reconstruidas a partir de los hitos del repositorio. La versión final se completará con las fechas y horas reales registradas.
+
+\begin{table}[H]
+\centering
+\caption{Fases principales del desarrollo}
+\label{tab:fases}
+\begin{tabular}{p{0.12\textwidth}p{0.52\textwidth}p{0.22\textwidth}}
+\toprule
+\textbf{Fase} & \textbf{Contenido} & \textbf{Resultado} \\
+\midrule
+1 & Investigación y reconocimiento & PoC independiente \\
+2 & Usuarios, publicaciones y seguridad & Aplicación base \\
+3 & Análisis asíncrono y webhook & Pipeline integrado \\
+4 & Búsqueda y tutor RAG & Consulta con fuentes \\
+5 & Migración del PoC y agentes & Sistema actual \\
+6 & Evaluación y memoria & En curso \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Estimación de costes}
+
+El coste de personal se calculará multiplicando las horas reales por un coste horario de referencia. Se añadirán la amortización proporcional del equipo y los servicios consumidos. Durante el desarrollo, PostgreSQL, Docker y las bibliotecas principales no implicaron licencias de pago.
+
+\begin{table}[H]
+\centering
+\caption{Partidas para la estimación económica definitiva}
+\begin{tabular}{p{0.45\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{Partida} & \textbf{Cálculo} \\
+\midrule
+Trabajo de desarrollo & Horas reales por coste horario \\
+Equipo informático & Amortización durante el proyecto \\
+Almacenamiento y base de datos & Consumo del despliegue \\
+Servicios de modelos & Llamadas realizadas \\
+Dominio y alojamiento & Coste anual proporcional \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Riesgos}
+
+\begin{longtable}{p{0.28\textwidth}p{0.16\textwidth}p{0.44\textwidth}}
+\toprule
+\textbf{Riesgo} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+Oclusión de puntos corporales & Alto & Valores nulos, fusión y validación experta. \\
+Dependencia de modelos externos & Alto & Fallback local y continuidad sin LLM. \\
+Procesamiento prolongado & Medio & Asincronía, estados persistentes y polling. \\
+Feedback incorrecto & Alto & Fuentes, verificador y revisión profesional. \\
+Cambios de contratos & Alto & DTO, secretos y pruebas de webhook. \\
+Almacenamiento creciente & Medio & Objetos separados de metadatos. \\
+\bottomrule
+\end{longtable}

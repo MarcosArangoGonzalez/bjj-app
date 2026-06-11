@@ -1,0 +1,85 @@
+\selectlanguage *{spanish}
+\bgroup 
+\selectlanguage *{english}
+\egroup 
+\selectlanguage *{spanish}
+\contentsline {chapter}{\numberline {1}Introducción}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Determinación de la situación actual}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Alcance y objetivos}{2}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Objetivos principales}{2}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Alcance}{2}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Estructura de la memoria}{2}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Base tecnológica}{3}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Frontend}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Backend transaccional}{3}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Servicio de inteligencia artificial}{3}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Persistencia e infraestructura}{4}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Herramientas de desarrollo}{4}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Estado del arte}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Estimación de pose y reconocimiento de posiciones}{5}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Detección híbrida}{5}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Búsqueda vectorial}{6}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Generación aumentada mediante recuperación}{6}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Conclusiones del estudio}{6}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Análisis de viabilidad}{7}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Viabilidad técnica}{7}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Viabilidad operativa}{7}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Viabilidad económica}{7}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Viabilidad legal y ética}{8}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Introducción al desarrollo realizado}{9}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Metodología}{9}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Iteraciones}{9}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Evolución respecto al anteproyecto}{9}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Relación con el prototipo}{10}{section.5.4}%
+\contentsline {chapter}{\numberline {6}Requisitos del sistema}{11}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Actores}{11}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Requisitos funcionales}{11}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Requisitos no funcionales}{12}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Casos de uso principales}{12}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Analizar un vídeo}{12}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}Consultar el tutor}{12}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}Validar conocimiento}{12}{subsection.6.4.3}%
+\contentsline {chapter}{\numberline {7}Planificación y análisis de costes}{13}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Planificación temporal}{13}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Estimación de costes}{13}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Riesgos}{14}{section.7.3}%
+\contentsline {chapter}{\numberline {8}Diseño de la aplicación}{15}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Arquitectura general}{15}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Subsistema backend}{15}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Arquitectura}{15}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Modelo del dominio}{16}{subsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.2.3}Acceso a datos}{16}{subsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.2.4}Lógica de negocio}{16}{subsection.8.2.4}%
+\contentsline {subsection}{\numberline {8.2.5}Seguridad}{16}{subsection.8.2.5}%
+\contentsline {section}{\numberline {8.3}Subsistema de inteligencia artificial}{16}{section.8.3}%
+\contentsline {subsection}{\numberline {8.3.1}Pipeline visual}{16}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.3.2}Tutor RAG}{16}{subsection.8.3.2}%
+\contentsline {section}{\numberline {8.4}Subsistema frontend}{17}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Integración entre subsistemas}{17}{section.8.5}%
+\contentsline {chapter}{\numberline {9}Implementación}{18}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Software requerido}{18}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Estructura del repositorio}{18}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Implementación del pipeline}{18}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Implementación de la búsqueda}{19}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Implementación del tutor}{19}{section.9.5}%
+\contentsline {section}{\numberline {9.6}Tolerancia a fallos}{19}{section.9.6}%
+\contentsline {section}{\numberline {9.7}Compilación y ejecución}{19}{section.9.7}%
+\contentsline {chapter}{\numberline {10}Pruebas y evaluación}{20}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Metodología de pruebas}{20}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Pruebas del backend}{20}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Pruebas del servicio de inteligencia artificial}{20}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Evaluación preliminar del reconocimiento}{20}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Evaluación del tutor RAG}{21}{section.10.5}%
+\contentsline {section}{\numberline {10.6}Amenazas a la validez}{21}{section.10.6}%
+\contentsline {chapter}{\numberline {11}Conclusiones y futuras líneas de trabajo}{22}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Conclusiones}{22}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Cumplimiento de objetivos}{22}{section.11.2}%
+\contentsline {section}{\numberline {11.3}Aprendizajes}{23}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Futuras líneas de trabajo}{23}{section.11.4}%
+\contentsline {chapter}{\numberline {A}Material adicional}{25}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Matriz de trazabilidad}{25}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Instrucciones de reproducción}{25}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Contenido de la entrega}{26}{section.A.3}%
+\contentsline {chapter}{Lista de acrónimos}{27}{section*.8}%
+\contentsline {chapter}{Glosario}{28}{section*.10}%
+\contentsline {chapter}{Bibliografía}{29}{appendix*.12}%

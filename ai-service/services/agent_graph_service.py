@@ -28,6 +28,7 @@ class GraphState:
     query: str
     intent: Optional[str] = None
     docs: List[Document] = field(default_factory=list)
+    hits: List[Any] = field(default_factory=list)  # RetrievalHit list with scores
     answer: Optional[str] = None
     confidence: float = 0.0
     warnings: List[str] = field(default_factory=list)
@@ -55,6 +56,11 @@ class GraphState:
 # ─────────────────────────────────────────────────────────────────────────────
 
 _INTENT_RULES: Dict[str, List[str]] = {
+    "out_of_scope": [
+        "weather", "tiempo hoy", "clima", "stock", "bitcoin", "crypto",
+        "presidente", "politics", "política", "receta", "recipe", "football",
+        "fútbol", "movie", "película",
+    ],
     "video_debug": [
         "analiza", "analizar", "analízame", "corrige", "corregir", "corrígeme",
         "mi técnica", "mi video", "mi vídeo", "fallo en", "qué hago mal",
@@ -130,6 +136,11 @@ _FALLBACK_MESSAGES = {
     "insufficient_query": (
         "La consulta es demasiado corta para procesarla. Por favor, describe la "
         "técnica o posición BJJ sobre la que quieres información."
+    ),
+    "out_of_scope": (
+        "No tengo información sobre eso en la base de conocimiento de Brazilian "
+        "Jiu-Jitsu. Puedo responder preguntas sobre técnicas, posiciones, escapes, "
+        "sumisiones, derribos o entrenamiento de BJJ."
     ),
 }
 
@@ -252,11 +263,80 @@ class AgentGraphService:
         logger.debug("Intent classified: %s", state.intent)
         return state
 
+    def _intent_min_score(self, intent: str | None) -> float:
+        mapping = {
+            "technique_question": getattr(self._settings, "rag_min_score_qa", 0.58),
+            "recommendation": getattr(self._settings, "rag_min_score_qa", 0.58),
+            "training_plan": getattr(self._settings, "rag_min_score_plan", 0.50),
+            "video_debug": getattr(self._settings, "rag_min_score_debug", 0.62),
+        }
+        return mapping.get(intent or "", 0.0)
+
+    # ── E: Keyword-based technique hint extraction ────────────────────────────
+
+    @staticmethod
+    def _extract_hints_from_query(query: str) -> tuple[str | None, str | None]:
+        """
+        Extracts technique/category metadata hints from the raw query text using
+        the taxonomy alias table. No LLM cost. Used to supplement explicit filters
+        and improve ChromaDB metadata pre-filtering.
+        Returns (technique_hint, category_hint) or (None, None).
+        """
+        from services.knowledge.taxonomy import TECHNIQUE_ALIASES, CATEGORY_ALIASES
+        q = query.lower()
+        # Pick the longest matching alias to avoid partial matches
+        best_tech, best_tech_len = None, 0
+        for alias, normalized in TECHNIQUE_ALIASES.items():
+            if alias in q and len(alias) > best_tech_len:
+                best_tech, best_tech_len = normalized, len(alias)
+        best_cat, best_cat_len = None, 0
+        for alias, normalized in CATEGORY_ALIASES.items():
+            if alias in q and len(alias) > best_cat_len:
+                best_cat, best_cat_len = normalized, len(alias)
+        return best_tech, best_cat
+
+    # ── G: Multi-query expansion for QA retrieval ─────────────────────────────
+
+    @staticmethod
+    def _expand_query(query: str) -> list[str]:
+        """
+        Generates up to 3 sub-queries for better recall:
+        1. Original query (always included)
+        2. Spanish→English keyword swap (covers mixed-language embeddings)
+        3. Technique-only short form (high-precision anchor)
+        """
+        _ES_TO_EN = {
+            "espalda": "back control",
+            "guardia cerrada": "closed guard",
+            "media guardia": "half guard",
+            "guard": "guard",
+            "triangulo": "triangle choke",
+            "triángulo": "triangle choke",
+            "guillotina": "guillotine choke",
+            "barrido": "sweep",
+            "derribo": "takedown",
+            "pase de guardia": "guard pass",
+            "control de espalda": "back control",
+            "llave de brazo": "armbar",
+            "sumisión": "submission",
+            "posición": "position",
+            "escape": "escape",
+        }
+        queries = [query]
+        translated = query.lower()
+        changed = False
+        for es, en in _ES_TO_EN.items():
+            if es in translated:
+                translated = translated.replace(es, en)
+                changed = True
+        if changed and translated != query.lower():
+            queries.append(translated)
+        return queries[:3]
+
     def _node_retriever(self, state: GraphState) -> GraphState:
         state.nodes_visited.append("retriever")
         state.retrieval_attempts += 1
 
-        # Check embedding cache
         model = self._get_embedding_model()
         if model:
             normalised = _normalise_query(state.query)
@@ -264,41 +344,136 @@ class AgentGraphService:
             _cached_embedding(normalised, model)
             state.embedding_cache_hit = _cached_embedding.cache_info().hits > cache_info_before
 
-        docs = self._rag.query_documents(
-            state.query,
-            category=state.category_filter,
-            technique=state.technique_filter,
-            k=5,
+        # E: supplement caller category filter with keyword-extracted hint.
+        # Technique hints are intentionally NOT applied as metadata filters — with
+        # ~hundreds of docs, exact technique matching creates false negatives
+        # (e.g. "mount_escape" seed doc excluded by technique="mount" filter).
+        # Category-level filtering is broad enough to be safe.
+        _, cat_hint = self._extract_hints_from_query(state.query)
+        effective_tech = state.technique_filter  # only from explicit caller param
+        effective_cat = state.category_filter or cat_hint
+
+        min_score = self._intent_min_score(state.intent)
+
+        # G: multi-query for QA intent — merge & deduplicate hits from sub-queries
+        if state.intent in ("technique_question", "recommendation") and not state._rewrite_attempted:
+            sub_queries = self._expand_query(state.query)
+            all_hits: List[Any] = []
+            seen_ids: set = set()
+            for sq in sub_queries:
+                sq_hits = self._rag.query_knowledge_units(
+                    sq,
+                    category=effective_cat,
+                    technique=effective_tech,
+                    k=self._settings.rag_retrieval_k,
+                    min_score=min_score,
+                )
+                for h in (sq_hits or []):
+                    if h.knowledge_unit_id not in seen_ids:
+                        seen_ids.add(h.knowledge_unit_id)
+                        all_hits.append(h)
+            # Re-sort: curated first, then by score
+            all_hits.sort(key=lambda h: (
+                -int(bool((h.doc.metadata or {}).get("curated"))),
+                -h.score,
+            ))
+            hits = all_hits[:self._settings.rag_retrieval_k]
+        else:
+            hits = self._rag.query_knowledge_units(
+                state.query,
+                category=effective_cat,
+                technique=effective_tech,
+                k=self._settings.rag_retrieval_k,
+                min_score=min_score,
+            ) or []
+
+        state.hits = hits
+        state.docs = [h.doc for h in state.hits]
+
+        if not state.docs and min_score > 0:
+            # Retry without threshold so pipeline doesn't starve
+            hits_fallback = self._rag.query_knowledge_units(
+                state.query,
+                category=effective_cat,
+                technique=effective_tech,
+                k=self._settings.rag_retrieval_k,
+            )
+            state.hits = hits_fallback or []
+            state.docs = [h.doc for h in state.hits]
+            if state.hits:
+                state.warnings.append("below_score_threshold")
+
+        logger.debug(
+            "Retriever: %d docs (min_score=%.2f, tech=%s, cat=%s, intent=%s)",
+            len(state.docs), min_score, effective_tech, effective_cat, state.intent,
         )
-        state.docs = docs or []
-        logger.debug("Retriever: %d docs for intent=%s", len(state.docs), state.intent)
         return state
 
     def _node_retriever_training_plan(self, state: GraphState) -> GraphState:
-        """Training plan uses 3 parallel queries: position base, transition, submission."""
         state.nodes_visited.append("retriever_training_plan")
         state.retrieval_attempts += 1
 
-        all_docs: List[Document] = []
+        min_score = self._intent_min_score("training_plan")
+        all_hits: List[Any] = []
         for sub_query in [state.query, "transition guard pass sweep", "submission choke joint lock"]:
-            docs = self._rag.query_documents(sub_query, k=3)
-            if docs:
-                all_docs.extend(docs)
+            hits = self._rag.query_knowledge_units(sub_query, k=3, min_score=min_score)
+            all_hits.extend(hits)
 
-        # Deduplicate by page_content
         seen: set = set()
-        unique: List[Document] = []
-        for doc in all_docs:
-            key = doc.page_content[:80]
+        unique_hits: List[Any] = []
+        for h in all_hits:
+            key = h.doc.page_content[:80]
             if key not in seen:
                 seen.add(key)
-                unique.append(doc)
+                unique_hits.append(h)
 
-        state.docs = unique[:9]
+        state.hits = unique_hits[:9]
+        state.docs = [h.doc for h in state.hits]
         return state
 
+    def _build_context(self, docs: List[Document]) -> str:
+        return "\n\n---\n\n".join(
+            f"[KnowledgeUnit {i+1}]\n{doc.page_content}"
+            for i, doc in enumerate(docs)
+        )
+
+    async def _invoke_llm_with_fallback(self, messages, state: GraphState):
+        llm = self._get_llm()
+        if not llm:
+            return None
+        try:
+            response = await llm.ainvoke(messages)
+            state.total_llm_calls += 1
+            return response
+        except Exception as exc:
+            is_quota = "429" in str(exc) or "ResourceExhausted" in type(exc).__name__ or "quota" in str(exc).lower()
+            if is_quota and self._llm_provider:
+                self._failed_providers.add(self._llm_provider)
+                self._llm = None
+                self._llm_provider = None
+                fallback = self._get_llm()
+                if fallback:
+                    try:
+                        response = await fallback.ainvoke(messages)
+                        state.total_llm_calls += 1
+                        state.warnings.append(f"llm_provider_fallback:{self._llm_provider}")
+                        return response
+                    except Exception as fallback_exc:
+                        logger.error("Fallback LLM also failed: %s", fallback_exc)
+            logger.error("Generator LLM failed: %s", exc)
+            return None
+
     async def _node_generator(self, state: GraphState) -> GraphState:
-        state.nodes_visited.append("generator")
+        """Dispatches to specialized generator based on intent."""
+        intent = state.intent or "technique_question"
+        if intent == "training_plan":
+            return await self._node_generator_training_plan(state)
+        if intent == "video_debug":
+            return await self._node_generator_video_debug(state)
+        return await self._node_generator_qa(state)
+
+    async def _node_generator_qa(self, state: GraphState) -> GraphState:
+        state.nodes_visited.append("generator_qa")
         llm = self._get_llm()
 
         if not llm or not state.docs:
@@ -307,59 +482,95 @@ class AgentGraphService:
             state.confidence = 0.3
             return state
 
-        chunks_with_index = "\n\n---\n\n".join(
-            f"[Fragmento {i+1}]\n{doc.page_content}"
-            for i, doc in enumerate(state.docs)
-        )
-        session_ctx = f"\n\nHistorial de sesión: {state.session_summary}" if state.session_summary else ""
+        from services.agents.technical_qa_agent import TechnicalQAAgent
 
-        system_prompt = (
-            "Eres un profesor experto en Brazilian Jiu-Jitsu con 20 años de experiencia.\n"
-            "Se te proporcionan fragmentos recuperados de una base de conocimiento de técnicas reales.\n\n"
-            "Sigue estos pasos obligatoriamente:\n"
-            "1. IDENTIFICA: qué técnica(s) y contexto aparecen en los fragmentos.\n"
-            "2. RELACIONA: conecta los fragmentos — ¿tienen secuencia lógica? ¿uno refuerza al otro?\n"
-            "3. RESPONDE: explica el PORQUÉ y el CÓMO con nivel pedagógico.\n"
-            "   Cita explícitamente qué fragmento soporta cada afirmación que hagas.\n\n"
-            "RESTRICCIÓN CRÍTICA: Usa ÚNICAMENTE información de los fragmentos proporcionados.\n"
-            "Si conoces la técnica por tu entrenamiento pero no está en los fragmentos, NO la incluyas.\n"
-            "Si los fragmentos no son suficientes, responde exactamente:\n"
-            "\"No tengo información suficiente sobre esto en la base de conocimiento actual.\"\n\n"
-            "Adapta el nivel al historial del alumno: no repitas lo ya explicado.\n\n"
-            f"Fragmentos recuperados:\n{chunks_with_index}"
-            f"{session_ctx}"
-        )
-
-        from langchain_core.messages import HumanMessage, SystemMessage
-        messages = [SystemMessage(content=system_prompt), HumanMessage(content=state.query)]
+        async def _run_qa(llm_instance) -> dict:
+            return await TechnicalQAAgent(llm_instance).run(
+                query=state.query,
+                context=self._build_context(state.docs),
+                session_summary=state.session_summary,
+            )
 
         try:
-            response = await llm.ainvoke(messages)
-            state.answer = str(response.content)
-            state.total_llm_calls += 1
+            result = await _run_qa(llm)
         except Exception as exc:
-            is_quota = "429" in str(exc) or "ResourceExhausted" in type(exc).__name__ or "quota" in str(exc).lower()
-            if is_quota and self._llm_provider:
-                failed = self._llm_provider
-                logger.warning("LLM quota/error on %s — excluding and retrying cascade: %s", failed, exc)
-                self._failed_providers.add(failed)
-                self._llm = None
-                self._llm_provider = None
-                fallback = self._get_llm()
-                if fallback:
-                    try:
-                        response = await fallback.ainvoke(messages)
-                        state.answer = str(response.content)
-                        state.total_llm_calls += 1
-                        state.warnings.append(f"llm_provider_fallback:{self._llm_provider}")
-                        return state
-                    except Exception as fallback_exc:
-                        logger.error("Fallback LLM (%s) also failed: %s", self._llm_provider, fallback_exc)
-            logger.error("Generator LLM failed: %s", exc)
+            logger.warning("[generator_qa] Provider '%s' failed (%s) — cascading", self._llm_provider, exc)
+            self._failed_providers.add(self._llm_provider or "gemini")
+            self._llm = None
+            fallback = self._get_llm()
+            if fallback:
+                try:
+                    result = await _run_qa(fallback)
+                except Exception as exc2:
+                    logger.error("[generator_qa] Cascade also failed: %s", exc2)
+                    state.answer = _FALLBACK_MESSAGES["llm_error"]
+                    state.warnings.append("llm_error")
+                    state.confidence = 0.0
+                    return state
+            else:
+                state.answer = _FALLBACK_MESSAGES["llm_error"]
+                state.warnings.append("llm_error")
+                state.confidence = 0.0
+                return state
+
+        state.answer = result.get("answer", _FALLBACK_MESSAGES["insufficient_docs"])
+        state.warnings.extend(result.get("warnings") or [])
+        if result.get("insufficient_information"):
+            state.confidence = 0.3
+        state.total_llm_calls += 1
+        return state
+
+    async def _node_generator_training_plan(self, state: GraphState) -> GraphState:
+        state.nodes_visited.append("generator_training_plan")
+        llm = self._get_llm()
+
+        if not llm or not state.docs:
+            state.answer = _FALLBACK_MESSAGES["insufficient_docs"]
+            state.warnings.append("insufficient_docs")
+            state.confidence = 0.3
+            return state
+
+        from services.agents.training_plan_agent import TrainingPlanAgent
+        agent = TrainingPlanAgent(llm)
+        result = await agent.run(
+            goal=state.query,
+            context=self._build_context(state.docs),
+        )
+
+        import json
+        state.answer = json.dumps(result, ensure_ascii=False, indent=2)
+        state.confidence = float(result.get("confidence") or 0.6)
+        state.warnings.extend(result.get("risks_or_gaps") or [])
+        state.total_llm_calls += 1
+        return state
+
+    async def _node_generator_video_debug(self, state: GraphState) -> GraphState:
+        state.nodes_visited.append("generator_video_debug")
+        llm = self._get_llm()
+
+        if not llm:
             state.answer = _FALLBACK_MESSAGES["llm_error"]
             state.warnings.append("llm_error")
             state.confidence = 0.0
+            return state
 
+        video_docs = [d for d in state.docs if (d.metadata or {}).get("unit_type") == "VIDEO_SEGMENT"
+                      or (d.metadata or {}).get("source") == "video_analysis"]
+        ref_docs = [d for d in state.docs if d not in video_docs]
+
+        from services.agents.video_debug_agent import VideoDebugAgent
+        agent = VideoDebugAgent(llm)
+        result = await agent.run(
+            query=state.query,
+            video_context=self._build_context(video_docs) if video_docs else "",
+            reference_context=self._build_context(ref_docs) if ref_docs else "",
+        )
+
+        import json
+        state.answer = json.dumps(result, ensure_ascii=False, indent=2)
+        state.confidence = float(result.get("confidence") or 0.6)
+        state.warnings.extend(result.get("warnings") or [])
+        state.total_llm_calls += 1
         return state
 
     async def _node_evaluator(self, state: GraphState) -> GraphState:
@@ -518,6 +729,24 @@ class AgentGraphService:
         )[:600]
         return state
 
+    def _node_citation_guard(self, state: GraphState) -> GraphState:
+        state.nodes_visited.append("citation_guard")
+        if not state.docs or not state.answer:
+            return state
+        answer_lower = state.answer.lower()
+        # Check if the answer mentions a title, technique, or tree name from any retrieved doc
+        for doc in state.docs:
+            md = doc.metadata or {}
+            for field in ("title", "technique", "tree_name", "primary_technique"):
+                val = str(md.get(field) or "").strip().lower().replace("_", " ")
+                if val and len(val) > 3 and val in answer_lower:
+                    return state  # citation found — all good
+        if "missing_citation" not in state.warnings:
+            state.warnings.append("missing_citation")
+        # Less aggressive: cap at 0.75, not 0.5 — evaluator will set the real score
+        state.confidence = min(state.confidence or 0.75, 0.75)
+        return state
+
     def _node_guarded_fallback(self, state: GraphState, warning_key: str = "insufficient_docs") -> GraphState:
         state.nodes_visited.append("guarded_fallback")
         if not state.answer:
@@ -560,6 +789,10 @@ class AgentGraphService:
                 state = self._node_guarded_fallback(state, "insufficient_query")
                 return self._build_response(state, debug)
 
+            if state.intent == "out_of_scope":
+                state = self._node_guarded_fallback(state, "out_of_scope")
+                return self._build_response(state, debug)
+
             # ── Phase 2: Retrieve ──────────────────────────────────────────
             if state.intent == "training_plan":
                 state = self._node_retriever_training_plan(state)
@@ -585,22 +818,30 @@ class AgentGraphService:
 
             # ── Phase 3: Generate ──────────────────────────────────────────
             state = await self._node_generator(state)
+            state = self._node_citation_guard(state)
 
             if "llm_error" in state.warnings or "insufficient_docs" in state.warnings:
                 return self._build_response(state, debug)
 
-            # ── Phase 4: Evaluate (with one rewrite retry) ─────────────────
-            state = await self._node_evaluator(state)
+            # ── Phase 4: Evaluate (only when retrieval was confident) ───────
+            # Skip evaluator when scores are low — it would just trigger an
+            # expensive retry cycle (2-3 extra LLM calls) with no quality gain.
+            max_score = max((h.score for h in state.hits), default=0.0)
+            run_evaluator = max_score >= 0.40 and "below_score_threshold" not in state.warnings
 
-            if state._rewrite_attempted and state.retrieval_attempts == 1:
-                # Evaluator signalled retry → rewrite + re-retrieve + re-generate
-                state = await self._node_rewriter(state)
-                state = self._node_retriever(state)
-                state = await self._node_generator(state)
+            if run_evaluator:
                 state = await self._node_evaluator(state)
 
-            if "unverified_response" in state.warnings:
-                state = self._node_guarded_fallback(state, "unverified_response")
+                if state._rewrite_attempted and state.retrieval_attempts == 1:
+                    # Evaluator signalled retry → rewrite + re-retrieve + re-generate
+                    state = await self._node_rewriter(state)
+                    state = self._node_retriever(state)
+                    state = await self._node_generator(state)
+                    state = self._node_citation_guard(state)
+                    state = await self._node_evaluator(state)
+
+                if "unverified_response" in state.warnings:
+                    state = self._node_guarded_fallback(state, "unverified_response")
 
             # ── Phase 6: Session summary ───────────────────────────────────
             state = self._node_session_summary(state)
@@ -617,17 +858,25 @@ class AgentGraphService:
     def _build_response(self, state: GraphState, debug: bool) -> Dict:
         state.latency_ms = round((time.time() - state._start_time) * 1000, 1)
 
+        from services.knowledge.schemas import RetrievalHit
+        from services.knowledge.source_builder import build_rag_sources
+        if state.hits:
+            hits = state.hits
+        else:
+            hits = [
+                RetrievalHit(
+                    doc=doc,
+                    score=0.0,
+                    source_type=str((doc.metadata or {}).get("source_type") or "unknown"),
+                    knowledge_unit_id=str((doc.metadata or {}).get("knowledge_unit_id") or doc.page_content[:40]),
+                )
+                for doc in state.docs
+            ]
+        sources = build_rag_sources(hits)
+
         response: Dict = {
             "answer": state.answer or _FALLBACK_MESSAGES["insufficient_docs"],
-            "sources": [
-                {
-                    "publication_id": doc.metadata.get("publication_id"),
-                    "title": doc.metadata.get("title"),
-                    "block_index": doc.metadata.get("block_index"),
-                    "technique": doc.metadata.get("technique"),
-                }
-                for doc in state.docs
-            ],
+            "sources": sources,
             "confidence": round(state.confidence, 2),
             "warnings": state.warnings,
             "mode": state.mode,

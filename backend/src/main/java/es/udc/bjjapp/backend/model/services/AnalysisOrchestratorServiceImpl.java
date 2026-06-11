@@ -3,6 +3,9 @@ package es.udc.bjjapp.backend.model.services;
 import es.udc.bjjapp.backend.model.entities.Annotation;
 import es.udc.bjjapp.backend.model.entities.AnnotationDao;
 import es.udc.bjjapp.backend.model.entities.KnowledgeChunkDao;
+import es.udc.bjjapp.backend.model.entities.KnowledgeUnitDao;
+import es.udc.bjjapp.backend.model.entities.ProcessingJob;
+import es.udc.bjjapp.backend.model.entities.ProcessingJobDao;
 import es.udc.bjjapp.backend.model.entities.Publication;
 import es.udc.bjjapp.backend.model.entities.PublicationDao;
 import es.udc.bjjapp.backend.model.entities.Tag;
@@ -41,16 +44,21 @@ public class AnalysisOrchestratorServiceImpl implements AnalysisOrchestratorServ
     private KnowledgeChunkDao knowledgeChunkDao;
 
     @Autowired
+    private KnowledgeUnitDao knowledgeUnitDao;
+
+    @Autowired
     private AiServiceDispatcher aiServiceDispatcher;
 
     @Autowired
     private AnnotationDao annotationDao;
 
     @Autowired
-    private TagService tagService;
+    private ProcessingJobDao processingJobDao;
 
     @Autowired
-    private ObjectMapper objectMapper;
+    private TagService tagService;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     // -------------------------------------------------------------------------
     // Public API
@@ -59,21 +67,40 @@ public class AnalysisOrchestratorServiceImpl implements AnalysisOrchestratorServ
     @Override
     @Transactional
     public void startAnalysis(Long publicationId, boolean autoTag, boolean biometricTracking) throws InstanceNotFoundException {
+        startAnalysis(publicationId, autoTag, biometricTracking, false);
+    }
+
+    @Override
+    @Transactional
+    public void startAnalysis(Long publicationId, boolean autoTag, boolean biometricTracking, boolean force) throws InstanceNotFoundException {
         Publication publication = publicationDao.findById(publicationId)
                 .orElseThrow(() -> new InstanceNotFoundException("Publication", publicationId));
 
-        // Allow (re-)analysis from UPLOADED or ERROR. Block PROCESSING and COMPLETED.
+        // Allow normal analysis from UPLOADED/ERROR. Force re-analysis also accepts COMPLETED.
         Publication.PublicationStatus status = publication.getStatus();
-        if (status != Publication.PublicationStatus.UPLOADED
-                && status != Publication.PublicationStatus.ERROR) {
+        boolean canAnalyze = status == Publication.PublicationStatus.UPLOADED
+                || status == Publication.PublicationStatus.ERROR
+                || (force && status == Publication.PublicationStatus.COMPLETED);
+        if (!canAnalyze) {
             throw new IllegalStateException(
                     "Publication " + publicationId + " cannot be analysed in state: " + status);
         }
 
-        // If re-analysing after ERROR, delete stale annotations to avoid UNIQUE(publicationid,frameindex) conflicts.
-        if (status == Publication.PublicationStatus.ERROR) {
+        // Re-analysis must remove stale derived data to avoid mixed runs and UNIQUE(publicationid,frameindex) conflicts.
+        if (status == Publication.PublicationStatus.ERROR || force) {
             annotationDao.deleteByPublication_Id(publicationId);
-            logger.info("[Orchestrator] Cleared previous annotations for re-analysis of publicationId={}", publicationId);
+            publication.setCombatStory(null);
+            publication.setMetadataConfidence(null);
+            publication.setPrimaryDetectedClass(null);
+            publication.setKnowledgeUnitsCreated(false);
+            publication.setRagReviewed(false);
+            publication.setRagEnabled(false);
+            publication.setRagReviewedBy(null);
+            publication.setRagReviewedAt(null);
+            publication.setVectorized(false);
+            publication.setPublished(false);
+            knowledgeUnitDao.deleteByPublication_Id(publicationId);
+            logger.info("[Orchestrator] Cleared previous analysis artifacts for re-analysis of publicationId={}", publicationId);
         }
 
         publication.setStatus(Publication.PublicationStatus.PROCESSING);
@@ -90,6 +117,10 @@ public class AnalysisOrchestratorServiceImpl implements AnalysisOrchestratorServ
             logger.error("[Orchestrator] Task queue full — marking ERROR for publicationId={}", publicationId, e);
             return;
         }
+
+        // Register a persistent job record so the local Python worker can poll it.
+        ProcessingJob job = new ProcessingJob(publication, ProcessingJob.Type.video_analysis);
+        processingJobDao.save(job);
 
         logger.info("[Orchestrator] Analysis pipeline started for publicationId={}", publicationId);
     }
@@ -133,8 +164,14 @@ public class AnalysisOrchestratorServiceImpl implements AnalysisOrchestratorServ
         updatePrimaryDetectedClass(publication, callbackDto);
         updateCurationMetadata(publication, callbackDto);
 
-        // 4b. Extraer y persistir tags de la IA en Publication.tags
-        applyAiTagsToPublication(publication, callbackDto);
+        // 4b. Extraer y persistir tags de la IA en Publication.tags.
+        // Canonical dataset publications keep their curated seed tags as the
+        // source of truth; frame-level AI tags remain available in annotations.
+        if (publication.isCanonicalDataset()) {
+            logger.info("[Orchestrator] Skipping AI tag merge for canonical publicationId={}", publicationId);
+        } else {
+            applyAiTagsToPublication(publication, callbackDto);
+        }
 
         // 5. Cierre de Transacción
         publication.setStatus(Publication.PublicationStatus.COMPLETED);

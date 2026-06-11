@@ -30,7 +30,10 @@ ai-service/chroma_db
 ai-service/data
 ai-service/massive_bjj_dataset
 
-# ── Video files ──────────────────────────────────────────────
+# ── Videos (volume-mounted at runtime) ───────────────────────
+ai-service/videos
+
+# ── Video files (stragglers) ──────────────────────────────────
 **/*.mp4
 **/*.avi
 **/*.mov

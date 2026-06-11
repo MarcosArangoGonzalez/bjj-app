@@ -1,0 +1,46 @@
+\chapter{Pruebas y evaluación}
+\label{chap:probas}
+
+\section{Metodología de pruebas}
+
+La validación distingue pruebas de software y evaluación de componentes inteligentes. Las primeras verifican comportamiento determinista, contratos y seguridad. La evaluación de modelos utiliza conjuntos etiquetados y métricas específicas, sin convertir una corrección manual posterior en un acierto del sistema.
+
+\section{Pruebas del backend}
+
+El backend contiene pruebas unitarias del servicio de usuarios y pruebas de integración de publicaciones, anotaciones y búsqueda. Testcontainers inicia PostgreSQL real para validar restricciones, relaciones y consultas vectoriales. Las pruebas crean sus datos, ejecutan el caso y comprueban tanto el resultado como los efectos persistidos.
+
+\section{Pruebas del servicio de inteligencia artificial}
+
+El servicio Python prueba la seguridad del webhook, subcategorización, paridad con el prototipo, recuperación RAG, grafo de agentes y ciclo de conocimiento. Las pruebas que requieren ChromaDB y modelos se ejecutan dentro del contenedor para reproducir las dependencias reales.
+
+\section{Evaluación preliminar del reconocimiento}
+
+Se preparó un lote canónico de 22 vídeos asociados a técnicas y posiciones esperadas. Todos fueron procesados. La auditoría comparó las etiquetas detectadas con las esperadas y obtuvo los resultados de la tabla \ref{tab:vision}.
+
+\begin{table}[H]
+\centering
+\caption{Resultado preliminar sobre el lote de 22 vídeos}
+\label{tab:vision}
+\begin{tabular}{lr}
+\toprule
+\textbf{Resultado} & \textbf{Vídeos} \\
+\midrule
+Coincidencia completa & 0 \\
+Coincidencia parcial & 6 \\
+Discrepancia & 16 \\
+No analizados & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Estos datos no permiten afirmar que el sistema reconozca con precisión suficiente una taxonomía abierta. Sí demuestran el procesamiento del lote y proporcionan evidencia para localizar fallos. Las discrepancias se concentran en posiciones visualmente próximas, etiquetas genéricas y técnicas poco representadas. Las etiquetas canónicas revisadas se utilizan como mecanismo de seguridad, sin contabilizar la revisión como acierto automático.
+
+\section{Evaluación del tutor RAG}
+
+El repositorio incluye un conjunto dorado y un script reproducible. Para cada respuesta mide la proporción de técnicas y elementos esperados, la presencia de una fuente con identificador, el rechazo de consultas fuera de alcance y el tiempo. Los umbrales configurados son 70\% para técnicas y elementos, 80\% para citas y 100\% para rechazo.
+
+La ejecución definitiva del conjunto dorado se realizará contra el despliegue de entrega y se incorporará en esta sección antes del depósito de la memoria.
+
+\section{Amenazas a la validez}
+
+El lote visual es pequeño y no está equilibrado por técnica, nivel de oclusión o modalidad. Las fuentes públicas varían en cámara y edición. La comparación por etiquetas tampoco mide por sí sola la precisión temporal. La evaluación final deberá incluir una matriz por técnica, intervalos temporales y revisión de una persona con conocimiento del dominio.

@@ -15,6 +15,11 @@ public class PublicationDto {
     private String sourceType;
     private PublicationStatus status;
     private boolean published;
+    private boolean knowledgeUnitsCreated;
+    private boolean ragReviewed;
+    private boolean ragEnabled;
+    private Long ragReviewedBy;
+    private LocalDateTime ragReviewedAt;
     private String primaryDetectedClass;
     private String practiceType;
     private List<String> practiceTypes;
@@ -31,6 +36,15 @@ public class PublicationDto {
     private String curatorName;
     private LocalDateTime curatedAt;
     private boolean curated;
+    private boolean canonicalDataset;
+    private String datasetBatchId;
+    private String treeId;
+    private String treeName;
+    private String treeType;
+    private String treeSubtype;
+    private List<String> treePathNames;
+    private Double clipStartSeconds;
+    private Double clipEndSeconds;
     private Map<String, Object> metadataConfidence;
     private String authorName;
     private Long authorId;
@@ -59,6 +73,21 @@ public class PublicationDto {
 
     public boolean isPublished() { return published; }
     public void setPublished(boolean published) { this.published = published; }
+
+    public boolean isKnowledgeUnitsCreated() { return knowledgeUnitsCreated; }
+    public void setKnowledgeUnitsCreated(boolean knowledgeUnitsCreated) { this.knowledgeUnitsCreated = knowledgeUnitsCreated; }
+
+    public boolean isRagReviewed() { return ragReviewed; }
+    public void setRagReviewed(boolean ragReviewed) { this.ragReviewed = ragReviewed; }
+
+    public boolean isRagEnabled() { return ragEnabled; }
+    public void setRagEnabled(boolean ragEnabled) { this.ragEnabled = ragEnabled; }
+
+    public Long getRagReviewedBy() { return ragReviewedBy; }
+    public void setRagReviewedBy(Long ragReviewedBy) { this.ragReviewedBy = ragReviewedBy; }
+
+    public LocalDateTime getRagReviewedAt() { return ragReviewedAt; }
+    public void setRagReviewedAt(LocalDateTime ragReviewedAt) { this.ragReviewedAt = ragReviewedAt; }
 
     public String getPrimaryDetectedClass() { return primaryDetectedClass; }
     public void setPrimaryDetectedClass(String primaryDetectedClass) { this.primaryDetectedClass = primaryDetectedClass; }
@@ -107,6 +136,33 @@ public class PublicationDto {
 
     public boolean isCurated() { return curated; }
     public void setCurated(boolean curated) { this.curated = curated; }
+
+    public boolean isCanonicalDataset() { return canonicalDataset; }
+    public void setCanonicalDataset(boolean canonicalDataset) { this.canonicalDataset = canonicalDataset; }
+
+    public String getDatasetBatchId() { return datasetBatchId; }
+    public void setDatasetBatchId(String datasetBatchId) { this.datasetBatchId = datasetBatchId; }
+
+    public String getTreeId() { return treeId; }
+    public void setTreeId(String treeId) { this.treeId = treeId; }
+
+    public String getTreeName() { return treeName; }
+    public void setTreeName(String treeName) { this.treeName = treeName; }
+
+    public String getTreeType() { return treeType; }
+    public void setTreeType(String treeType) { this.treeType = treeType; }
+
+    public String getTreeSubtype() { return treeSubtype; }
+    public void setTreeSubtype(String treeSubtype) { this.treeSubtype = treeSubtype; }
+
+    public List<String> getTreePathNames() { return treePathNames; }
+    public void setTreePathNames(List<String> treePathNames) { this.treePathNames = treePathNames; }
+
+    public Double getClipStartSeconds() { return clipStartSeconds; }
+    public void setClipStartSeconds(Double clipStartSeconds) { this.clipStartSeconds = clipStartSeconds; }
+
+    public Double getClipEndSeconds() { return clipEndSeconds; }
+    public void setClipEndSeconds(Double clipEndSeconds) { this.clipEndSeconds = clipEndSeconds; }
 
     public Map<String, Object> getMetadataConfidence() { return metadataConfidence; }
     public void setMetadataConfidence(Map<String, Object> metadataConfidence) { this.metadataConfidence = metadataConfidence; }

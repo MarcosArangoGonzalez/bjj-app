@@ -1,5 +1,7 @@
 package es.udc.bjjapp.backend.rest.controllers;
 
+import es.udc.bjjapp.backend.model.entities.KnowledgeUnit;
+import es.udc.bjjapp.backend.model.entities.KnowledgeUnitDao;
 import es.udc.bjjapp.backend.model.entities.Publication;
 import es.udc.bjjapp.backend.model.entities.PublicationDao;
 import es.udc.bjjapp.backend.model.entities.Tag;
@@ -31,6 +33,9 @@ public class InternalController {
 
     @Autowired
     private PublicationDao publicationDao;
+
+    @Autowired
+    private KnowledgeUnitDao knowledgeUnitDao;
 
     @Value("${project.ai-service.internal-secret}")
     private String internalSecret;
@@ -67,7 +72,7 @@ public class InternalController {
         validateInternalSecret(secret);
 
         List<Publication> publications = publicationDao
-                .findByVectorizedFalseAndStatus(Publication.PublicationStatus.COMPLETED);
+                .findByVectorizedFalseAndRagEnabledTrueAndStatus(Publication.PublicationStatus.COMPLETED);
 
         return publications.stream()
                 .map(this::toPublicationDto)
@@ -80,9 +85,23 @@ public class InternalController {
 
         validateInternalSecret(secret);
 
-        return publicationDao.findByStatusOrderByCreatedAtAsc(Publication.PublicationStatus.COMPLETED)
+        return publicationDao.findByStatusAndRagEnabledTrueOrderByCreatedAtAsc(Publication.PublicationStatus.COMPLETED)
                 .stream()
                 .map(this::toPublicationDto)
+                .collect(Collectors.toList());
+    }
+
+    @GetMapping("/knowledge-units-pending")
+    public List<Map<String, Object>> getKnowledgeUnitsPending(
+            @RequestHeader("X-Internal-Secret") String secret) {
+
+        validateInternalSecret(secret);
+
+        return publicationDao
+                .findByVectorizedFalseAndRagEnabledTrueAndStatus(Publication.PublicationStatus.COMPLETED)
+                .stream()
+                .flatMap(pub -> knowledgeUnitDao.findByPublication_IdOrderByIdAsc(pub.getId()).stream())
+                .map(this::toKnowledgeUnitDto)
                 .collect(Collectors.toList());
     }
 
@@ -109,6 +128,12 @@ public class InternalController {
                         HttpStatus.NOT_FOUND,
                         "Publication not found: " + id
                 ));
+        if (!publication.isRagEnabled()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Publication is not enabled for RAG: " + id
+            );
+        }
 
         publication.setVectorized(true);
         publicationDao.save(publication);
@@ -140,7 +165,32 @@ public class InternalController {
         dto.put("sourceType", pub.getSourceType());
         dto.put("createdAt", pub.getCreatedAt() != null ? pub.getCreatedAt().toString() : null);
         dto.put("curated", pub.isCurated());
+        dto.put("canonicalDataset", pub.isCanonicalDataset());
+        dto.put("datasetBatchId", pub.getDatasetBatchId());
+        dto.put("treeId", pub.getTreeId());
+        dto.put("treeName", pub.getTreeName());
+        dto.put("treeType", pub.getTreeType());
+        dto.put("treeSubtype", pub.getTreeSubtype());
+        dto.put("treePathNames", pub.getTreePathNames());
+        dto.put("clipStartSeconds", pub.getClipStartSeconds());
+        dto.put("clipEndSeconds", pub.getClipEndSeconds());
         dto.put("status", pub.getStatus() != null ? pub.getStatus().name() : null);
+        dto.put("knowledgeUnitsCreated", pub.isKnowledgeUnitsCreated());
+        dto.put("ragReviewed", pub.isRagReviewed());
+        dto.put("ragEnabled", pub.isRagEnabled());
+        return dto;
+    }
+
+    private Map<String, Object> toKnowledgeUnitDto(KnowledgeUnit unit) {
+        Map<String, Object> dto = new HashMap<>();
+        dto.put("knowledgeUnitId", unit.getKnowledgeUnitId());
+        dto.put("publicationId", unit.getPublication().getId());
+        dto.put("unitType", unit.getUnitType() != null ? unit.getUnitType().name() : null);
+        dto.put("sourceType", unit.getSourceType());
+        dto.put("content", unit.getContent());
+        dto.put("metadata", unit.getMetadata());
+        dto.put("embeddingVersion", unit.getEmbeddingVersion());
+        dto.put("metadataVersion", unit.getMetadataVersion());
         return dto;
     }
 }

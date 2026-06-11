@@ -1,0 +1,235 @@
+{
+  "version": "2026-05-05",
+  "dataset_name": "bjj-rag-supervised-seed",
+  "target_total": 22,
+  "max_duration_seconds": 180,
+  "default_language": "en",
+  "selection_rules": [
+    "Use public YouTube videos that are clear, instructional, and under 3 minutes.",
+    "Prefer one focused technique per video.",
+    "Avoid highlight reels, sparring-only footage, compilations, and videos with excessive talking before the technique.",
+    "Keep rag_enabled false until a PROFESSOR or ADMIN reviews the generated Knowledge Units."
+  ],
+  "targets": [
+    {
+      "url" : "https://www.youtube.com/shorts/aJM4zP0splc",
+      "technique": "kipping_mount_escape",
+      "category": "escape",
+      "primary_position": "mount",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ mount escape bridge roll under 3 minutes", "jiu jitsu elbow escape mount short"]
+    },
+    {
+      "url" : "https://www.youtube.com/shorts/FhJnsXe4WXo",
+      "technique": "basic_side_control_escape",
+      "category": "escape",
+      "primary_position": "side_control",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ side control escape short", "jiu jitsu side control escape under 3 minutes"]
+    },
+    {
+      "url": "https://www.youtube.com/shorts/tu3F0O5WL64",
+      "technique": "basic_back_escape",
+      "category": "escape",
+      "primary_position": "back_control",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ back escape short", "jiu jitsu back control escape under 3 minutes"]
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xYW7CCmA3ow",
+      "technique": "basic_standing_closed_guard_escape",
+      "category": "guard_pass",
+      "primary_position": "closed_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ closed guard opening short", "jiu jitsu open closed guard under 3 minutes"]
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jErTGfjZB2w",
+      "technique": "knee_cut_pass",
+      "category": "guard_pass",
+      "primary_position": "half_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ knee cut pass short", "jiu jitsu knee slice pass under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/NYwHoal4_64",
+      "technique": "toreando_pass",
+      "category": "guard_pass",
+      "primary_position": "open_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ toreando pass short", "bullfighter pass jiu jitsu under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/mOFF9cIVcRw",
+      "technique": "over_under_pass",
+      "category": "guard_pass",
+      "primary_position": "half_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ over under pass short", "over under guard pass jiu jitsu under 3 minutes"]
+    },
+       {
+      "url":"https://www.youtube.com/shorts/-ERwUrnJ63k",
+      "technique": "double_under_pass",
+      "category": "guard_pass",
+      "primary_position": "open_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ double under pass short", "double under guard pass jiu jitsu under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/Y_xtg1rteyY",
+      "technique": "north_south_pass",
+      "category": "guard_pass",
+      "primary_position": "open_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ north south pass short", "north south guard pass jiu jitsu under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/nVRzhBr4tj8",
+      "technique": "scissor_sweep",
+      "category": "sweep",
+      "primary_position": "closed_guard, open_guard",
+      "practice_types": ["gi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ scissor sweep short", "jiu jitsu scissor sweep under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/YOLCyeCiIc8",
+      "technique": "hip_bump_sweep",
+      "category": "sweep",
+      "primary_position": "closed_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ hip bump sweep short", "jiu jitsu hip bump sweep under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/v7ZwfJRFDS8",
+      "technique": "butterfly_sweep",
+      "category": "sweep",
+      "primary_position": "butterfly_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ butterfly sweep short", "jiu jitsu butterfly sweep under 3 minutes"]
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ug5Knk1HlsY",
+      "technique": "closed_guard_armbar",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ armbar from guard short", "jiu jitsu armbar under 3 minutes"]
+    },
+    {
+      "url": "https://www.youtube.com/shorts/kXT_YKKcvHw",
+      "technique": "closed_guard_triangle",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ triangle choke short", "jiu jitsu triangle from guard under 3 minutes"]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=70jECxFfCSA",
+      "technique": "rear_naked_choke",
+      "category": "submission",
+      "primary_position": "back_control",
+      "practice_types": ["gi","nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ rear naked choke short", "jiu jitsu RNC under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/LpW5yyQotxw",
+      "technique": "closed_guard_guillotine",
+      "category": "submission",
+      "primary_position": "closed_guard",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ guillotine choke short", "jiu jitsu guillotine under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/l00_2i4WU3s",
+      "technique": "side_control_kimura",
+      "category": "submission",
+      "primary_position": "side_control",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ kimura from side control short", "jiu jitsu kimura under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/RL31dwQd8xI",
+      "technique": "side_control_americana",
+      "category": "submission",
+      "primary_position": "side_control",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ americana from side control short", "jiu jitsu americana under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/N-RHK2Tj7Yw",
+      "technique": "mount_arm_triangle",
+      "category": "submission",
+      "primary_position": "mount",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ arm triangle short", "jiu jitsu arm triangle under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/ZuUzFv3Ix5w",
+      "technique": "single_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ single leg takedown short", "jiu jitsu single leg under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/wI-BzGNTOx4",
+      "technique": "double_leg",
+      "category": "takedown",
+      "primary_position": "standing",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "beginner",
+      "target_count": 1,
+      "search_queries": ["BJJ double leg takedown short", "jiu jitsu double leg under 3 minutes"]
+    },
+    {
+      "url":"https://www.youtube.com/shorts/70uaVeiMe38",
+      "technique": "turtle_back_take",
+      "category": "transition",
+      "primary_position": "turtle",
+      "practice_types": ["gi", "nogi"],
+      "level_target": "intermediate",
+      "target_count": 1,
+      "search_queries": ["BJJ back take from turtle short", "jiu jitsu back take under 3 minutes"]
+    }
+  ]
+}

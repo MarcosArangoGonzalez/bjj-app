@@ -50,6 +50,12 @@ class AgentService:
         self.settings = settings
         self.logger = logging.getLogger(__name__)
 
+        if not settings.agent_enabled:
+            self.logger.info("AGENT_ENABLED=false — LLM agent disabled; heuristic feedback remains available")
+            self.llm = None
+            self._executor = None
+            return
+
         # Initialize Gemini 2.0 Flash
         self.logger.info(
             "Initializing %s agent (temperature=%.2f, max_iterations=%d)",

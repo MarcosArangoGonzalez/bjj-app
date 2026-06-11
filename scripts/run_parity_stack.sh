@@ -23,6 +23,11 @@ INTERNAL_SECRET_VALUE="${AI_INTERNAL_SECRET:-${INTERNAL_SECRET:-dev-internal-sec
 GEMINI_API_KEY_VALUE="${GEMINI_API_KEY:-}"
 ROBOFLOW_API_KEY_VALUE="${ROBOFLOW_API_KEY:-}"
 GROQ_API_KEY_VALUE="${GROQ_API_KEY:-}"
+SPRING_POC_ENABLED_VALUE="${SPRING_POC_ENABLED:-false}"
+SPRING_POC_BASE_URL_VALUE="${SPRING_POC_BASE_URL:-http://host.docker.internal:8090}"
+SPRING_POC_TIMEOUT_SECONDS_VALUE="${SPRING_POC_TIMEOUT_SECONDS:-900}"
+SPRING_POC_MAX_WAIT_SECONDS_VALUE="${SPRING_POC_MAX_WAIT_SECONDS:-900}"
+SPRING_POC_POLL_INTERVAL_SECONDS_VALUE="${SPRING_POC_POLL_INTERVAL_SECONDS:-10}"
 
 if [[ ! -d "$POC_ROOT/python" ]]; then
   echo "[error] POC python directory not found: $POC_ROOT/python" >&2
@@ -32,24 +37,24 @@ fi
 mkdir -p "$HOST_VIDEOS_DIR" "$CHROMA_DIR"
 chmod 777 "$HOST_VIDEOS_DIR" "$CHROMA_DIR" 2>/dev/null || true
 
-# ── Smart Docker prune ────────────────────────────────────────────────────────
-# Always: remove dangling images (safe, no-op if none).
-# If free space on / drops below PRUNE_THRESHOLD_GB, also prune unused images
-# and build cache to reclaim space before the upcoming docker build.
-PRUNE_THRESHOLD_GB="${PRUNE_THRESHOLD_GB:-12}"
+# ── Optimización de Espacio Agresiva ─────────────────────────────────────────
 _free_gb() { df --output=avail -BG / 2>/dev/null | tail -1 | tr -d 'G '; }
 
-echo "[prune] Removing dangling images"
-docker image prune -f --filter "dangling=true" 2>/dev/null | grep -E "^Total" || true
+echo "[prune] Liberando espacio antes de la build..."
 
+# 1. Elimina TODO lo que no se esté usando (imágenes, redes y cache)
+# No borra volúmenes para no perder tu DB de Postgres
+docker system prune -f 2>/dev/null | grep -E "^Total" || true
+
+# 2. Limpieza específica de caché de build antigua (más de 24h)
+docker builder prune -f --filter "until=24h" 2>/dev/null | grep -E "^Total" || true
+
+# 3. Verificación de seguridad
 FREE_GB="$(_free_gb)"
-echo "[prune] Free disk: ${FREE_GB}GB (threshold: ${PRUNE_THRESHOLD_GB}GB)"
-if (( FREE_GB < PRUNE_THRESHOLD_GB )); then
-  echo "[prune] Low on space — pruning unused images and build cache"
-  docker image prune -f --filter "until=24h" 2>/dev/null | grep -E "^Total" || true
-  docker builder prune -f --keep-storage 2g 2>/dev/null | grep -E "^Total" || true
-  FREE_AFTER="$(_free_gb)"
-  echo "[prune] Free after prune: ${FREE_AFTER}GB"
+echo "[prune] Espacio libre: ${FREE_GB}GB"
+if (( FREE_GB < 5 )); then
+  echo "[CRITICAL] Solo quedan ${FREE_GB}GB. Intentando limpieza profunda..."
+  docker image prune -a -f 2>/dev/null | grep -E "^Total" || true
 fi
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -82,6 +87,11 @@ docker run -d \
   -e GROQ_API_KEY="$GROQ_API_KEY_VALUE" \
   -e ROBOFLOW_API_KEY="$ROBOFLOW_API_KEY_VALUE" \
   -e PYTHON_PARITY_MODE=true \
+  -e SPRING_POC_ENABLED="$SPRING_POC_ENABLED_VALUE" \
+  -e SPRING_POC_BASE_URL="$SPRING_POC_BASE_URL_VALUE" \
+  -e SPRING_POC_TIMEOUT_SECONDS="$SPRING_POC_TIMEOUT_SECONDS_VALUE" \
+  -e SPRING_POC_MAX_WAIT_SECONDS="$SPRING_POC_MAX_WAIT_SECONDS_VALUE" \
+  -e SPRING_POC_POLL_INTERVAL_SECONDS="$SPRING_POC_POLL_INTERVAL_SECONDS_VALUE" \
   -e POC_PYTHON_DIR=/opt/poc-python \
   "$AI_IMAGE_NAME"
 

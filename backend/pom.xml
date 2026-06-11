@@ -115,6 +115,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- AWS SDK v2 — S3-compatible client for Cloudflare R2 -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>2.25.60</version>
+        </dependency>
+
         <!-- MapStruct -->
         <dependency>
             <groupId>org.mapstruct</groupId>

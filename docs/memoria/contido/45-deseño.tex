@@ -1,0 +1,64 @@
+\chapter{Diseño de la aplicación}
+\label{chap:deseno}
+
+\section{Arquitectura general}
+
+La plataforma se divide en tres subsistemas. El frontend presenta la interfaz; el backend conserva usuarios, publicaciones y estado; y el servicio de inteligencia artificial procesa vídeo y conocimiento. PostgreSQL es la fuente de verdad transaccional y ChromaDB mantiene la colección operativa del tutor.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.9\textwidth}
+\begin{lstlisting}
+Navegador -> Next.js -> Spring Boot -> PostgreSQL + pgvector
+                          |
+                          v
+                       FastAPI
+      YOLO / RF / geometria / modelos visuales
+      ChromaDB / embeddings / agentes RAG
+                          |
+                    webhook seguro
+\end{lstlisting}
+\end{minipage}
+\caption{Arquitectura lógica de la plataforma}
+\label{fig:arquitectura}
+\end{figure}
+
+\section{Subsistema backend}
+
+\subsection{Arquitectura}
+
+El backend organiza el código en entidades, acceso a datos, servicios de modelo, controladores y DTO. Los controladores se limitan al protocolo \gls{http}; los servicios aplican reglas de negocio; y los repositorios encapsulan JPA y consultas nativas de pgvector.
+
+\subsection{Modelo del dominio}
+
+Las entidades principales son usuario, publicación, etiqueta, anotación, trabajo de procesamiento y unidad de conocimiento. Una publicación pertenece a un usuario, mantiene etiquetas y anotaciones, y recorre los estados \texttt{UPLOADED}, \texttt{PROCESSING}, \texttt{COMPLETED} y \texttt{ERROR}. La anotación conserva instante, clase, confianza, rol, ángulos y feedback. La unidad de conocimiento mantiene una referencia auditable al contenido indexado.
+
+\subsection{Acceso a datos}
+
+Spring Data JPA cubre las operaciones habituales. Las consultas vectoriales utilizan SQL nativo porque el operador de distancia de pgvector no forma parte de JPQL. Los vectores se enlazan mediante \texttt{CAST(:queryVector AS vector)} y se ordenan por distancia coseno.
+
+\subsection{Lógica de negocio}
+
+El servicio de publicaciones comprueba propiedad, estado y permisos. El orquestador de análisis controla el despacho y procesa el webhook dentro de una transacción. Si el despacho falla, la publicación cambia inmediatamente a \texttt{ERROR}. El servicio de conocimiento registra la procedencia y la validación de las unidades utilizadas por RAG.
+
+\subsection{Seguridad}
+
+Spring Security valida el \gls{jwt} y construye el contexto con el rol. Las operaciones de revisión requieren \texttt{PROFESSOR} o \texttt{ADMIN}. El webhook utiliza \texttt{X-Webhook-Secret} y los endpoints RAG internos utilizan \texttt{X-Internal-Secret}.
+
+\section{Subsistema de inteligencia artificial}
+
+\subsection{Pipeline visual}
+
+El servicio resuelve la fuente del vídeo, extrae frames, estima pose, clasifica posición, calcula ángulos, clasifica técnicas y fusiona resultados. El modelo visual remoto se activa cuando la evidencia local es insuficiente. Finalmente, un agregador construye bloques temporales de la \gls{combatstory}.
+
+\subsection{Tutor RAG}
+
+Las publicaciones se dividen en un resumen y segmentos temporales. Cada fuente contiene publicación, técnica, categoría, intervalo, confianza y estado de curación. El clasificador de intención selecciona un agente de consulta técnica, planificación o depuración. Un verificador controla que la respuesta esté apoyada por las fuentes.
+
+\section{Subsistema frontend}
+
+El frontend separa páginas, componentes y servicios de acceso a la API. React Query realiza carga, caché y polling. La vista de análisis sincroniza el vídeo con anotaciones y bloques temporales. El tutor muestra las fuentes y ofrece accesos a planificación y depuración.
+
+\section{Integración entre subsistemas}
+
+El análisis es asíncrono. Spring crea el trabajo y llama a FastAPI, que responde sin bloquear. Cuando finaliza, Python devuelve el resultado por webhook. Esta decisión evita mantener una conexión HTTP durante todo el procesamiento y permite desplegar ambos servicios con recursos distintos.

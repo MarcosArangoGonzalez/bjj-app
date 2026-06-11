@@ -1,0 +1,560 @@
+{
+  "batch_id": "canon-tree-batch-001",
+  "summary": {
+    "imported": 50,
+    "skipped": 0,
+    "failed": 0
+  },
+  "results": [
+    {
+      "row": 1,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 93,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=iyYsHv4flz0",
+        "treeId": "back_take_arm_drag_to_back",
+        "title": "Arm drag to back | Bjj takedown"
+      }
+    },
+    {
+      "row": 2,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 94,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=AeJcCzK-IXg",
+        "treeId": "back_take_chair_sit",
+        "title": "Chair Sit Series"
+      }
+    },
+    {
+      "row": 3,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 95,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=IM0mc2StZl4",
+        "treeId": "back_take_crab_ride",
+        "title": "Crab Ride Hook Option by Giancarlo Bodoni"
+      }
+    },
+    {
+      "row": 4,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 96,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=OfTtst4gxu8",
+        "treeId": "back_take_berimbolo_gi",
+        "title": "BJJ Guard Pass Idea #6 - Berimbolo Back Take Pass - demonstr"
+      }
+    },
+    {
+      "row": 5,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 97,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=G0PyHbMyyR4",
+        "treeId": "back_take_dlr_gi",
+        "title": "Best Reverse De La Riva Jiu Jitsu No Gi BJJ  2022 #shorts"
+      }
+    },
+    {
+      "row": 6,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 98,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=tSS_rEP6acg",
+        "treeId": "back_take_gift_wrap",
+        "title": "GIFT WRAP to Take the Back (Sitting Method) - No Gi BJJ/Jiu-"
+      }
+    },
+    {
+      "row": 7,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 99,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=ddPgYkA55rc",
+        "treeId": "back_take_matrix",
+        "title": "Bjj technique: breaking the De la riva guard and taking the "
+      }
+    },
+    {
+      "row": 8,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 100,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=bC5_zvXCtlY",
+        "treeId": "back_take_turtle",
+        "title": "How to Take the Back From Turtle Like a Black Belt!"
+      }
+    },
+    {
+      "row": 9,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 101,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=d8U2OoDyR8w",
+        "treeId": "escape_baseball_bat_choke_defense",
+        "title": "Bjj jiujitsu baseball choke counter"
+      }
+    },
+    {
+      "row": 10,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 102,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=bW8pS1y1YJo",
+        "treeId": "escape_bow_and_arrow_defense",
+        "title": "BOW AND ARROW DEFENCE"
+      }
+    },
+    {
+      "row": 11,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 103,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=5DnhNOvP66I",
+        "treeId": "escape_clock_choke_defense",
+        "title": "Clock choke escape"
+      }
+    },
+    {
+      "row": 12,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 104,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+        "treeId": "escape_cross_collar_choke_defense",
+        "title": "A Better Way to Do the Cross Collar Choke-  Greg Melita"
+      }
+    },
+    {
+      "row": 13,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 105,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=1lbwYvtzu_I",
+        "treeId": "escape_gi_ezekiel_defense",
+        "title": "Combat Applications of the Back Ezekiel by John Danaher"
+      }
+    },
+    {
+      "row": 14,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 106,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=xwERZYBqP9Q",
+        "treeId": "escape_lapel_guard_unwrap",
+        "title": "The Best Lapel Guard For Beginners in Jiu Jitsu (with Daniel"
+      }
+    },
+    {
+      "row": 15,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 107,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=WWcXzbt-BRE",
+        "treeId": "escape_lasso_guard_clear",
+        "title": "How to Pass The Lasso Guard ( Deep or Shallow )"
+      }
+    },
+    {
+      "row": 16,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 108,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=iv2YYbzYl-s",
+        "treeId": "escape_loop_choke_defense",
+        "title": "Cross Collar Loop Choke Defense by Stephen Whittier"
+      }
+    },
+    {
+      "row": 17,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 109,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=QLFDlCZqHlU",
+        "treeId": "escape_spider_guard_grip_break",
+        "title": "Marcelo Garcia Spider Guard Grip Break"
+      }
+    },
+    {
+      "row": 18,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 110,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=LrcdkHwbHK8",
+        "treeId": "escape_worm_guard_lapel_clear",
+        "title": "Passing Worm Guard Tarikoplata"
+      }
+    },
+    {
+      "row": 19,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 111,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=XmWFh5XVYiE",
+        "treeId": "pass_collar_sleeve_knee_cut",
+        "title": "RTC BJJ Technique | Back Take From Collar/Sleeve Guard Serie"
+      }
+    },
+    {
+      "row": 20,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 112,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=icuK0tHL9uk",
+        "treeId": "pass_double_under_lapel_control",
+        "title": "Double under pass - lapel variation"
+      }
+    },
+    {
+      "row": 21,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 113,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=fY7YZXHbfhg",
+        "treeId": "pass_lapel_pin",
+        "title": "Jiu Jitsu Pin Pass"
+      }
+    },
+    {
+      "row": 22,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 114,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=Ijd6fWw2ZsU",
+        "treeId": "pass_lasso_smash",
+        "title": "Hip Smash Pass from HQ against Lasso recover"
+      }
+    },
+    {
+      "row": 23,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 115,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=lkR5f575Ly8",
+        "treeId": "pass_leg_drag_pant_grip",
+        "title": "Switching to an Inside Leg Pant Grip by John Danaher"
+      }
+    },
+    {
+      "row": 24,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 116,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=QSZEm0Y0KIg",
+        "treeId": "pass_pant_grip_toreando",
+        "title": "Passing De La Riva When Your Pant is Controlled"
+      }
+    },
+    {
+      "row": 25,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 117,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+        "treeId": "pass_sleeve_drag",
+        "title": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown"
+      }
+    },
+    {
+      "row": 26,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 118,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=sPGPaB-sZCo",
+        "treeId": "pass_spider_leg_drag",
+        "title": "Spider Guard Pass - Foot Stomp to Leg Drag"
+      }
+    },
+    {
+      "row": 27,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 119,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=qtO3frksolA",
+        "treeId": "pass_stack_collar_grip",
+        "title": "De La Riva stack pass with options. #bjj #bjjlifestyle #stac"
+      }
+    },
+    {
+      "row": 28,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 120,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=0_EwAeYREEg",
+        "treeId": "pass_worm_guard_lapel_clear",
+        "title": "The HISTORY OF THE LAPEL Guard, Lapel Passing and now WORM W"
+      }
+    },
+    {
+      "row": 29,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 121,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=eA39gVlrXNg",
+        "treeId": "submission_brabo_lapel_choke",
+        "title": "Lapel Brabo Choke From Top Half Guard"
+      }
+    },
+    {
+      "row": 30,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 122,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=W8XDwj8zLcU",
+        "treeId": "submission_lapel_triangle_choke",
+        "title": "Lapel Triangle Choke set up"
+      }
+    },
+    {
+      "row": 31,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 123,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=MDAaN70bf1M",
+        "treeId": "submission_gi_armbar_sleeve_control",
+        "title": "Quick Armbar Finisher from Guard - NoGi Armbar Juji Gatame f"
+      }
+    },
+    {
+      "row": 32,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 124,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=OGq21nmoG1g",
+        "treeId": "submission_gi_omoplata_sleeve_control",
+        "title": "Chaining Together Triangle and Omoplata  by Mikey Musumeci"
+      }
+    },
+    {
+      "row": 33,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 125,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=cKVDW14rwPY",
+        "treeId": "submission_collar_sleeve_omoplata",
+        "title": "Omaplata Options Preview: Collar Sleeve Attack"
+      }
+    },
+    {
+      "row": 34,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 126,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=SehIaBibwYY",
+        "treeId": "submission_collar_sleeve_triangle",
+        "title": "3 Attacks From BJJ Collar & Sleeve Guard"
+      }
+    },
+    {
+      "row": 35,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 127,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=kmBrrpJvhLA",
+        "treeId": "submission_lasso_omoplata",
+        "title": "Lasso guard series. Omoplata sweep."
+      }
+    },
+    {
+      "row": 36,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 128,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=dj2EaNWYqgU",
+        "treeId": "submission_spider_triangle",
+        "title": "Triangle choke from spider guard"
+      }
+    },
+    {
+      "row": 37,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 129,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=kO_o370twIA",
+        "treeId": "sweep_collar_sleeve_ankle_pick",
+        "title": "Collar Sleeve X Guard sweep"
+      }
+    },
+    {
+      "row": 38,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 130,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=BnXmzD4WjpA",
+        "treeId": "sweep_dlr_tripod_gi",
+        "title": "De La Riva Guard: Tripod Sweep setup drill"
+      }
+    },
+    {
+      "row": 39,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 131,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=-7eJ-TWebkI",
+        "treeId": "sweep_lasso",
+        "title": "Nine Lives Technique: Lasso Sweep with Mike Short"
+      }
+    },
+    {
+      "row": 40,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 132,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=ZeUaxiYUCek",
+        "treeId": "sweep_spider_scissor",
+        "title": "scissor sweep from spider guard stepping outside"
+      }
+    },
+    {
+      "row": 41,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 133,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=vtpnCTYoLRk",
+        "treeId": "sweep_spider_tripod",
+        "title": "Spider Guard: The Tripod Sweep"
+      }
+    },
+    {
+      "row": 42,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 134,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=LGdHkPQFTXw",
+        "treeId": "sweep_worm_guard",
+        "title": "Lapel guard (worm guard) sweep ,backtake and submission : Mo"
+      }
+    },
+    {
+      "row": 43,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 135,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=VFhmXHQEVOI",
+        "treeId": "takedown_harai_goshi_gi",
+        "title": "Harai Goshi | Brazilian Jiu Jitsu"
+      }
+    },
+    {
+      "row": 44,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 136,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=6UDBScgy7fU",
+        "treeId": "takedown_osoto_gari_gi",
+        "title": "Krasniqi's Osoto-Gari"
+      }
+    },
+    {
+      "row": 45,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 137,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=mlHm-hNWyQE",
+        "treeId": "takedown_ouchi_gari_gi",
+        "title": "Waist-Grip Ouchi Gari"
+      }
+    },
+    {
+      "row": 46,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 138,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=nWAYLfQLaR0",
+        "treeId": "takedown_sumi_gaeshi_gi",
+        "title": "Sumi Gaeshi (Corner Reversal)"
+      }
+    },
+    {
+      "row": 47,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 139,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=xhgoxFFcaOQ",
+        "treeId": "takedown_tomoe_nage",
+        "title": "Tomoe Nage to Juji Gatame & Balloon Sweep"
+      }
+    },
+    {
+      "row": 48,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 140,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=r5x_6IfWEUk",
+        "treeId": "takedown_uchi_mata_gi",
+        "title": "FREE LESSON: ULTIMATE UCHIMATA: GI - Sticker to Uchimata"
+      }
+    },
+    {
+      "row": 49,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 126,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=SehIaBibwYY",
+        "treeId": "guard_pull_collar_sleeve",
+        "title": "3 Attacks From BJJ Collar & Sleeve Guard"
+      }
+    },
+    {
+      "row": 50,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-001",
+        "id": 141,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=jKQk6uOfv3A",
+        "treeId": "pass_body_lock",
+        "title": "The Gi Bodylock Butterfly Guard Pass"
+      }
+    }
+  ]
+}

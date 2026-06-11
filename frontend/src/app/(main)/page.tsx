@@ -408,7 +408,11 @@ export default function HomePage() {
             )}
             <Link href="/rag" style={{ display: "flex", alignItems: "center", gap: 5, background: "#201f21", color: "#68dbae", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", border: "1px solid rgba(104,219,174,0.2)" }}>
               <span className="material-symbols-outlined" style={{ fontSize: 14 }}>forum</span>
-              RAG
+              Tutor
+            </Link>
+            <Link href="/training-plan" style={{ display: "flex", alignItems: "center", gap: 5, background: "#1e1a2e", color: "#a78bfa", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em", border: "1px solid rgba(167,139,250,0.2)" }}>
+              <span className="material-symbols-outlined" style={{ fontSize: 14 }}>fitness_center</span>
+              Plan
             </Link>
             {/* Upload shortcut */}
             <Link href="/studio" style={{ display: "flex", alignItems: "center", gap: 4, background: "#26a37a", color: "#003121", padding: "0.4rem 0.75rem", borderRadius: 4, textDecoration: "none", fontSize: "0.625rem", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.12em" }}>
@@ -486,7 +490,7 @@ export default function HomePage() {
           </div>
 
           {/* Tag filters — dynamic from recommended-tags API */}
-          <div className="no-scrollbar" style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8, paddingBottom: 4 }}>
             <button
               onClick={() => { setActiveTags([]); setPage(0); }}
               style={{ whiteSpace: "nowrap", padding: "0.4rem 1rem", borderRadius: 999, fontSize: "0.5625rem", fontFamily: "'Manrope', sans-serif", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.12em", cursor: "pointer", background: activeTags.length === 0 ? "#68dbae" : "transparent", color: activeTags.length === 0 ? "#003121" : "#87948c", border: activeTags.length === 0 ? "none" : "1px solid rgba(61,73,67,0.6)", transition: "all 0.2s" }}
@@ -561,11 +565,11 @@ export default function HomePage() {
       {/* ── Bottom nav (mobile) ─────────────────────────── */}
       <nav style={{ position: "fixed", bottom: 0, width: "100%", zIndex: 50, background: "#131315", borderTop: "1px solid rgba(57,57,59,0.15)", display: "flex", justifyContent: "space-around", alignItems: "center", paddingTop: 8, paddingBottom: 24 }}>
         {[
-          { icon: "grid_view",    label: "Feed",    href: "/" },
-          { icon: "video_library",label: "Library", href: "/" },
-          { icon: "forum",        label: "Tutor",   href: "/rag" },
-          { icon: "add_circle",   label: "Upload",  href: "/studio", fill: true, accent: true },
-          { icon: "person",       label: "Profile", href: "/profile" },
+          { icon: "grid_view",     label: "Feed",    href: "/" },
+          { icon: "forum",         label: "Tutor",   href: "/rag" },
+          { icon: "fitness_center",label: "Plan",    href: "/training-plan" },
+          { icon: "add_circle",    label: "Upload",  href: "/studio", fill: true, accent: true },
+          { icon: "person",        label: "Profile", href: "/profile" },
         ].map(item => {
           const isUpload = item.accent;
           return (

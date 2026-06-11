@@ -20,6 +20,9 @@ langchain-groq==0.3.8
 
 # Vector Database & Embeddings
 chromadb==1.5.8
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+torchvision==0.26.0+cpu
 sentence-transformers==5.4.1
 
 # Document Processing
@@ -28,6 +31,9 @@ pypdf==6.4.2
 # HTTP Client
 httpx==0.28.1
 python-dotenv==1.2.2
+
+# R2 / S3-compatible object storage (worker)
+boto3==1.35.99
 
 # Video ingestion
 yt-dlp==2026.3.17

@@ -86,6 +86,10 @@ class TestIntentClassifier:
         # No keyword match but enough words → technique_question
         assert _classify_intent("tell me about worm guard setup please") == "technique_question"
 
+    def test_weather_is_out_of_scope(self):
+        from services.agent_graph_service import _classify_intent
+        assert _classify_intent("What is the weather like today?") == "out_of_scope"
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Query normalisation
@@ -158,6 +162,31 @@ class TestGuardedFallback:
             state = svc._node_guarded_fallback(state, "insufficient_query")
             assert state.confidence == 0.0
             assert "insufficient_query" in state.warnings
+
+    def test_out_of_scope_fallback(self):
+        from services.agent_graph_service import AgentGraphService, GraphState
+        with tempfile.TemporaryDirectory() as tmp:
+            svc = _make_service(tmp)
+            state = GraphState(query="What is the weather like today?")
+            state = svc._node_guarded_fallback(state, "out_of_scope")
+            assert state.confidence == 0.0
+            assert "out_of_scope" in state.warnings
+            assert "Brazilian Jiu-Jitsu" in state.answer
+
+    def test_citation_guard_lowers_confidence_when_answer_has_no_fragment(self):
+        from langchain_core.documents import Document
+        from services.agent_graph_service import AgentGraphService, GraphState
+
+        svc = AgentGraphService.__new__(AgentGraphService)
+        state = GraphState(
+            query="cómo hago un triángulo",
+            docs=[Document(page_content="Triangle choke", metadata={})],
+            answer="Haz un ángulo y cierra las piernas.",
+            confidence=0.9,
+        )
+        result = svc._node_citation_guard(state)
+        assert "missing_citation" in result.warnings
+        assert result.confidence == 0.5
 
 
 # ─────────────────────────────────────────────────────────────────────────────

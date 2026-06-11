@@ -1,0 +1,560 @@
+{
+  "batch_id": "canon-tree-batch-002",
+  "summary": {
+    "imported": 50,
+    "skipped": 0,
+    "failed": 0
+  },
+  "results": [
+    {
+      "row": 1,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 142,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=K2TBRyqT9Ps",
+        "treeId": "pass_double_under",
+        "title": "HOW TO Double Under Pass (Plus BONUS Armlock)"
+      }
+    },
+    {
+      "row": 2,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 143,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=jTtgkXjGUwE",
+        "treeId": "pass_headquarters",
+        "title": "Lucas Lepri's Guard Passing System is a thing of Beauty - BJ"
+      }
+    },
+    {
+      "row": 3,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 144,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=FlFf_b0sHvE",
+        "treeId": "pass_knee_cut",
+        "title": "BJJ Guard Pass Idea #2 - Buzzsaw Knee Cut Pass - demonstrate"
+      }
+    },
+    {
+      "row": 4,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 145,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=4xplJQ-FFvI",
+        "treeId": "pass_leg_drag",
+        "title": "BJJ Guard Pass Idea #7 - Leg Drag to Back Take Pass - demons"
+      }
+    },
+    {
+      "row": 5,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 146,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=aRpubM-K7Gc",
+        "treeId": "pass_north_south",
+        "title": "Toreando North South by Jay Rodriguez"
+      }
+    },
+    {
+      "row": 6,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 147,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=4hAY12ghrGk",
+        "treeId": "pass_over_under",
+        "title": "How to Pass With Over Under by Bernardo Faria"
+      }
+    },
+    {
+      "row": 7,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 148,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=_l_u3jIJaY4",
+        "treeId": "pass_stack",
+        "title": "Stack Pass to Back Control"
+      }
+    },
+    {
+      "row": 8,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 149,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=XrTTVy4-s0k",
+        "treeId": "pass_basic_standing_closed_guard_escape",
+        "title": "If You Struggle Breaking Closed Guard as White Belt, Then Wa"
+      }
+    },
+    {
+      "row": 9,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 150,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=pAy0X9gn6Rw",
+        "treeId": "pass_toreando",
+        "title": "TOREANDO / BULLFIGHTER PASS SERIES: Basic Hip & Knee Twist w"
+      }
+    },
+    {
+      "row": 10,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 151,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=zJkr3PfYDMI",
+        "treeId": "pass_x_pass",
+        "title": "X Pass To Knee Slice by Aidan Sericolo"
+      }
+    },
+    {
+      "row": 11,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 152,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=3Jd2llamfl8",
+        "treeId": "escape_basic_back_escape",
+        "title": "Explain back control escape like I'm 5 years old"
+      }
+    },
+    {
+      "row": 12,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 153,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=cuXq-k__9lQ",
+        "treeId": "escape_basic_side_control",
+        "title": "How To Do The Perfect BJJ Side Control Escape by John Danahe"
+      }
+    },
+    {
+      "row": 13,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 154,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=SjVcQ6SaiKA",
+        "treeId": "escape_mount_elbow_knee",
+        "title": "3rd stripe - Elbow Knee escape from Mount"
+      }
+    },
+    {
+      "row": 14,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 155,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=6ZKFobk8vOQ",
+        "treeId": "escape_ghost_escape",
+        "title": "The Ghost ESCAPE is UNSTOPPABLE!!!"
+      }
+    },
+    {
+      "row": 15,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 156,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=TgbtWmzrT_E",
+        "treeId": "escape_kipping_mount_escape",
+        "title": "BJJ \"kipping\" mount escape"
+      }
+    },
+    {
+      "row": 16,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 157,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=tj4ss9_M2EQ",
+        "treeId": "escape_mount_trap_and_roll",
+        "title": "Upa Escape"
+      }
+    },
+    {
+      "row": 17,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 158,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=3Yg6J_ShaQY",
+        "treeId": "escape_turtle_recover_guard",
+        "title": "101 Retention - Rolling to Guard, Turtle A/B Escapes"
+      }
+    },
+    {
+      "row": 18,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 159,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=D9eBGVemI7A",
+        "treeId": "submission_americana",
+        "title": "Americana Trap by Thomas Lisboa"
+      }
+    },
+    {
+      "row": 19,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 160,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=oUib2H2bOMQ",
+        "treeId": "submission_anaconda",
+        "title": "Super-Fast BJJ Technique: Basic Anaconda Choke"
+      }
+    },
+    {
+      "row": 20,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 161,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=XMN6eFY0u-g",
+        "treeId": "submission_arm_triangle",
+        "title": "How To Do The PERFECT Arm Triangle... It's All In The Bite |"
+      }
+    },
+    {
+      "row": 21,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 162,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=wockILvofu8",
+        "treeId": "submission_armbar",
+        "title": "S Mount Short Arm Bar! - BJJ No Gi Techniques"
+      }
+    },
+    {
+      "row": 22,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 163,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=S5cCruCLnDw",
+        "treeId": "submission_baseball_bat_choke",
+        "title": "Baseball Bat Choke from Half Guard"
+      }
+    },
+    {
+      "row": 23,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 164,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=dr5vyEj4K-Q",
+        "treeId": "submission_bow_and_arrow",
+        "title": "BOW & ARROW BJJ Collar Choke From The Back | Brazilian Jiu J"
+      }
+    },
+    {
+      "row": 24,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 165,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=-CVON2EReRc",
+        "treeId": "submission_calf_slicer",
+        "title": "Kaizen Tampa || Wrestling technique - Calf Slicer"
+      }
+    },
+    {
+      "row": 25,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 166,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=Sb-atqD_TqQ",
+        "treeId": "submission_clock_choke",
+        "title": "Short Choke from Back Position (Jiu Jitsu)"
+      }
+    },
+    {
+      "row": 26,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 167,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=pQ43Oy5k9yQ",
+        "treeId": "submission_closed_guard_armbar",
+        "title": "BJJ Moves: Arm Bar From Guard by John Danaher"
+      }
+    },
+    {
+      "row": 27,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 168,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=pIfEymMlxos",
+        "treeId": "submission_closed_guard_guillotine",
+        "title": "Difference between the arm in and arm out guillotine!"
+      }
+    },
+    {
+      "row": 28,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 169,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=cHDEKkTfTE0",
+        "treeId": "submission_closed_guard_triangle",
+        "title": "BJJ Quick and Easy Triangle from closed Guard Tutorial"
+      }
+    },
+    {
+      "row": 29,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 104,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+        "treeId": "submission_cross_collar_choke",
+        "title": "A Better Way to Do the Cross Collar Choke-  Greg Melita"
+      }
+    },
+    {
+      "row": 30,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 170,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=6d6Wkgh9imU",
+        "treeId": "submission_darce",
+        "title": "Difference Between The ANACONDA CHOKE and D’ARCE CHOKE in Ji"
+      }
+    },
+    {
+      "row": 31,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 171,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=UkvCs430fXg",
+        "treeId": "submission_ezekiel_gi",
+        "title": "Season Three - Episode Four - Ezekiel Choke"
+      }
+    },
+    {
+      "row": 32,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 172,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=_J_isfR1y9E",
+        "treeId": "submission_inside_heel_hook",
+        "title": "Inside Heel Hook Tip - 1 Minute Jiu Jitsu Hack - bmac"
+      }
+    },
+    {
+      "row": 33,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 173,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+        "treeId": "submission_kimura",
+        "title": "How to Do a Kimura from Side Control | MMA Submissions"
+      }
+    },
+    {
+      "row": 34,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 174,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=12rNXPlqVXo",
+        "treeId": "submission_kneebar",
+        "title": "BJJ No-Gi Kneebar Technique 🥋 | Jiu Jitsu Matrix Tutorial 🏆"
+      }
+    },
+    {
+      "row": 35,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 175,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=YI9o3-UIAOo",
+        "treeId": "submission_loop_choke",
+        "title": "The Easiest Way to Submit Strong Stalling Opponents"
+      }
+    },
+    {
+      "row": 36,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 176,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=tc-XXMg7v48",
+        "treeId": "submission_mount_arm_triangle",
+        "title": "TMG Clips #128 - The Mounted Arm Triangle"
+      }
+    },
+    {
+      "row": 37,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 177,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=73ukcOj5s74",
+        "treeId": "submission_no_gi_ezekiel",
+        "title": "SUPER SNEAKY & EASY EZEKIEL CHOKE"
+      }
+    },
+    {
+      "row": 38,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 178,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=HuwV3-g2knA",
+        "treeId": "submission_north_south_choke",
+        "title": "North/South Strangle - Finishing With 2 Hands by John Danahe"
+      }
+    },
+    {
+      "row": 39,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 179,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=JMMj8pp375g",
+        "treeId": "submission_omoplata",
+        "title": "\"Every Triangle Choke Is Also An Omoplata\" (Triangles with S"
+      }
+    },
+    {
+      "row": 40,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 180,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=ganIovdvZtE",
+        "treeId": "submission_outside_heel_hook",
+        "title": "Outside Heel Hook Finishing details"
+      }
+    },
+    {
+      "row": 41,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 181,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=XC1mRBs5EM8",
+        "treeId": "submission_paper_cutter_choke",
+        "title": "Paper Cutter Choke | Jiu Jitsu Technique | Mohler MMA"
+      }
+    },
+    {
+      "row": 42,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 182,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=5ZAqUQpsus8",
+        "treeId": "submission_straight_ankle_lock",
+        "title": "Straight Ankle Lock for White Belts (Powerful Details for Mo"
+      }
+    },
+    {
+      "row": 43,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 183,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=nsPDIO1oswQ",
+        "treeId": "submission_toe_hold",
+        "title": "Leg System | Basic Toe Hold Finishing Mechanics"
+      }
+    },
+    {
+      "row": 44,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 184,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=DOjT8k4HhQU",
+        "treeId": "submission_triangle",
+        "title": "Free Instructional: Nicky Ryan's Triangles for Short Guys | "
+      }
+    },
+    {
+      "row": 45,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 185,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=0WIUYjHky_Q",
+        "treeId": "sweep_butterfly",
+        "title": "3 Butterfly Guard Concepts That’ll Make Your Sweeps More Tec"
+      }
+    },
+    {
+      "row": 46,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 186,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=K7U2uBUfq-c",
+        "treeId": "sweep_dogfight_knee_tap",
+        "title": "Half Guard - Primary Attack - Kneeshield to Underhook to Dog"
+      }
+    },
+    {
+      "row": 47,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 187,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=28M-0l70nP8",
+        "treeId": "sweep_flower_pendulum",
+        "title": "Failed Armbar to Pendulum Sweep (Super Basic Combination for"
+      }
+    },
+    {
+      "row": 48,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 188,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=dU-7jW-blOU",
+        "treeId": "sweep_hip_bump",
+        "title": "TRUEJitsu - Hip bump sweep ➡️ Kimura ➡️ Triangle transitions"
+      }
+    },
+    {
+      "row": 49,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 189,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=Ck9f8uI8LlA",
+        "treeId": "sweep_k_guard",
+        "title": "What to Do When Your Opponent STANDS IN CLOSED GUARD - K Gua"
+      }
+    },
+    {
+      "row": 50,
+      "publication": {
+        "datasetBatchId": "canon-tree-batch-002",
+        "id": 190,
+        "status": "UPLOADED",
+        "videoUrl": "https://www.youtube.com/watch?v=fjDBmFzfhgI",
+        "treeId": "sweep_old_school",
+        "title": "DOG FIGHT BASICS (Plan B & Oldschool Sweep)"
+      }
+    }
+  ]
+}

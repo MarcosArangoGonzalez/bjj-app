@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper,titlepage,oneside]{report}
+
+\def\lingua{esp}
+\def\nome{Marcos Arango González}
+\def\nomedirectorA{Manuel Álvarez Díaz}
+\def\titulo{Diseño e implementación de una plataforma inteligente de análisis y aprendizaje para Brazilian Jiu-Jitsu}
+\def\mencion{ENXEÑARÍA DO SOFTWARE}
+\def\renomearcadros{si}
+\def\memoriaresumida{si}
+
+\usepackage{estilo}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\begin{document}
+
+\include{portada/portada_tfg}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+\bstctlcite{IEEEexample:BSTcontrol}
+\tableofcontents
+\clearpage
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{contido/10-introducion}
+\include{contido/20-arte}
+\include{contido/25-viabilidade}
+
+\bibliographystyle{IEEEtranN}
+\bibliography{\bibconfig,bibliografia/bibliografia}
+\clearpage
+
+\end{document}

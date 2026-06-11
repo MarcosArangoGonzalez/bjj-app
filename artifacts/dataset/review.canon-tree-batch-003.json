@@ -1,0 +1,1033 @@
+{
+  "batch_id": "canon-tree-batch-003",
+  "targets_file": "artifacts/dataset/bjj_tree_targets.generated.json",
+  "candidates_file": "artifacts/dataset/discovery.tree-001.raw.json",
+  "max_duration_seconds": 240,
+  "summary": {
+    "target_total_declared": 22,
+    "target_total_actual": 22,
+    "total_rows": 22,
+    "candidate_ok": 22,
+    "needs_review": 0,
+    "existing_publications_checked": null,
+    "duplicate_hits": 0,
+    "tree_nodes_loaded": 276,
+    "tree_resolved": 22,
+    "tree_unresolved": 0,
+    "targets_missing_candidates": 0
+  },
+  "coverage_missing": [],
+  "videos": [
+    {
+      "row": 1,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=nxdE2JUOlSY",
+      "canonical_url": "https://www.youtube.com/watch?v=nxdE2JUOlSY",
+      "youtube_id": "nxdE2JUOlSY",
+      "webpage_url": "https://www.youtube.com/watch?v=nxdE2JUOlSY",
+      "title": "Short and Sweet Closed Guard Scissor Sweep Lesson",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_scissor",
+      "category": "sweep",
+      "tree_id": "sweep_scissor",
+      "tree_name": "Scissor Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "closed_guard_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_scissor"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Scissor Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_scissor"
+      ],
+      "primary_position": "closed_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Scissor Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 2,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=gzDOmnLaPrg",
+      "canonical_url": "https://www.youtube.com/watch?v=gzDOmnLaPrg",
+      "youtube_id": "gzDOmnLaPrg",
+      "webpage_url": "https://www.youtube.com/watch?v=gzDOmnLaPrg",
+      "title": "Opponent Standing Sweep - Sickle Sweep (Cosens Martial Arts)",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_sickle",
+      "category": "sweep",
+      "tree_id": "sweep_sickle",
+      "tree_name": "Sickle Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "open_guard_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_sickle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Sickle Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_sickle"
+      ],
+      "primary_position": "open_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Sickle Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 3,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=aoyScppYR1E",
+      "canonical_url": "https://www.youtube.com/watch?v=aoyScppYR1E",
+      "youtube_id": "aoyScppYR1E",
+      "webpage_url": "https://www.youtube.com/watch?v=aoyScppYR1E",
+      "title": "Single leg X transition to X guard sweep",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_single_leg_x",
+      "category": "sweep",
+      "tree_id": "sweep_single_leg_x",
+      "tree_name": "Single-Leg X Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "leg_entanglement_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_single_leg_x"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Single-Leg X Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_single_leg_x"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Single-Leg X Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 4,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=t5Dta_ffw2c",
+      "canonical_url": "https://www.youtube.com/watch?v=t5Dta_ffw2c",
+      "youtube_id": "t5Dta_ffw2c",
+      "webpage_url": "https://www.youtube.com/watch?v=t5Dta_ffw2c",
+      "title": "Tripod Sweep | BJJ Technique",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_tripod",
+      "category": "sweep",
+      "tree_id": "sweep_tripod",
+      "tree_name": "Tripod Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "open_guard_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_tripod"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Tripod Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_tripod"
+      ],
+      "primary_position": "open_guard_sweep",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Tripod Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 5,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=rgg7K3_i9T0",
+      "canonical_url": "https://www.youtube.com/watch?v=rgg7K3_i9T0",
+      "youtube_id": "rgg7K3_i9T0",
+      "webpage_url": "https://www.youtube.com/watch?v=rgg7K3_i9T0",
+      "title": "How to Technical Stand-up Sweep - From Butterfly Guard to X-Guard",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_x_guard",
+      "category": "sweep",
+      "tree_id": "sweep_x_guard",
+      "tree_name": "X-Guard Technical Stand-Up Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "leg_entanglement_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_x_guard"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "X-Guard Technical Stand-Up Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_x_guard"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: X-Guard Technical Stand-Up Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 6,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=194gqX41S0Q",
+      "canonical_url": "https://www.youtube.com/watch?v=194gqX41S0Q",
+      "youtube_id": "194gqX41S0Q",
+      "webpage_url": "https://www.youtube.com/watch?v=194gqX41S0Q",
+      "title": "David Taylor Technique: Outside Step Outside Reach Ankle Pick",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_ankle_pick",
+      "category": "takedown",
+      "tree_id": "takedown_ankle_pick",
+      "tree_name": "Ankle Pick",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_ankle_pick"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Ankle Pick"
+      ],
+      "tree_candidates_tried": [
+        "takedown_ankle_pick"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Ankle Pick BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 7,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=VQYSuO61VsA",
+      "canonical_url": "https://www.youtube.com/watch?v=VQYSuO61VsA",
+      "youtube_id": "VQYSuO61VsA",
+      "webpage_url": "https://www.youtube.com/watch?v=VQYSuO61VsA",
+      "title": "Arm Drag to Single Leg Snag - Cary Kolat Wrestling Moves",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_arm_drag_to_single_leg",
+      "category": "takedown",
+      "tree_id": "takedown_arm_drag_to_single_leg",
+      "tree_name": "Arm Drag to Single Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_arm_drag_to_single_leg"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Arm Drag to Single Leg"
+      ],
+      "tree_candidates_tried": [
+        "takedown_arm_drag_to_single_leg"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Arm Drag to Single Leg BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 8,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=Us3OqvjOgw4",
+      "canonical_url": "https://www.youtube.com/watch?v=Us3OqvjOgw4",
+      "youtube_id": "Us3OqvjOgw4",
+      "webpage_url": "https://www.youtube.com/watch?v=Us3OqvjOgw4",
+      "title": "THE KING OF ALL TAKEDOWNS: THE BODY LOCK TAKEDOWN FOR ALL GRAPPLING SYSTEMS.",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_body_lock",
+      "category": "takedown",
+      "tree_id": "takedown_body_lock",
+      "tree_name": "Body Lock Takedown",
+      "tree_type": "takedown",
+      "tree_subtype": "clinch",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_body_lock"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Body Lock Takedown"
+      ],
+      "tree_candidates_tried": [
+        "takedown_body_lock"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Body Lock Takedown BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 9,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "canonical_url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "youtube_id": "aMsjNgnx_Mc",
+      "webpage_url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "title": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown - 2021 IBJJF World Championship",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_collardrag",
+      "category": "takedown",
+      "tree_id": "takedown_collardrag",
+      "tree_name": "Collar Drag",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_entry",
+      "tree_app": "gi_only",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_collardrag"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Collar Drag"
+      ],
+      "tree_candidates_tried": [
+        "takedown_collardrag"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Collar Drag BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 10,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=dhZgpDHCARw",
+      "canonical_url": "https://www.youtube.com/watch?v=dhZgpDHCARw",
+      "youtube_id": "dhZgpDHCARw",
+      "webpage_url": "https://www.youtube.com/watch?v=dhZgpDHCARw",
+      "title": "Double Leg Takedown Technique - MMA Manchester",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_double_leg",
+      "category": "takedown",
+      "tree_id": "takedown_double_leg",
+      "tree_name": "Double Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_double_leg"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Double Leg"
+      ],
+      "tree_candidates_tried": [
+        "takedown_double_leg"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Double Leg BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 11,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=nl0ptH3Q5TQ",
+      "canonical_url": "https://www.youtube.com/watch?v=nl0ptH3Q5TQ",
+      "youtube_id": "nl0ptH3Q5TQ",
+      "webpage_url": "https://www.youtube.com/watch?v=nl0ptH3Q5TQ",
+      "title": "Technique Breakdown: Ali Aliev Harai Goshi",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_harai_goshi",
+      "category": "takedown",
+      "tree_id": "takedown_harai_goshi",
+      "tree_name": "Harai Goshi",
+      "tree_type": "takedown",
+      "tree_subtype": "judo_throw",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_harai_goshi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Harai Goshi"
+      ],
+      "tree_candidates_tried": [
+        "takedown_harai_goshi"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Harai Goshi BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 12,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=UDsUynhPvZQ",
+      "canonical_url": "https://www.youtube.com/watch?v=UDsUynhPvZQ",
+      "youtube_id": "UDsUynhPvZQ",
+      "webpage_url": "https://www.youtube.com/watch?v=UDsUynhPvZQ",
+      "title": "Henry Cejudo Teaches Demetrious Johnson \"The Inside Trip\": Technique Of The Week",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_inside_trip",
+      "category": "takedown",
+      "tree_id": "takedown_inside_trip",
+      "tree_name": "Inside Trip",
+      "tree_type": "takedown",
+      "tree_subtype": "trip",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_inside_trip"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Inside Trip"
+      ],
+      "tree_candidates_tried": [
+        "takedown_inside_trip"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Inside Trip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 13,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=YTwpxcWcq0U",
+      "canonical_url": "https://www.youtube.com/watch?v=YTwpxcWcq0U",
+      "youtube_id": "YTwpxcWcq0U",
+      "webpage_url": "https://www.youtube.com/watch?v=YTwpxcWcq0U",
+      "title": "How to Takedown in MMA Using the Knee Pick with Jamie Crowder",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_knee_pick",
+      "category": "takedown",
+      "tree_id": "takedown_knee_pick",
+      "tree_name": "Knee Pick",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_knee_pick"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Knee Pick"
+      ],
+      "tree_candidates_tried": [
+        "takedown_knee_pick"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Knee Pick BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 14,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=HiHGWG9wJbU",
+      "canonical_url": "https://www.youtube.com/watch?v=HiHGWG9wJbU",
+      "youtube_id": "HiHGWG9wJbU",
+      "webpage_url": "https://www.youtube.com/watch?v=HiHGWG9wJbU",
+      "title": "Inside & Outside Leg Trip Takedowns - Brazilian Jiu-Jitsu - Lesson 11",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_outside_trip",
+      "category": "takedown",
+      "tree_id": "takedown_outside_trip",
+      "tree_name": "Outside Trip",
+      "tree_type": "takedown",
+      "tree_subtype": "trip",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_outside_trip"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Outside Trip"
+      ],
+      "tree_candidates_tried": [
+        "takedown_outside_trip"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Outside Trip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 15,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=livVKE7i19Y",
+      "canonical_url": "https://www.youtube.com/watch?v=livVKE7i19Y",
+      "youtube_id": "livVKE7i19Y",
+      "webpage_url": "https://www.youtube.com/watch?v=livVKE7i19Y",
+      "title": "Renzo Gracie Northern Valley - Single Leg Takedown",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_single_leg",
+      "category": "takedown",
+      "tree_id": "takedown_single_leg",
+      "tree_name": "Single Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_single_leg"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Single Leg"
+      ],
+      "tree_candidates_tried": [
+        "takedown_single_leg"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Single Leg BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 16,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=40C3CFPxoEQ",
+      "canonical_url": "https://www.youtube.com/watch?v=40C3CFPxoEQ",
+      "youtube_id": "40C3CFPxoEQ",
+      "webpage_url": "https://www.youtube.com/watch?v=40C3CFPxoEQ",
+      "title": "Front Headlock Snap Down | Austin Martial Arts",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_snap_down",
+      "category": "takedown",
+      "tree_id": "takedown_snap_down",
+      "tree_name": "Snap Down",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_snap_down"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Snap Down"
+      ],
+      "tree_candidates_tried": [
+        "takedown_snap_down"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Snap Down BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 17,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=_oz_t6B0Ctw",
+      "canonical_url": "https://www.youtube.com/watch?v=_oz_t6B0Ctw",
+      "youtube_id": "_oz_t6B0Ctw",
+      "webpage_url": "https://www.youtube.com/watch?v=_oz_t6B0Ctw",
+      "title": "Uchi Mata Instructional: Trailer",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_uchi_mata",
+      "category": "takedown",
+      "tree_id": "takedown_uchi_mata",
+      "tree_name": "Uchi Mata",
+      "tree_type": "takedown",
+      "tree_subtype": "judo_throw",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_uchi_mata"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Uchi Mata"
+      ],
+      "tree_candidates_tried": [
+        "takedown_uchi_mata"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Uchi Mata BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 18,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=nwHGAwRtKRI",
+      "canonical_url": "https://www.youtube.com/watch?v=nwHGAwRtKRI",
+      "youtube_id": "nwHGAwRtKRI",
+      "webpage_url": "https://www.youtube.com/watch?v=nwHGAwRtKRI",
+      "title": "Craig Jones Fixes his ADCC False Reap Mistake | B-Team Technique",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "transition_false_reap_to_saddle",
+      "category": "transition",
+      "tree_id": "transition_false_reap_to_saddle",
+      "tree_name": "False Reap to Saddle",
+      "tree_type": "transition",
+      "tree_subtype": "modern_leg_entry",
+      "tree_app": "common",
+      "tree_top_branch": "Modern Systems",
+      "tree_parent_id": "category_transitions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_transitions",
+        "transition_false_reap_to_saddle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "False Reap to Saddle"
+      ],
+      "tree_candidates_tried": [
+        "transition_false_reap_to_saddle"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: False Reap to Saddle BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 19,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=1DiA3n7-zfs",
+      "canonical_url": "https://www.youtube.com/watch?v=1DiA3n7-zfs",
+      "youtube_id": "1DiA3n7-zfs",
+      "webpage_url": "https://www.youtube.com/watch?v=1DiA3n7-zfs",
+      "title": "K Guard to Backside 50/50 Heel Hook",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "transition_k_guard_to_backside_50_50",
+      "category": "transition",
+      "tree_id": "transition_k_guard_to_backside_50_50",
+      "tree_name": "K-Guard to Backside 50/50",
+      "tree_type": "transition",
+      "tree_subtype": "modern_leg_entry",
+      "tree_app": "common",
+      "tree_top_branch": "Modern Systems",
+      "tree_parent_id": "category_transitions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_transitions",
+        "transition_k_guard_to_backside_50_50"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "K-Guard to Backside 50/50"
+      ],
+      "tree_candidates_tried": [
+        "transition_k_guard_to_backside_50_50"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: K-Guard to Backside 50/50 BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 20,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=cnPGpacC0Xc",
+      "canonical_url": "https://www.youtube.com/watch?v=cnPGpacC0Xc",
+      "youtube_id": "cnPGpacC0Xc",
+      "webpage_url": "https://www.youtube.com/watch?v=cnPGpacC0Xc",
+      "title": "K  Guard to Taking the Back | 6",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "transition_k_guard_to_matrix",
+      "category": "transition",
+      "tree_id": "transition_k_guard_to_matrix",
+      "tree_name": "K-Guard to Matrix",
+      "tree_type": "transition",
+      "tree_subtype": "modern_backtake_entry",
+      "tree_app": "common",
+      "tree_top_branch": "Modern Systems",
+      "tree_parent_id": "category_transitions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_transitions",
+        "transition_k_guard_to_matrix"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "K-Guard to Matrix"
+      ],
+      "tree_candidates_tried": [
+        "transition_k_guard_to_matrix"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: K-Guard to Matrix BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 21,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=1fGNEy3HIrA",
+      "canonical_url": "https://www.youtube.com/watch?v=1fGNEy3HIrA",
+      "youtube_id": "1fGNEy3HIrA",
+      "webpage_url": "https://www.youtube.com/watch?v=1fGNEy3HIrA",
+      "title": "Tips and Tricks for Controls and Submissions from Back Mount | Jiu-Jitsu Techniques",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "transition_mount_to_back",
+      "category": "transition",
+      "tree_id": "transition_mount_to_back",
+      "tree_name": "Mount to Back",
+      "tree_type": "transition",
+      "tree_subtype": "positional",
+      "tree_app": "common",
+      "tree_top_branch": "Transitions",
+      "tree_parent_id": "category_transitions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_transitions",
+        "transition_mount_to_back"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "Mount to Back"
+      ],
+      "tree_candidates_tried": [
+        "transition_mount_to_back"
+      ],
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Mount to Back BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 22,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+      "canonical_url": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+      "youtube_id": "QT0TqceznpQ",
+      "webpage_url": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+      "title": "How to Do a Kimura from Side Control | MMA Submissions",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "transition_side_control_to_mount",
+      "category": "transition",
+      "tree_id": "transition_side_control_to_mount",
+      "tree_name": "Side Control to Mount",
+      "tree_type": "transition",
+      "tree_subtype": "positional",
+      "tree_app": "common",
+      "tree_top_branch": "Transitions",
+      "tree_parent_id": "category_transitions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_transitions",
+        "transition_side_control_to_mount"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "Side Control to Mount"
+      ],
+      "tree_candidates_tried": [
+        "transition_side_control_to_mount"
+      ],
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Side Control to Mount BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    }
+  ]
+}

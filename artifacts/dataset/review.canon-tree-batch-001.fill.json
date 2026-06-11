@@ -1,0 +1,54 @@
+{
+  "batch_id": "canon-tree-batch-001",
+  "summary": {
+    "target_total_declared": 1,
+    "target_total_actual": 1,
+    "total_rows": 1,
+    "candidate_ok": 1,
+    "needs_review": 0
+  },
+  "videos": [
+    {
+      "row": 1,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=e_c7G5T_ZR8",
+      "canonical_url": "https://www.youtube.com/watch?v=e_c7G5T_ZR8",
+      "youtube_id": "e_c7G5T_ZR8",
+      "webpage_url": "https://www.youtube.com/watch?v=e_c7G5T_ZR8",
+      "title": "BJJ Techniques: Arm Drag to Back Take by Gordon Ryan",
+      "duration_seconds": 318,
+      "uploader": "BJJ Fanatics",
+      "thumbnail": "https://i.ytimg.com/vi_webp/e_c7G5T_ZR8/maxresdefault.webp",
+      "extractor": "Youtube",
+      "technique": "back_take_arm_drag_to_back",
+      "category": "back_take",
+      "tree_id": "back_take_arm_drag_to_back",
+      "tree_name": "Back Take Arm Drag To Back",
+      "tree_type": "back_take",
+      "tree_subtype": "",
+      "tree_app": "",
+      "tree_top_branch": "",
+      "tree_parent_id": null,
+      "tree_path_ids": [
+        "back_take_arm_drag_to_back"
+      ],
+      "tree_path_names": [
+        "Back Take Arm Drag To Back"
+      ],
+      "tree_candidates_tried": [
+        "back_take_arm_drag_to_back"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "extra fill query: back take arm drag to back BJJ technique tutorial",
+      "duplicate_matches": [],
+      "approved": false
+    }
+  ]
+}

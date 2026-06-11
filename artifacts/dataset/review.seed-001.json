@@ -1,0 +1,1033 @@
+{
+  "batch_id": null,
+  "targets_file": "ai-service/config/dataset/bjj_technique_targets.json",
+  "candidates_file": "ai-service/config/dataset/bjj_technique_targets.json",
+  "max_duration_seconds": 180,
+  "summary": {
+    "target_total_declared": 22,
+    "target_total_actual": 22,
+    "total_rows": 22,
+    "candidate_ok": 22,
+    "needs_review": 0,
+    "existing_publications_checked": 7,
+    "duplicate_hits": 0,
+    "tree_nodes_loaded": 276,
+    "tree_resolved": 22,
+    "tree_unresolved": 0,
+    "targets_missing_candidates": 0
+  },
+  "coverage_missing": [],
+  "videos": [
+    {
+      "row": 1,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/aJM4zP0splc",
+      "canonical_url": "https://www.youtube.com/watch?v=aJM4zP0splc",
+      "youtube_id": "aJM4zP0splc",
+      "webpage_url": "https://www.youtube.com/shorts/aJM4zP0splc",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "kipping_mount_escape",
+      "category": "escape",
+      "tree_id": "escape_kipping_mount_escape",
+      "tree_name": "Kipping Mount Escape",
+      "tree_type": "escape",
+      "tree_subtype": "mount_escape",
+      "tree_app": "common",
+      "tree_top_branch": "Positional Escapes",
+      "tree_parent_id": "category_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_escapes",
+        "escape_kipping_mount_escape"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Kipping Mount Escape"
+      ],
+      "tree_candidates_tried": [
+        "escape_kipping_mount_escape"
+      ],
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 2,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/FhJnsXe4WXo",
+      "canonical_url": "https://www.youtube.com/watch?v=FhJnsXe4WXo",
+      "youtube_id": "FhJnsXe4WXo",
+      "webpage_url": "https://www.youtube.com/shorts/FhJnsXe4WXo",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "basic_side_control_escape",
+      "category": "escape",
+      "tree_id": "escape_basic_side_control",
+      "tree_name": "Basic Side Control Escape",
+      "tree_type": "escape",
+      "tree_subtype": "side_control_escape",
+      "tree_app": "common",
+      "tree_top_branch": "Positional Escapes",
+      "tree_parent_id": "category_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_escapes",
+        "escape_basic_side_control"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Basic Side Control Escape"
+      ],
+      "tree_candidates_tried": [
+        "escape_basic_side_control"
+      ],
+      "primary_position": "side_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 3,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/tu3F0O5WL64",
+      "canonical_url": "https://www.youtube.com/watch?v=tu3F0O5WL64",
+      "youtube_id": "tu3F0O5WL64",
+      "webpage_url": "https://www.youtube.com/shorts/tu3F0O5WL64",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "basic_back_escape",
+      "category": "escape",
+      "tree_id": "escape_basic_back_escape",
+      "tree_name": "Basic Back Escape",
+      "tree_type": "escape",
+      "tree_subtype": "back_escape",
+      "tree_app": "common",
+      "tree_top_branch": "Positional Escapes",
+      "tree_parent_id": "category_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_escapes",
+        "escape_basic_back_escape"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Basic Back Escape"
+      ],
+      "tree_candidates_tried": [
+        "escape_basic_back_escape"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 4,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/xYW7CCmA3ow",
+      "canonical_url": "https://www.youtube.com/watch?v=xYW7CCmA3ow",
+      "youtube_id": "xYW7CCmA3ow",
+      "webpage_url": "https://www.youtube.com/shorts/xYW7CCmA3ow",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "basic_standing_closed_guard_escape",
+      "category": "guard_pass",
+      "tree_id": "pass_basic_standing_closed_guard_escape",
+      "tree_name": "Standing Closed Guard Break / Escape",
+      "tree_type": "pass",
+      "tree_subtype": "guard_opening",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_basic_standing_closed_guard_escape"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Standing Closed Guard Break / Escape"
+      ],
+      "tree_candidates_tried": [
+        "pass_basic_standing_closed_guard_escape"
+      ],
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 5,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/jErTGfjZB2w",
+      "canonical_url": "https://www.youtube.com/watch?v=jErTGfjZB2w",
+      "youtube_id": "jErTGfjZB2w",
+      "webpage_url": "https://www.youtube.com/shorts/jErTGfjZB2w",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "knee_cut_pass",
+      "category": "guard_pass",
+      "tree_id": "pass_knee_cut",
+      "tree_name": "Knee Cut / Knee Slice Pass",
+      "tree_type": "pass",
+      "tree_subtype": "standing_pass",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_knee_cut"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Knee Cut / Knee Slice Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_knee_cut"
+      ],
+      "primary_position": "half_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 6,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/NYwHoal4_64",
+      "canonical_url": "https://www.youtube.com/watch?v=NYwHoal4_64",
+      "youtube_id": "NYwHoal4_64",
+      "webpage_url": "https://www.youtube.com/shorts/NYwHoal4_64",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "toreando_pass",
+      "category": "guard_pass",
+      "tree_id": "pass_toreando",
+      "tree_name": "Toreando / Bullfighter Pass",
+      "tree_type": "pass",
+      "tree_subtype": "standing_pass",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_toreando"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Toreando / Bullfighter Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_toreando"
+      ],
+      "primary_position": "open_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 7,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/mOFF9cIVcRw",
+      "canonical_url": "https://www.youtube.com/watch?v=mOFF9cIVcRw",
+      "youtube_id": "mOFF9cIVcRw",
+      "webpage_url": "https://www.youtube.com/shorts/mOFF9cIVcRw",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "over_under_pass",
+      "category": "guard_pass",
+      "tree_id": "pass_over_under",
+      "tree_name": "Over-Under Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_over_under"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Over-Under Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_over_under"
+      ],
+      "primary_position": "half_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 8,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/-ERwUrnJ63k",
+      "canonical_url": "https://www.youtube.com/watch?v=-ERwUrnJ63k",
+      "youtube_id": "-ERwUrnJ63k",
+      "webpage_url": "https://www.youtube.com/shorts/-ERwUrnJ63k",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "double_under_pass",
+      "category": "guard_pass",
+      "tree_id": "pass_double_under",
+      "tree_name": "Double-Under Stack Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_double_under"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Double-Under Stack Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_double_under"
+      ],
+      "primary_position": "open_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 9,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/Y_xtg1rteyY",
+      "canonical_url": "https://www.youtube.com/watch?v=Y_xtg1rteyY",
+      "youtube_id": "Y_xtg1rteyY",
+      "webpage_url": "https://www.youtube.com/shorts/Y_xtg1rteyY",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "north_south_pass",
+      "category": "guard_pass",
+      "tree_id": "pass_north_south",
+      "tree_name": "North-South Pass",
+      "tree_type": "pass",
+      "tree_subtype": "directional_pass",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_north_south"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "North-South Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_north_south"
+      ],
+      "primary_position": "open_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 10,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/nVRzhBr4tj8",
+      "canonical_url": "https://www.youtube.com/watch?v=nVRzhBr4tj8",
+      "youtube_id": "nVRzhBr4tj8",
+      "webpage_url": "https://www.youtube.com/shorts/nVRzhBr4tj8",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "scissor_sweep",
+      "category": "sweep",
+      "tree_id": "sweep_scissor",
+      "tree_name": "Scissor Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "closed_guard_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_scissor"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Scissor Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_scissor"
+      ],
+      "primary_position": "closed_guard, open_guard",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 11,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/YOLCyeCiIc8",
+      "canonical_url": "https://www.youtube.com/watch?v=YOLCyeCiIc8",
+      "youtube_id": "YOLCyeCiIc8",
+      "webpage_url": "https://www.youtube.com/shorts/YOLCyeCiIc8",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "hip_bump_sweep",
+      "category": "sweep",
+      "tree_id": "sweep_hip_bump",
+      "tree_name": "Hip Bump Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "closed_guard_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_hip_bump"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Hip Bump Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_hip_bump"
+      ],
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 12,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/v7ZwfJRFDS8",
+      "canonical_url": "https://www.youtube.com/watch?v=v7ZwfJRFDS8",
+      "youtube_id": "v7ZwfJRFDS8",
+      "webpage_url": "https://www.youtube.com/shorts/v7ZwfJRFDS8",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "butterfly_sweep",
+      "category": "sweep",
+      "tree_id": "sweep_butterfly",
+      "tree_name": "Butterfly Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "butterfly_sweep",
+      "tree_app": "common",
+      "tree_top_branch": "Sweeps / Reversals",
+      "tree_parent_id": "category_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_sweeps",
+        "sweep_butterfly"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Butterfly Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_butterfly"
+      ],
+      "primary_position": "butterfly_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 13,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/ug5Knk1HlsY",
+      "canonical_url": "https://www.youtube.com/watch?v=ug5Knk1HlsY",
+      "youtube_id": "ug5Knk1HlsY",
+      "webpage_url": "https://www.youtube.com/shorts/ug5Knk1HlsY",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "closed_guard_armbar",
+      "category": "submission",
+      "tree_id": "submission_closed_guard_armbar",
+      "tree_name": "Closed Guard Armbar",
+      "tree_type": "submission",
+      "tree_subtype": "arm_lock",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_closed_guard_armbar"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Closed Guard Armbar"
+      ],
+      "tree_candidates_tried": [
+        "submission_closed_guard_armbar"
+      ],
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 14,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/kXT_YKKcvHw",
+      "canonical_url": "https://www.youtube.com/watch?v=kXT_YKKcvHw",
+      "youtube_id": "kXT_YKKcvHw",
+      "webpage_url": "https://www.youtube.com/shorts/kXT_YKKcvHw",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "closed_guard_triangle",
+      "category": "submission",
+      "tree_id": "submission_closed_guard_triangle",
+      "tree_name": "Closed Guard Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_closed_guard_triangle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Closed Guard Triangle"
+      ],
+      "tree_candidates_tried": [
+        "submission_closed_guard_triangle"
+      ],
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 15,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=70jECxFfCSA",
+      "canonical_url": "https://www.youtube.com/watch?v=70jECxFfCSA",
+      "youtube_id": "70jECxFfCSA",
+      "webpage_url": "https://www.youtube.com/watch?v=70jECxFfCSA",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "rear_naked_choke",
+      "category": "submission",
+      "tree_id": "submission_rear_naked_choke",
+      "tree_name": "Rear Naked Choke",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_rear_naked_choke"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Rear Naked Choke"
+      ],
+      "tree_candidates_tried": [
+        "submission_rear_naked_choke"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 16,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/LpW5yyQotxw",
+      "canonical_url": "https://www.youtube.com/watch?v=LpW5yyQotxw",
+      "youtube_id": "LpW5yyQotxw",
+      "webpage_url": "https://www.youtube.com/shorts/LpW5yyQotxw",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "closed_guard_guillotine",
+      "category": "submission",
+      "tree_id": "submission_closed_guard_guillotine",
+      "tree_name": "Closed Guard Guillotine",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_closed_guard_guillotine"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Closed Guard Guillotine"
+      ],
+      "tree_candidates_tried": [
+        "submission_closed_guard_guillotine"
+      ],
+      "primary_position": "closed_guard",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 17,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/l00_2i4WU3s",
+      "canonical_url": "https://www.youtube.com/watch?v=l00_2i4WU3s",
+      "youtube_id": "l00_2i4WU3s",
+      "webpage_url": "https://www.youtube.com/shorts/l00_2i4WU3s",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "side_control_kimura",
+      "category": "submission",
+      "tree_id": "submission_side_control_kimura",
+      "tree_name": "Side Control Kimura",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_side_control_kimura"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Side Control Kimura"
+      ],
+      "tree_candidates_tried": [
+        "submission_side_control_kimura"
+      ],
+      "primary_position": "side_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 18,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/RL31dwQd8xI",
+      "canonical_url": "https://www.youtube.com/watch?v=RL31dwQd8xI",
+      "youtube_id": "RL31dwQd8xI",
+      "webpage_url": "https://www.youtube.com/shorts/RL31dwQd8xI",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "side_control_americana",
+      "category": "submission",
+      "tree_id": "submission_side_control_americana",
+      "tree_name": "Side Control Americana",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_side_control_americana"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Side Control Americana"
+      ],
+      "tree_candidates_tried": [
+        "submission_side_control_americana"
+      ],
+      "primary_position": "side_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 19,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/N-RHK2Tj7Yw",
+      "canonical_url": "https://www.youtube.com/watch?v=N-RHK2Tj7Yw",
+      "youtube_id": "N-RHK2Tj7Yw",
+      "webpage_url": "https://www.youtube.com/shorts/N-RHK2Tj7Yw",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "mount_arm_triangle",
+      "category": "submission",
+      "tree_id": "submission_mount_arm_triangle",
+      "tree_name": "Mount Arm Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_app": "common",
+      "tree_top_branch": "Submissions",
+      "tree_parent_id": "category_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_submissions",
+        "submission_mount_arm_triangle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Mount Arm Triangle"
+      ],
+      "tree_candidates_tried": [
+        "submission_mount_arm_triangle"
+      ],
+      "primary_position": "mount",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 20,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/ZuUzFv3Ix5w",
+      "canonical_url": "https://www.youtube.com/watch?v=ZuUzFv3Ix5w",
+      "youtube_id": "ZuUzFv3Ix5w",
+      "webpage_url": "https://www.youtube.com/shorts/ZuUzFv3Ix5w",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "single_leg",
+      "category": "takedown",
+      "tree_id": "takedown_single_leg",
+      "tree_name": "Single Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_single_leg"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Single Leg"
+      ],
+      "tree_candidates_tried": [
+        "takedown_single_leg"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 21,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/wI-BzGNTOx4",
+      "canonical_url": "https://www.youtube.com/watch?v=wI-BzGNTOx4",
+      "youtube_id": "wI-BzGNTOx4",
+      "webpage_url": "https://www.youtube.com/shorts/wI-BzGNTOx4",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "double_leg",
+      "category": "takedown",
+      "tree_id": "takedown_double_leg",
+      "tree_name": "Double Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_app": "common",
+      "tree_top_branch": "Takedowns / Standing Entries",
+      "tree_parent_id": "category_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_takedowns",
+        "takedown_double_leg"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Double Leg"
+      ],
+      "tree_candidates_tried": [
+        "takedown_double_leg"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "beginner",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 22,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/shorts/70uaVeiMe38",
+      "canonical_url": "https://www.youtube.com/watch?v=70uaVeiMe38",
+      "youtube_id": "70uaVeiMe38",
+      "webpage_url": "https://www.youtube.com/shorts/70uaVeiMe38",
+      "title": "",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "turtle_back_take",
+      "category": "transition",
+      "tree_id": "back_take_turtle",
+      "tree_name": "Turtle Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "turtle",
+      "tree_app": "common",
+      "tree_top_branch": "Back Takes",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_turtle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Turtle Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_turtle"
+      ],
+      "primary_position": "turtle",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "intermediate",
+      "language": "en",
+      "notes": "",
+      "duplicate_matches": [],
+      "approved": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+\chapter{Introducción}
+\label{chap:introduccion}
+
+\lettrine{C}{on} este proyecto se pretende dar respuesta a la creciente expansión global del \textit{Brazilian Jiu-Jitsu} (BJJ), impulsada en gran medida por la difusión de las artes marciales mixtas (MMA) y por la disponibilidad de contenido deportivo en Internet. Ante este escenario, cobra una relevancia fundamental el desarrollo de plataformas web y móviles \textit{full-stack} impulsadas por inteligencia artificial (IA) aplicada, ciencia de datos y análisis de vídeo deportivo, orientadas a transformar repositorios audiovisuales pasivos en herramientas dinámicas de aprendizaje.
+
+Para ello, se ha desarrollado una solución de software capaz de indexar y localizar hitos técnicos concretos en combates reales, afrontando retos complejos de visión artificial como la oclusión severa y el contacto físico continuo entre los deportistas. La aplicación procesa los vídeos combinando estimación de pose, clasificadores de aprendizaje automático y reglas geométricas para extraer anotaciones temporales y una narración estructurada de los movimientos. Este tratamiento no elimina las limitaciones de la oclusión, pero permite organizar el resultado del análisis y señalar los casos en los que la evidencia visual es insuficiente.
+
+Los usuarios disponen además de un motor de búsqueda y de un tutor virtual interactivo que actúa como asistente especializado en BJJ. El tutor puede resolver consultas técnicas, proponer planes de entrenamiento y analizar un vídeo procesado, vinculando sus respuestas con las publicaciones o fragmentos recuperados como fuente. Esta trazabilidad facilita que el usuario revise el origen de la información, aunque no convierte automáticamente la respuesta generada en una recomendación infalible. La plataforma pretende reducir el esfuerzo asociado al análisis técnico manual y complementar la docencia presencial mediante una arquitectura modular y mantenible.
+
+El sistema combina tecnologías consolidadas en el desarrollo empresarial con herramientas de adopción reciente en IA aplicada. Spring Boot concentra la seguridad, las transacciones y la persistencia; FastAPI integra los componentes de visión, recuperación y generación; y Next.js proporciona la interfaz web. Esta separación permite evaluar cada responsabilidad de forma independiente y evita que la disponibilidad de un modelo generativo condicione el funcionamiento del resto de la aplicación.
+
+\section{Contexto tecnológico y educativo}
+\label{sec:contexto-tecnologico}
+
+Las plataformas digitales de aprendizaje han evolucionado desde la distribución de documentos hacia entornos que combinan contenidos, comunicación, seguimiento y evaluación. En paralelo, la IA se ha incorporado a tareas de búsqueda, recomendación, generación de explicaciones y asistencia personalizada. El valor de estas funciones no reside únicamente en incorporar un modelo de lenguaje, sino en conectarlo con información propia, conservar el origen de las evidencias y evaluar la calidad de las respuestas.
+
+En el ámbito deportivo, el vídeo constituye una fuente central para la enseñanza y el análisis. Cámaras, sensores y técnicas de visión permiten estudiar acciones, extraer eventos y ofrecer retroalimentación. Sin embargo, la utilidad de estos sistemas depende de la calidad de los datos, de la capacidad para representar el movimiento y de que sus resultados puedan interpretarse y validarse. Estas condiciones son especialmente relevantes en deportes de contacto, donde las personas aparecen parcialmente ocultas y las acciones dependen de una secuencia temporal.
+
+\section{Motivación y dominio de aplicación}
+\label{sec:motivacion}
+
+El proyecto combina tres intereses: el aprendizaje guiado, la interacción alrededor de contenido deportivo y el análisis automático de vídeo. Como dominio de aplicación se ha seleccionado el BJJ. La elección responde tanto al interés del autor como a las propiedades técnicas del problema: se trata de una disciplina basada en posiciones, transiciones y sumisiones, con contacto estrecho continuado y una terminología específica que no queda representada adecuadamente mediante metadatos genéricos.
+
+La relación histórica del BJJ con las MMA contribuyó a su difusión internacional y a la creación de una oferta amplia de academias, competiciones y materiales formativos \cite{gracie2001bjj}. En Internet existen bibliotecas especializadas y cursos bajo demanda, lo que demuestra que hay usuarios dispuestos a consumir formación digital de este dominio. No obstante, la existencia de contenido no implica que este se encuentre estructurado para localizar una acción dentro de un vídeo, relacionarla con otras técnicas o reutilizarla como evidencia de una consulta.
+
+Desde la perspectiva de producto, el proyecto explora una propuesta aplicable a tecnología deportiva: conectar publicación, análisis, recuperación de conocimiento y asistencia dentro de un mismo sistema. La memoria no pretende demostrar la viabilidad comercial de una empresa ni estimar el tamaño del mercado; se limita a estudiar si esta integración puede construirse y evaluarse como un producto software académico.
+
+\section{Problemáticas identificadas}
+\label{sec:situacion-actual}
+
+El análisis del dominio permite identificar cuatro problemas principales:
+
+\begin{enumerate}
+  \item \textbf{Información abundante pero dispersa.} El conocimiento técnico se distribuye entre vídeos de clases, combates, redes sociales y plataformas de suscripción. Los títulos y descripciones no siempre contienen la posición inicial, la transición, la técnica o el instante relevante.
+  \item \textbf{Dependencia del análisis manual.} Para reutilizar una grabación, una persona debe reproducirla, identificar cambios, anotar tiempos y buscar materiales relacionados. Este proceso consume tiempo y dificulta construir una biblioteca homogénea.
+  \item \textbf{Complejidad visual del BJJ.} El contacto corporal, los cambios de orientación y la oclusión de articulaciones limitan los métodos basados exclusivamente en cajas delimitadoras. Una detección de personas no basta para caracterizar una posición o una sumisión.
+  \item \textbf{Falta de continuidad entre contenido y aprendizaje.} Las bibliotecas de vídeo permiten consumir material, pero no siempre conectan el fragmento observado con preguntas, recomendaciones, planificación y validación por parte de usuarios expertos.
+\end{enumerate}
+
+Estas problemáticas motivan una solución que combine puntos corporales, contexto temporal, reglas geométricas, clasificación, búsqueda híbrida y conocimiento validado. El objetivo no es sustituir al profesor ni certificar automáticamente la ejecución de una técnica, sino proporcionar herramientas para organizar el vídeo y apoyar su revisión.
+
+\section{Alcance y objetivos}
+\label{sec:objetivos}
+
+El objetivo principal, de acuerdo con el anteproyecto aprobado, es diseñar e implementar una plataforma web inteligente para el análisis, la búsqueda y el aprendizaje en Brazilian Jiu-Jitsu, integrando visión artificial, búsqueda semántica y modelos de lenguaje.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}[label=O\arabic*.]
+  \item Diseñar una arquitectura backend en capas con Spring Boot y servicios desacoplados.
+  \item Implementar un pipeline de vídeo basado en \glspl{keypoint}, clasificación y geometría articular.
+  \item Combinar búsqueda por metadatos, etiquetas y representaciones vectoriales.
+  \item Construir un tutor basado en \gls{rag} para preguntas, recomendaciones y planes de entrenamiento.
+  \item Proporcionar una interfaz para publicar vídeos y recorrer su análisis temporal.
+  \item Aplicar autenticación y roles \texttt{USER}, \texttt{PROFESSOR} y \texttt{ADMIN}.
+  \item Mantener desacoplados los componentes específicos del dominio.
+  \item Evaluar el pipeline visual y la trazabilidad de las respuestas del tutor.
+\end{enumerate}
+
+\subsection{Alcance implementado}
+
+El resultado es un prototipo avanzado de plataforma web. Incluye gestión de usuarios y publicaciones, carga de vídeos o referencias remotas, análisis asíncrono, anotaciones temporales, etiquetas, búsqueda textual y vectorial, visualización de la \gls{combatstory} y tres flujos de asistencia: consulta técnica, planificación de entrenamientos y depuración de un vídeo analizado. Los roles \texttt{PROFESSOR} y \texttt{ADMIN} permiten revisar el conocimiento que puede utilizar el tutor.
+
+El pipeline transforma el vídeo en datos estructurados, pero no evita por completo la intervención humana ni garantiza una clasificación correcta. \ifdefined\memoriaresumida La evaluación realizada delimita la precisión alcanzada y justifica la validación experta.\else La evaluación descrita en el capítulo \ref{chap:probas} delimita la precisión alcanzada y justifica la validación experta.\fi
+
+\subsection{Alcance ampliado y límites}
+
+La visión de producto contempla una capa social más completa y mecanismos de continuidad educativa, como comentarios persistentes, relaciones entre usuarios, clasificaciones, rachas de estudio y recompensas virtuales. Estas funciones se consideran parte del alcance ampliado del producto, pero no forman parte del núcleo implementado y evaluado en esta versión del TFG. Su inclusión requeriría definir métricas pedagógicas y evitar que la gamificación desplace el objetivo formativo.
+
+Quedan también fuera del alcance la garantía de precisión deportiva, el diagnóstico de lesiones, el despliegue para uso masivo, el entrenamiento de un modelo temporal sobre un conjunto amplio propio, la validación comercial y la adaptación efectiva a otros deportes. La arquitectura permite estudiar estas extensiones, pero no constituye evidencia de que ya hayan sido resueltas.
+
+\ifdefined\memoriaresumida
+\else
+\section{Estructura de la memoria}
+
+El capítulo \ref{chap:tecnologia} presenta la base tecnológica y el capítulo \ref{chap:arte} revisa las plataformas y técnicas relacionadas. Los capítulos \ref{chap:viabilidade} a \ref{chap:planificacion} describen viabilidad, metodología, requisitos y planificación. Los capítulos \ref{chap:deseno} y \ref{chap:implementacion} recogen diseño e implementación. Finalmente, los capítulos \ref{chap:probas} y \ref{chap:conclusions} presentan la evaluación, las conclusiones y las líneas futuras.
+\fi

@@ -1,0 +1,14 @@
+{
+  "batch_id": "seed-001",
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=REPLACE_ME",
+      "technique": "mount_escape",
+      "category": "escape",
+      "practice_types": ["gi", "nogi"],
+      "language": "en",
+      "title_override": "",
+      "notes": "Replace this row with a real candidate URL."
+    }
+  ]
+}

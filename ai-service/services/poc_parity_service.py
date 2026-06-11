@@ -12,6 +12,7 @@ import logging
 import os
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -80,7 +81,7 @@ POSITION_COMPATIBILITY = {
     "half_guard": {"kimura", "guillotine", "sweep", "guard_pass"},
     "mount": {"armbar", "kimura", "americana", "rear_naked_choke", "guard_pass"},
     "side_control": {"kimura", "americana", "armbar", "guard_pass", "back_take"},
-    "back": {"rear_naked_choke", "kimura"},
+    "back": {"rear_naked_choke", "kimura", "armbar"},
     "turtle": {"guillotine", "kimura", "back_take"},
     "standing": {"takedown"},
 }
@@ -96,11 +97,17 @@ class PocParityService:
     def is_available(self) -> bool:
         return (self.poc_python_dir / "yolov8_service.py").exists()
 
-    def analyze_local_video(self, video_path: str, auto_tag: bool, biometric_tracking: bool) -> List[DetectedFrameDto]:
-        raw_frames = self._run_poc(video_path)
+    def analyze_local_video(
+        self,
+        video_path: str,
+        auto_tag: bool,
+        biometric_tracking: bool,
+        publication_id: int | None = None,
+    ) -> List[DetectedFrameDto]:
+        raw_frames = self._run_poc(video_path, publication_id=publication_id)
         return self._build_detected_frames(raw_frames, auto_tag, biometric_tracking)
 
-    def _run_poc(self, video_path: str) -> List[Dict[str, Any]]:
+    def _run_poc(self, video_path: str, publication_id: int | None = None) -> List[Dict[str, Any]]:
         workdir = Path(tempfile.mkdtemp(prefix="poc-parity-"))
         env = os.environ.copy()
         model_path = Path(self.settings.yolo_model_path)
@@ -130,16 +137,28 @@ class PocParityService:
                 str(self.poc_python_dir),
             ]
 
-        logger.info("[POC parity] Running yolov8_service.py for %s", Path(video_path).name)
+        timeout_seconds = float(getattr(self.settings, "poc_subprocess_timeout_seconds", 900.0))
+        logger.info(
+            "[POC parity] Running yolov8_service.py for %s at %.2f fps (timeout %.0fs)",
+            Path(video_path).name,
+            float(self.settings.yolo_analysis_fps),
+            timeout_seconds,
+        )
         try:
-            completed = subprocess.run(
-                command,
-                cwd=str(workdir),
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=300,
-            )
+            try:
+                completed = subprocess.run(
+                    command,
+                    cwd=str(workdir),
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=timeout_seconds,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise RuntimeError(
+                    "POC parity subprocess timed out "
+                    f"after {timeout_seconds:.0f}s for {Path(video_path).name}"
+                ) from exc
         finally:
             # Best-effort cleanup of temporary frame dumps created by the PoC service.
             for path in sorted(workdir.rglob("*"), reverse=True):
@@ -168,7 +187,32 @@ class PocParityService:
             raise RuntimeError("POC parity subprocess produced no JSON output")
 
         payload = json.loads(lines[-1])
+        self._persist_raw_payload(payload, video_path, publication_id)
         return list(payload.get("frames", []) or [])
+
+    def _persist_raw_payload(self, payload: Dict[str, Any], video_path: str, publication_id: int | None) -> None:
+        raw_log_path = Path(getattr(self.settings, "raw_poc_json_log_path", "") or "")
+        if not raw_log_path:
+            return
+        try:
+            raw_log_path.parent.mkdir(parents=True, exist_ok=True)
+            entry = {
+                "ts": datetime.now(timezone.utc).isoformat(),
+                "publicationId": publication_id,
+                "video": Path(video_path).name,
+                "analysisFps": float(self.settings.yolo_analysis_fps),
+                "source": "python_poc_yolov8_service",
+                "rawPocResult": payload,
+            }
+            with raw_log_path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry, ensure_ascii=False, default=str) + "\n")
+            logger.info(
+                "[POC parity] Raw PoC JSON persisted for publication_id=%s at %s",
+                publication_id,
+                raw_log_path,
+            )
+        except OSError as exc:
+            logger.warning("[POC parity] Could not persist raw PoC JSON at %s: %s", raw_log_path, exc)
 
     def _build_detected_frames(
         self,
@@ -222,17 +266,7 @@ class PocParityService:
                 label = cls._normalize_label(best.get("name"))
                 confidence = float(best.get("confidence", 0.0) or 0.0)
                 if label and label not in NOISE_LABELS:
-                    if position == "5050_guard":
-                        label = cls._force_fifty_fifty_leg_lock(label)
                     return label, confidence
-            if position == "5050_guard":
-                incompatible_submissions = [
-                    item for item in confident_candidates
-                    if str(item.get("type", "")).lower() != "position"
-                ]
-                if incompatible_submissions:
-                    confidence = max(float(item.get("confidence", 0.0) or 0.0) for item in incompatible_submissions)
-                    return "leg_lock", confidence
 
         confidence = float(frame.get("positionConfidence", frame.get("confidence", 0.0)) or 0.0)
         return position or "scramble", confidence
@@ -264,13 +298,6 @@ class PocParityService:
             return True
         allowed = POSITION_COMPATIBILITY.get(position)
         return allowed is None or label in allowed
-
-    @staticmethod
-    def _force_fifty_fifty_leg_lock(label: str) -> str:
-        normalized = str(label or "").strip().lower()
-        if normalized in {"heel_hook", "straight_foot_lock", "kneebar"}:
-            return normalized
-        return "leg_lock"
 
     @classmethod
     def _stabilize_non_position_labels(cls, frames: List[DetectedFrameDto]) -> List[DetectedFrameDto]:

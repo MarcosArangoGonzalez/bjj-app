@@ -1,0 +1,252 @@
+{
+  "batch_id": "canon-seed-001",
+  "summary": {
+    "imported": 22,
+    "skipped": 0,
+    "failed": 0
+  },
+  "results": [
+    {
+      "row": 1,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/aJM4zP0splc",
+        "status": "UPLOADED",
+        "id": 71,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Kipping Mount Escape",
+        "treeId": "escape_kipping_mount_escape"
+      }
+    },
+    {
+      "row": 2,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/FhJnsXe4WXo",
+        "status": "UPLOADED",
+        "id": 72,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Basic Side Control Escape",
+        "treeId": "escape_basic_side_control"
+      }
+    },
+    {
+      "row": 3,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/tu3F0O5WL64",
+        "status": "UPLOADED",
+        "id": 73,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Basic Back Escape",
+        "treeId": "escape_basic_back_escape"
+      }
+    },
+    {
+      "row": 4,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/xYW7CCmA3ow",
+        "status": "UPLOADED",
+        "id": 74,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Standing Closed Guard Break / Escape",
+        "treeId": "pass_basic_standing_closed_guard_escape"
+      }
+    },
+    {
+      "row": 5,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/jErTGfjZB2w",
+        "status": "UPLOADED",
+        "id": 75,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Knee Cut / Knee Slice Pass",
+        "treeId": "pass_knee_cut"
+      }
+    },
+    {
+      "row": 6,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/NYwHoal4_64",
+        "status": "UPLOADED",
+        "id": 76,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Toreando / Bullfighter Pass",
+        "treeId": "pass_toreando"
+      }
+    },
+    {
+      "row": 7,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/mOFF9cIVcRw",
+        "status": "UPLOADED",
+        "id": 77,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Over-Under Pass",
+        "treeId": "pass_over_under"
+      }
+    },
+    {
+      "row": 8,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/-ERwUrnJ63k",
+        "status": "UPLOADED",
+        "id": 78,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Double-Under Stack Pass",
+        "treeId": "pass_double_under"
+      }
+    },
+    {
+      "row": 9,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/Y_xtg1rteyY",
+        "status": "UPLOADED",
+        "id": 79,
+        "datasetBatchId": "canon-seed-001",
+        "title": "North-South Pass",
+        "treeId": "pass_north_south"
+      }
+    },
+    {
+      "row": 10,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/nVRzhBr4tj8",
+        "status": "UPLOADED",
+        "id": 80,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Scissor Sweep",
+        "treeId": "sweep_scissor"
+      }
+    },
+    {
+      "row": 11,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/YOLCyeCiIc8",
+        "status": "UPLOADED",
+        "id": 81,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Hip Bump Sweep",
+        "treeId": "sweep_hip_bump"
+      }
+    },
+    {
+      "row": 12,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/v7ZwfJRFDS8",
+        "status": "UPLOADED",
+        "id": 82,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Butterfly Sweep",
+        "treeId": "sweep_butterfly"
+      }
+    },
+    {
+      "row": 13,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/ug5Knk1HlsY",
+        "status": "UPLOADED",
+        "id": 83,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Closed Guard Armbar",
+        "treeId": "submission_closed_guard_armbar"
+      }
+    },
+    {
+      "row": 14,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/kXT_YKKcvHw",
+        "status": "UPLOADED",
+        "id": 84,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Closed Guard Triangle",
+        "treeId": "submission_closed_guard_triangle"
+      }
+    },
+    {
+      "row": 15,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/watch?v=70jECxFfCSA",
+        "status": "UPLOADED",
+        "id": 85,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Rear Naked Choke",
+        "treeId": "submission_rear_naked_choke"
+      }
+    },
+    {
+      "row": 16,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/LpW5yyQotxw",
+        "status": "UPLOADED",
+        "id": 86,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Closed Guard Guillotine",
+        "treeId": "submission_closed_guard_guillotine"
+      }
+    },
+    {
+      "row": 17,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/l00_2i4WU3s",
+        "status": "UPLOADED",
+        "id": 87,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Side Control Kimura",
+        "treeId": "submission_side_control_kimura"
+      }
+    },
+    {
+      "row": 18,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/RL31dwQd8xI",
+        "status": "UPLOADED",
+        "id": 88,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Side Control Americana",
+        "treeId": "submission_side_control_americana"
+      }
+    },
+    {
+      "row": 19,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/N-RHK2Tj7Yw",
+        "status": "UPLOADED",
+        "id": 89,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Mount Arm Triangle",
+        "treeId": "submission_mount_arm_triangle"
+      }
+    },
+    {
+      "row": 20,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/ZuUzFv3Ix5w",
+        "status": "UPLOADED",
+        "id": 90,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Single Leg",
+        "treeId": "takedown_single_leg"
+      }
+    },
+    {
+      "row": 21,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/wI-BzGNTOx4",
+        "status": "UPLOADED",
+        "id": 91,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Double Leg",
+        "treeId": "takedown_double_leg"
+      }
+    },
+    {
+      "row": 22,
+      "publication": {
+        "videoUrl": "https://www.youtube.com/shorts/70uaVeiMe38",
+        "status": "UPLOADED",
+        "id": 92,
+        "datasetBatchId": "canon-seed-001",
+        "title": "Turtle Back Take",
+        "treeId": "back_take_turtle"
+      }
+    }
+  ]
+}

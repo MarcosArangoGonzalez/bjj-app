@@ -40,8 +40,7 @@ public class AiServiceDispatcher {
     @Autowired
     private PublicationDao publicationDao;
 
-    @Autowired
-    private ObjectMapper objectMapper;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Value("${project.ai-service.url}")
     private String aiServiceBaseUrl;
@@ -56,15 +55,20 @@ public class AiServiceDispatcher {
     private static class PythonAnalysisRequest {
         @JsonProperty("publication_id")     public final String publicationId;
         @JsonProperty("video_url")          public final String videoUrl;
+        @JsonProperty("clip_start_seconds") public final Double clipStartSeconds;
+        @JsonProperty("clip_end_seconds")   public final Double clipEndSeconds;
         @JsonProperty("callback_url")       public final String callbackUrl;
         @JsonProperty("user_belt")          public final String userBelt = "white";
         @JsonProperty("auto_tag")           public final boolean autoTag;
         @JsonProperty("biometric_tracking") public final boolean biometricTracking;
 
         PythonAnalysisRequest(String publicationId, String videoUrl, String callbackUrl,
+                              Double clipStartSeconds, Double clipEndSeconds,
                               boolean autoTag, boolean biometricTracking) {
             this.publicationId     = publicationId;
             this.videoUrl          = videoUrl;
+            this.clipStartSeconds  = clipStartSeconds;
+            this.clipEndSeconds    = clipEndSeconds;
             this.callbackUrl       = callbackUrl;
             this.autoTag           = autoTag;
             this.biometricTracking = biometricTracking;
@@ -93,11 +97,14 @@ public class AiServiceDispatcher {
         // Serialize DTO → JSON String with explicit ObjectMapper
         String jsonBody;
         try {
+            Publication publication = publicationDao.findById(publicationId).orElse(null);
             jsonBody = objectMapper.writeValueAsString(
                     new PythonAnalysisRequest(
                             String.valueOf(publicationId),
                             videoUrl,
                             callbackUrl,
+                            publication != null ? publication.getClipStartSeconds() : null,
+                            publication != null ? publication.getClipEndSeconds() : null,
                             autoTag,
                             biometricTracking
                     )

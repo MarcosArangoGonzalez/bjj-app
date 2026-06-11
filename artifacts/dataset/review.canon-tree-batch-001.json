@@ -1,0 +1,2369 @@
+{
+  "batch_id": "canon-tree-batch-001",
+  "targets_file": "artifacts/dataset/bjj_tree_targets.generated.json",
+  "candidates_file": "artifacts/dataset/discovery.tree-001.raw.json",
+  "max_duration_seconds": 240,
+  "summary": {
+    "target_total_declared": 50,
+    "target_total_actual": 50,
+    "total_rows": 50,
+    "candidate_ok": 50,
+    "needs_review": 0,
+    "existing_publications_checked": null,
+    "duplicate_hits": 0,
+    "tree_nodes_loaded": 276,
+    "tree_resolved": 50,
+    "tree_unresolved": 0,
+    "targets_missing_candidates": 0
+  },
+  "coverage_missing": [],
+  "videos": [
+    {
+      "row": 1,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=iyYsHv4flz0",
+      "canonical_url": "https://www.youtube.com/watch?v=iyYsHv4flz0",
+      "youtube_id": "iyYsHv4flz0",
+      "webpage_url": "https://www.youtube.com/watch?v=iyYsHv4flz0",
+      "title": "Arm drag to back | Bjj takedown",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_arm_drag_to_back",
+      "category": "back_take",
+      "tree_id": "back_take_arm_drag_to_back",
+      "tree_name": "Arm Drag to Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "arm_drag",
+      "tree_app": "common",
+      "tree_top_branch": "Back Takes",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_arm_drag_to_back"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Arm Drag to Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_arm_drag_to_back"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Arm Drag to Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 2,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=AeJcCzK-IXg",
+      "canonical_url": "https://www.youtube.com/watch?v=AeJcCzK-IXg",
+      "youtube_id": "AeJcCzK-IXg",
+      "webpage_url": "https://www.youtube.com/watch?v=AeJcCzK-IXg",
+      "title": "Chair Sit Series",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_chair_sit",
+      "category": "back_take",
+      "tree_id": "back_take_chair_sit",
+      "tree_name": "Chair Sit Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "transition",
+      "tree_app": "common",
+      "tree_top_branch": "Back Takes",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_chair_sit"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Chair Sit Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_chair_sit"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Chair Sit Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 3,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=IM0mc2StZl4",
+      "canonical_url": "https://www.youtube.com/watch?v=IM0mc2StZl4",
+      "youtube_id": "IM0mc2StZl4",
+      "webpage_url": "https://www.youtube.com/watch?v=IM0mc2StZl4",
+      "title": "Crab Ride Hook Option by Giancarlo Bodoni",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_crab_ride",
+      "category": "back_take",
+      "tree_id": "back_take_crab_ride",
+      "tree_name": "Crab Ride Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "modern",
+      "tree_app": "common",
+      "tree_top_branch": "Modern Systems",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_crab_ride"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Crab Ride Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_crab_ride"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Crab Ride Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 4,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=OfTtst4gxu8",
+      "canonical_url": "https://www.youtube.com/watch?v=OfTtst4gxu8",
+      "youtube_id": "OfTtst4gxu8",
+      "webpage_url": "https://www.youtube.com/watch?v=OfTtst4gxu8",
+      "title": "BJJ Guard Pass Idea #6 - Berimbolo Back Take Pass - demonstrated by Mason  ||  We Shall Pass !!",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_berimbolo_gi",
+      "category": "back_take",
+      "tree_id": "back_take_berimbolo_gi",
+      "tree_name": "Gi Berimbolo Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "gi_back_take",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_berimbolo_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Gi Berimbolo Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_berimbolo_gi"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Gi Berimbolo Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 5,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=G0PyHbMyyR4",
+      "canonical_url": "https://www.youtube.com/watch?v=G0PyHbMyyR4",
+      "youtube_id": "G0PyHbMyyR4",
+      "webpage_url": "https://www.youtube.com/watch?v=G0PyHbMyyR4",
+      "title": "Best Reverse De La Riva Jiu Jitsu No Gi BJJ  2022 #shorts",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_dlr_gi",
+      "category": "back_take",
+      "tree_id": "back_take_dlr_gi",
+      "tree_name": "Gi DLR Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "gi_back_take",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_dlr_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Gi DLR Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_dlr_gi"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Gi DLR Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 6,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=tSS_rEP6acg",
+      "canonical_url": "https://www.youtube.com/watch?v=tSS_rEP6acg",
+      "youtube_id": "tSS_rEP6acg",
+      "webpage_url": "https://www.youtube.com/watch?v=tSS_rEP6acg",
+      "title": "GIFT WRAP to Take the Back (Sitting Method) - No Gi BJJ/Jiu-Jitsu",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_gift_wrap",
+      "category": "back_take",
+      "tree_id": "back_take_gift_wrap",
+      "tree_name": "Gift Wrap Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "pin",
+      "tree_app": "common",
+      "tree_top_branch": "Back Takes",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_gift_wrap"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Gift Wrap Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_gift_wrap"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Gift Wrap Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 7,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=ddPgYkA55rc",
+      "canonical_url": "https://www.youtube.com/watch?v=ddPgYkA55rc",
+      "youtube_id": "ddPgYkA55rc",
+      "webpage_url": "https://www.youtube.com/watch?v=ddPgYkA55rc",
+      "title": "Bjj technique: breaking the De la riva guard and taking the back",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_matrix",
+      "category": "back_take",
+      "tree_id": "back_take_matrix",
+      "tree_name": "Matrix Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "modern",
+      "tree_app": "common",
+      "tree_top_branch": "Modern Systems",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_matrix"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Matrix Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_matrix"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Matrix Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 8,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=bC5_zvXCtlY",
+      "canonical_url": "https://www.youtube.com/watch?v=bC5_zvXCtlY",
+      "youtube_id": "bC5_zvXCtlY",
+      "webpage_url": "https://www.youtube.com/watch?v=bC5_zvXCtlY",
+      "title": "How to Take the Back From Turtle Like a Black Belt!",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "back_take_turtle",
+      "category": "back_take",
+      "tree_id": "back_take_turtle",
+      "tree_name": "Turtle Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "turtle",
+      "tree_app": "common",
+      "tree_top_branch": "Back Takes",
+      "tree_parent_id": "category_back_takes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_back_takes",
+        "back_take_turtle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Turtle Back Take"
+      ],
+      "tree_candidates_tried": [
+        "back_take_turtle"
+      ],
+      "primary_position": "back_control",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Turtle Back Take BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 9,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=d8U2OoDyR8w",
+      "canonical_url": "https://www.youtube.com/watch?v=d8U2OoDyR8w",
+      "youtube_id": "d8U2OoDyR8w",
+      "webpage_url": "https://www.youtube.com/watch?v=d8U2OoDyR8w",
+      "title": "Bjj jiujitsu baseball choke counter",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_baseball_bat_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_baseball_bat_choke_defense",
+      "tree_name": "Baseball Bat Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_baseball_bat_choke_defense"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Baseball Bat Choke Defense"
+      ],
+      "tree_candidates_tried": [
+        "escape_baseball_bat_choke_defense"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Baseball Bat Choke Defense BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 10,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=bW8pS1y1YJo",
+      "canonical_url": "https://www.youtube.com/watch?v=bW8pS1y1YJo",
+      "youtube_id": "bW8pS1y1YJo",
+      "webpage_url": "https://www.youtube.com/watch?v=bW8pS1y1YJo",
+      "title": "BOW AND ARROW DEFENCE",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_bow_and_arrow_defense",
+      "category": "escape",
+      "tree_id": "escape_bow_and_arrow_defense",
+      "tree_name": "Bow-and-Arrow Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_bow_and_arrow_defense"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Bow-and-Arrow Defense"
+      ],
+      "tree_candidates_tried": [
+        "escape_bow_and_arrow_defense"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Bow-and-Arrow Defense BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 11,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=5DnhNOvP66I",
+      "canonical_url": "https://www.youtube.com/watch?v=5DnhNOvP66I",
+      "youtube_id": "5DnhNOvP66I",
+      "webpage_url": "https://www.youtube.com/watch?v=5DnhNOvP66I",
+      "title": "Clock choke escape",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_clock_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_clock_choke_defense",
+      "tree_name": "Clock Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_clock_choke_defense"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Clock Choke Defense"
+      ],
+      "tree_candidates_tried": [
+        "escape_clock_choke_defense"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Clock Choke Defense BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 12,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+      "canonical_url": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+      "youtube_id": "VEC_0S4DcDA",
+      "webpage_url": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+      "title": "A Better Way to Do the Cross Collar Choke-  Greg Melita",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_cross_collar_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_cross_collar_choke_defense",
+      "tree_name": "Cross Collar Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_cross_collar_choke_defense"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Cross Collar Choke Defense"
+      ],
+      "tree_candidates_tried": [
+        "escape_cross_collar_choke_defense"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Cross Collar Choke Defense BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 13,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=1lbwYvtzu_I",
+      "canonical_url": "https://www.youtube.com/watch?v=1lbwYvtzu_I",
+      "youtube_id": "1lbwYvtzu_I",
+      "webpage_url": "https://www.youtube.com/watch?v=1lbwYvtzu_I",
+      "title": "Combat Applications of the Back Ezekiel by John Danaher",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_gi_ezekiel_defense",
+      "category": "escape",
+      "tree_id": "escape_gi_ezekiel_defense",
+      "tree_name": "Gi Ezekiel Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_gi_ezekiel_defense"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Gi Ezekiel Defense"
+      ],
+      "tree_candidates_tried": [
+        "escape_gi_ezekiel_defense"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Gi Ezekiel Defense BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 14,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=xwERZYBqP9Q",
+      "canonical_url": "https://www.youtube.com/watch?v=xwERZYBqP9Q",
+      "youtube_id": "xwERZYBqP9Q",
+      "webpage_url": "https://www.youtube.com/watch?v=xwERZYBqP9Q",
+      "title": "The Best Lapel Guard For Beginners in Jiu Jitsu (with Daniel Maira)",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_lapel_guard_unwrap",
+      "category": "escape",
+      "tree_id": "escape_lapel_guard_unwrap",
+      "tree_name": "Lapel Guard Unwrap",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_lapel_guard_unwrap"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Lapel Guard Unwrap"
+      ],
+      "tree_candidates_tried": [
+        "escape_lapel_guard_unwrap"
+      ],
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lapel Guard Unwrap BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 15,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=WWcXzbt-BRE",
+      "canonical_url": "https://www.youtube.com/watch?v=WWcXzbt-BRE",
+      "youtube_id": "WWcXzbt-BRE",
+      "webpage_url": "https://www.youtube.com/watch?v=WWcXzbt-BRE",
+      "title": "How to Pass The Lasso Guard ( Deep or Shallow )",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_lasso_guard_clear",
+      "category": "escape",
+      "tree_id": "escape_lasso_guard_clear",
+      "tree_name": "Lasso Guard Clear",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_lasso_guard_clear"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Lasso Guard Clear"
+      ],
+      "tree_candidates_tried": [
+        "escape_lasso_guard_clear"
+      ],
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lasso Guard Clear BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 16,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=iv2YYbzYl-s",
+      "canonical_url": "https://www.youtube.com/watch?v=iv2YYbzYl-s",
+      "youtube_id": "iv2YYbzYl-s",
+      "webpage_url": "https://www.youtube.com/watch?v=iv2YYbzYl-s",
+      "title": "Cross Collar Loop Choke Defense by Stephen Whittier",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_loop_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_loop_choke_defense",
+      "tree_name": "Loop Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_loop_choke_defense"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Loop Choke Defense"
+      ],
+      "tree_candidates_tried": [
+        "escape_loop_choke_defense"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Loop Choke Defense BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 17,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=QLFDlCZqHlU",
+      "canonical_url": "https://www.youtube.com/watch?v=QLFDlCZqHlU",
+      "youtube_id": "QLFDlCZqHlU",
+      "webpage_url": "https://www.youtube.com/watch?v=QLFDlCZqHlU",
+      "title": "Marcelo Garcia Spider Guard Grip Break",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_spider_guard_grip_break",
+      "category": "escape",
+      "tree_id": "escape_spider_guard_grip_break",
+      "tree_name": "Spider Guard Grip Break",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_spider_guard_grip_break"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Spider Guard Grip Break"
+      ],
+      "tree_candidates_tried": [
+        "escape_spider_guard_grip_break"
+      ],
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Spider Guard Grip Break BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 18,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=LrcdkHwbHK8",
+      "canonical_url": "https://www.youtube.com/watch?v=LrcdkHwbHK8",
+      "youtube_id": "LrcdkHwbHK8",
+      "webpage_url": "https://www.youtube.com/watch?v=LrcdkHwbHK8",
+      "title": "Passing Worm Guard Tarikoplata",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "escape_worm_guard_lapel_clear",
+      "category": "escape",
+      "tree_id": "escape_worm_guard_lapel_clear",
+      "tree_name": "Worm Guard Lapel Clear",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_escapes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_escapes",
+        "escape_worm_guard_lapel_clear"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Worm Guard Lapel Clear"
+      ],
+      "tree_candidates_tried": [
+        "escape_worm_guard_lapel_clear"
+      ],
+      "primary_position": "gi_guard_escape",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Worm Guard Lapel Clear BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 19,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=XmWFh5XVYiE",
+      "canonical_url": "https://www.youtube.com/watch?v=XmWFh5XVYiE",
+      "youtube_id": "XmWFh5XVYiE",
+      "webpage_url": "https://www.youtube.com/watch?v=XmWFh5XVYiE",
+      "title": "RTC BJJ Technique | Back Take From Collar/Sleeve Guard Series",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_collar_sleeve_knee_cut",
+      "category": "pass",
+      "tree_id": "pass_collar_sleeve_knee_cut",
+      "tree_name": "Collar-Sleeve Knee Cut",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_collar_sleeve_knee_cut"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Collar-Sleeve Knee Cut"
+      ],
+      "tree_candidates_tried": [
+        "pass_collar_sleeve_knee_cut"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Collar-Sleeve Knee Cut BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 20,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=icuK0tHL9uk",
+      "canonical_url": "https://www.youtube.com/watch?v=icuK0tHL9uk",
+      "youtube_id": "icuK0tHL9uk",
+      "webpage_url": "https://www.youtube.com/watch?v=icuK0tHL9uk",
+      "title": "Double under pass - lapel variation",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_double_under_lapel_control",
+      "category": "pass",
+      "tree_id": "pass_double_under_lapel_control",
+      "tree_name": "Double-Under Pass with Lapel Control",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_double_under_lapel_control"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Double-Under Pass with Lapel Control"
+      ],
+      "tree_candidates_tried": [
+        "pass_double_under_lapel_control"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Double-Under Pass with Lapel Control BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 21,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=fY7YZXHbfhg",
+      "canonical_url": "https://www.youtube.com/watch?v=fY7YZXHbfhg",
+      "youtube_id": "fY7YZXHbfhg",
+      "webpage_url": "https://www.youtube.com/watch?v=fY7YZXHbfhg",
+      "title": "Jiu Jitsu Pin Pass",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_lapel_pin",
+      "category": "pass",
+      "tree_id": "pass_lapel_pin",
+      "tree_name": "Lapel Pin Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_lapel_pin"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Lapel Pin Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_lapel_pin"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lapel Pin Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 22,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=Ijd6fWw2ZsU",
+      "canonical_url": "https://www.youtube.com/watch?v=Ijd6fWw2ZsU",
+      "youtube_id": "Ijd6fWw2ZsU",
+      "webpage_url": "https://www.youtube.com/watch?v=Ijd6fWw2ZsU",
+      "title": "Hip Smash Pass from HQ against Lasso recover",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_lasso_smash",
+      "category": "pass",
+      "tree_id": "pass_lasso_smash",
+      "tree_name": "Lasso Smash Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_lasso_smash"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Lasso Smash Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_lasso_smash"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lasso Smash Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 23,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=lkR5f575Ly8",
+      "canonical_url": "https://www.youtube.com/watch?v=lkR5f575Ly8",
+      "youtube_id": "lkR5f575Ly8",
+      "webpage_url": "https://www.youtube.com/watch?v=lkR5f575Ly8",
+      "title": "Switching to an Inside Leg Pant Grip by John Danaher",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_leg_drag_pant_grip",
+      "category": "pass",
+      "tree_id": "pass_leg_drag_pant_grip",
+      "tree_name": "Leg Drag with Pant Grip",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_leg_drag_pant_grip"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Leg Drag with Pant Grip"
+      ],
+      "tree_candidates_tried": [
+        "pass_leg_drag_pant_grip"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Leg Drag with Pant Grip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 24,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=QSZEm0Y0KIg",
+      "canonical_url": "https://www.youtube.com/watch?v=QSZEm0Y0KIg",
+      "youtube_id": "QSZEm0Y0KIg",
+      "webpage_url": "https://www.youtube.com/watch?v=QSZEm0Y0KIg",
+      "title": "Passing De La Riva When Your Pant is Controlled",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_pant_grip_toreando",
+      "category": "pass",
+      "tree_id": "pass_pant_grip_toreando",
+      "tree_name": "Pant Grip Toreando Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_pant_grip_toreando"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Pant Grip Toreando Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_pant_grip_toreando"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Pant Grip Toreando Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 25,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "canonical_url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "youtube_id": "aMsjNgnx_Mc",
+      "webpage_url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "title": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown - 2021 IBJJF World Championship",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_sleeve_drag",
+      "category": "pass",
+      "tree_id": "pass_sleeve_drag",
+      "tree_name": "Sleeve Drag Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_sleeve_drag"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Sleeve Drag Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_sleeve_drag"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Sleeve Drag Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 26,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=sPGPaB-sZCo",
+      "canonical_url": "https://www.youtube.com/watch?v=sPGPaB-sZCo",
+      "youtube_id": "sPGPaB-sZCo",
+      "webpage_url": "https://www.youtube.com/watch?v=sPGPaB-sZCo",
+      "title": "Spider Guard Pass - Foot Stomp to Leg Drag",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_spider_leg_drag",
+      "category": "pass",
+      "tree_id": "pass_spider_leg_drag",
+      "tree_name": "Spider Guard Leg Drag Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_spider_leg_drag"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Spider Guard Leg Drag Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_spider_leg_drag"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Spider Guard Leg Drag Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 27,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=qtO3frksolA",
+      "canonical_url": "https://www.youtube.com/watch?v=qtO3frksolA",
+      "youtube_id": "qtO3frksolA",
+      "webpage_url": "https://www.youtube.com/watch?v=qtO3frksolA",
+      "title": "De La Riva stack pass with options. #bjj #bjjlifestyle #stackpass",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_stack_collar_grip",
+      "category": "pass",
+      "tree_id": "pass_stack_collar_grip",
+      "tree_name": "Stack Pass with Collar Grip",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_stack_collar_grip"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Stack Pass with Collar Grip"
+      ],
+      "tree_candidates_tried": [
+        "pass_stack_collar_grip"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Stack Pass with Collar Grip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 28,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=0_EwAeYREEg",
+      "canonical_url": "https://www.youtube.com/watch?v=0_EwAeYREEg",
+      "youtube_id": "0_EwAeYREEg",
+      "webpage_url": "https://www.youtube.com/watch?v=0_EwAeYREEg",
+      "title": "The HISTORY OF THE LAPEL Guard, Lapel Passing and now WORM WRESTLING",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_worm_guard_lapel_clear",
+      "category": "pass",
+      "tree_id": "pass_worm_guard_lapel_clear",
+      "tree_name": "Worm Guard Lapel-Clear Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_guard_passing",
+        "pass_worm_guard_lapel_clear"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Worm Guard Lapel-Clear Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_worm_guard_lapel_clear"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Worm Guard Lapel-Clear Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 29,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=eA39gVlrXNg",
+      "canonical_url": "https://www.youtube.com/watch?v=eA39gVlrXNg",
+      "youtube_id": "eA39gVlrXNg",
+      "webpage_url": "https://www.youtube.com/watch?v=eA39gVlrXNg",
+      "title": "Lapel Brabo Choke From Top Half Guard",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_brabo_lapel_choke",
+      "category": "submission",
+      "tree_id": "submission_brabo_lapel_choke",
+      "tree_name": "Brabo Choke with Lapel",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_chokes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "category_gi_chokes",
+        "submission_brabo_lapel_choke"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Chokes",
+        "Brabo Choke with Lapel"
+      ],
+      "tree_candidates_tried": [
+        "submission_brabo_lapel_choke"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Brabo Choke with Lapel BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 30,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=W8XDwj8zLcU",
+      "canonical_url": "https://www.youtube.com/watch?v=W8XDwj8zLcU",
+      "youtube_id": "W8XDwj8zLcU",
+      "webpage_url": "https://www.youtube.com/watch?v=W8XDwj8zLcU",
+      "title": "Lapel Triangle Choke set up",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_lapel_triangle_choke",
+      "category": "submission",
+      "tree_id": "submission_lapel_triangle_choke",
+      "tree_name": "Lapel-Assisted Triangle Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_chokes",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "category_gi_chokes",
+        "submission_lapel_triangle_choke"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Chokes",
+        "Lapel-Assisted Triangle Choke"
+      ],
+      "tree_candidates_tried": [
+        "submission_lapel_triangle_choke"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lapel-Assisted Triangle Choke BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 31,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=MDAaN70bf1M",
+      "canonical_url": "https://www.youtube.com/watch?v=MDAaN70bf1M",
+      "youtube_id": "MDAaN70bf1M",
+      "webpage_url": "https://www.youtube.com/watch?v=MDAaN70bf1M",
+      "title": "Quick Armbar Finisher from Guard - NoGi Armbar Juji Gatame from Neck Tie Sleeve Controll.Grip",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_gi_armbar_sleeve_control",
+      "category": "submission",
+      "tree_id": "submission_gi_armbar_sleeve_control",
+      "tree_name": "Armbar with Sleeve Control",
+      "tree_type": "submission",
+      "tree_subtype": "gi_joint_lock",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_joint_locks",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "category_gi_joint_locks",
+        "submission_gi_armbar_sleeve_control"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Joint Locks / Grip-assisted Locks",
+        "Armbar with Sleeve Control"
+      ],
+      "tree_candidates_tried": [
+        "submission_gi_armbar_sleeve_control"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Armbar with Sleeve Control BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 32,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=OGq21nmoG1g",
+      "canonical_url": "https://www.youtube.com/watch?v=OGq21nmoG1g",
+      "youtube_id": "OGq21nmoG1g",
+      "webpage_url": "https://www.youtube.com/watch?v=OGq21nmoG1g",
+      "title": "Chaining Together Triangle and Omoplata  by Mikey Musumeci",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_gi_omoplata_sleeve_control",
+      "category": "submission",
+      "tree_id": "submission_gi_omoplata_sleeve_control",
+      "tree_name": "Omoplata with Sleeve Control",
+      "tree_type": "submission",
+      "tree_subtype": "gi_joint_lock",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_joint_locks",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "category_gi_joint_locks",
+        "submission_gi_omoplata_sleeve_control"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Joint Locks / Grip-assisted Locks",
+        "Omoplata with Sleeve Control"
+      ],
+      "tree_candidates_tried": [
+        "submission_gi_omoplata_sleeve_control"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Omoplata with Sleeve Control BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 33,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=cKVDW14rwPY",
+      "canonical_url": "https://www.youtube.com/watch?v=cKVDW14rwPY",
+      "youtube_id": "cKVDW14rwPY",
+      "webpage_url": "https://www.youtube.com/watch?v=cKVDW14rwPY",
+      "title": "Omaplata Options Preview: Collar Sleeve Attack",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_collar_sleeve_omoplata",
+      "category": "submission",
+      "tree_id": "submission_collar_sleeve_omoplata",
+      "tree_name": "Collar-Sleeve Omoplata",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "submission_collar_sleeve_omoplata"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Collar-Sleeve Omoplata"
+      ],
+      "tree_candidates_tried": [
+        "submission_collar_sleeve_omoplata"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Collar-Sleeve Omoplata BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 34,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "canonical_url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "youtube_id": "SehIaBibwYY",
+      "webpage_url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "title": "3 Attacks From BJJ Collar & Sleeve Guard",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_collar_sleeve_triangle",
+      "category": "submission",
+      "tree_id": "submission_collar_sleeve_triangle",
+      "tree_name": "Collar-Sleeve Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "submission_collar_sleeve_triangle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Collar-Sleeve Triangle"
+      ],
+      "tree_candidates_tried": [
+        "submission_collar_sleeve_triangle"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Collar-Sleeve Triangle BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 35,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=kmBrrpJvhLA",
+      "canonical_url": "https://www.youtube.com/watch?v=kmBrrpJvhLA",
+      "youtube_id": "kmBrrpJvhLA",
+      "webpage_url": "https://www.youtube.com/watch?v=kmBrrpJvhLA",
+      "title": "Lasso guard series. Omoplata sweep.",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_lasso_omoplata",
+      "category": "submission",
+      "tree_id": "submission_lasso_omoplata",
+      "tree_name": "Lasso to Omoplata",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "submission_lasso_omoplata"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Lasso to Omoplata"
+      ],
+      "tree_candidates_tried": [
+        "submission_lasso_omoplata"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lasso to Omoplata BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 36,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=dj2EaNWYqgU",
+      "canonical_url": "https://www.youtube.com/watch?v=dj2EaNWYqgU",
+      "youtube_id": "dj2EaNWYqgU",
+      "webpage_url": "https://www.youtube.com/watch?v=dj2EaNWYqgU",
+      "title": "Triangle choke from spider guard",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "submission_spider_triangle",
+      "category": "submission",
+      "tree_id": "submission_spider_triangle",
+      "tree_name": "Spider Guard Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_submissions",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_submissions",
+        "submission_spider_triangle"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Spider Guard Triangle"
+      ],
+      "tree_candidates_tried": [
+        "submission_spider_triangle"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Spider Guard Triangle BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 37,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=kO_o370twIA",
+      "canonical_url": "https://www.youtube.com/watch?v=kO_o370twIA",
+      "youtube_id": "kO_o370twIA",
+      "webpage_url": "https://www.youtube.com/watch?v=kO_o370twIA",
+      "title": "Collar Sleeve X Guard sweep",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_collar_sleeve_ankle_pick",
+      "category": "sweep",
+      "tree_id": "sweep_collar_sleeve_ankle_pick",
+      "tree_name": "Collar-Sleeve Ankle Pick Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_sweeps",
+        "sweep_collar_sleeve_ankle_pick"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Collar-Sleeve Ankle Pick Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_collar_sleeve_ankle_pick"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Collar-Sleeve Ankle Pick Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 38,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=BnXmzD4WjpA",
+      "canonical_url": "https://www.youtube.com/watch?v=BnXmzD4WjpA",
+      "youtube_id": "BnXmzD4WjpA",
+      "webpage_url": "https://www.youtube.com/watch?v=BnXmzD4WjpA",
+      "title": "De La Riva Guard: Tripod Sweep setup drill",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_dlr_tripod_gi",
+      "category": "sweep",
+      "tree_id": "sweep_dlr_tripod_gi",
+      "tree_name": "Gi DLR Tripod Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_sweeps",
+        "sweep_dlr_tripod_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Gi DLR Tripod Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_dlr_tripod_gi"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Gi DLR Tripod Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 39,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=-7eJ-TWebkI",
+      "canonical_url": "https://www.youtube.com/watch?v=-7eJ-TWebkI",
+      "youtube_id": "-7eJ-TWebkI",
+      "webpage_url": "https://www.youtube.com/watch?v=-7eJ-TWebkI",
+      "title": "Nine Lives Technique: Lasso Sweep with Mike Short",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_lasso",
+      "category": "sweep",
+      "tree_id": "sweep_lasso",
+      "tree_name": "Lasso Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_sweeps",
+        "sweep_lasso"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Lasso Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_lasso"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Lasso Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 40,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=ZeUaxiYUCek",
+      "canonical_url": "https://www.youtube.com/watch?v=ZeUaxiYUCek",
+      "youtube_id": "ZeUaxiYUCek",
+      "webpage_url": "https://www.youtube.com/watch?v=ZeUaxiYUCek",
+      "title": "scissor sweep from spider guard stepping outside",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_spider_scissor",
+      "category": "sweep",
+      "tree_id": "sweep_spider_scissor",
+      "tree_name": "Spider Guard Scissor Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_sweeps",
+        "sweep_spider_scissor"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Spider Guard Scissor Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_spider_scissor"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Spider Guard Scissor Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 41,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=vtpnCTYoLRk",
+      "canonical_url": "https://www.youtube.com/watch?v=vtpnCTYoLRk",
+      "youtube_id": "vtpnCTYoLRk",
+      "webpage_url": "https://www.youtube.com/watch?v=vtpnCTYoLRk",
+      "title": "Spider Guard: The Tripod Sweep",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_spider_tripod",
+      "category": "sweep",
+      "tree_id": "sweep_spider_tripod",
+      "tree_name": "Spider Guard Tripod Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_sweeps",
+        "sweep_spider_tripod"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Spider Guard Tripod Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_spider_tripod"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Spider Guard Tripod Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 42,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=LGdHkPQFTXw",
+      "canonical_url": "https://www.youtube.com/watch?v=LGdHkPQFTXw",
+      "youtube_id": "LGdHkPQFTXw",
+      "webpage_url": "https://www.youtube.com/watch?v=LGdHkPQFTXw",
+      "title": "Lapel guard (worm guard) sweep ,backtake and submission : Moncaio Brothers JiuJitsu",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "sweep_worm_guard",
+      "category": "sweep",
+      "tree_id": "sweep_worm_guard",
+      "tree_name": "Worm Guard Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_sweeps",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_sweeps",
+        "sweep_worm_guard"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Worm Guard Sweep"
+      ],
+      "tree_candidates_tried": [
+        "sweep_worm_guard"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Worm Guard Sweep BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 43,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=VFhmXHQEVOI",
+      "canonical_url": "https://www.youtube.com/watch?v=VFhmXHQEVOI",
+      "youtube_id": "VFhmXHQEVOI",
+      "webpage_url": "https://www.youtube.com/watch?v=VFhmXHQEVOI",
+      "title": "Harai Goshi | Brazilian Jiu Jitsu",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_harai_goshi_gi",
+      "category": "takedown",
+      "tree_id": "takedown_harai_goshi_gi",
+      "tree_name": "Harai Goshi with Gi Grips",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "takedown_harai_goshi_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Harai Goshi with Gi Grips"
+      ],
+      "tree_candidates_tried": [
+        "takedown_harai_goshi_gi"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Harai Goshi with Gi Grips BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 44,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=6UDBScgy7fU",
+      "canonical_url": "https://www.youtube.com/watch?v=6UDBScgy7fU",
+      "youtube_id": "6UDBScgy7fU",
+      "webpage_url": "https://www.youtube.com/watch?v=6UDBScgy7fU",
+      "title": "Krasniqi's Osoto-Gari",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_osoto_gari_gi",
+      "category": "takedown",
+      "tree_id": "takedown_osoto_gari_gi",
+      "tree_name": "Osoto Gari with Collar Grip",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "takedown_osoto_gari_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Osoto Gari with Collar Grip"
+      ],
+      "tree_candidates_tried": [
+        "takedown_osoto_gari_gi"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Osoto Gari with Collar Grip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 45,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=mlHm-hNWyQE",
+      "canonical_url": "https://www.youtube.com/watch?v=mlHm-hNWyQE",
+      "youtube_id": "mlHm-hNWyQE",
+      "webpage_url": "https://www.youtube.com/watch?v=mlHm-hNWyQE",
+      "title": "Waist-Grip Ouchi Gari",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_ouchi_gari_gi",
+      "category": "takedown",
+      "tree_id": "takedown_ouchi_gari_gi",
+      "tree_name": "Ouchi Gari with Lapel Grip",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "takedown_ouchi_gari_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Ouchi Gari with Lapel Grip"
+      ],
+      "tree_candidates_tried": [
+        "takedown_ouchi_gari_gi"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Ouchi Gari with Lapel Grip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 46,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=nWAYLfQLaR0",
+      "canonical_url": "https://www.youtube.com/watch?v=nWAYLfQLaR0",
+      "youtube_id": "nWAYLfQLaR0",
+      "webpage_url": "https://www.youtube.com/watch?v=nWAYLfQLaR0",
+      "title": "Sumi Gaeshi (Corner Reversal)",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_sumi_gaeshi_gi",
+      "category": "takedown",
+      "tree_id": "takedown_sumi_gaeshi_gi",
+      "tree_name": "Sumi Gaeshi with Gi Grip",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "takedown_sumi_gaeshi_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Sumi Gaeshi with Gi Grip"
+      ],
+      "tree_candidates_tried": [
+        "takedown_sumi_gaeshi_gi"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Sumi Gaeshi with Gi Grip BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 47,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=xhgoxFFcaOQ",
+      "canonical_url": "https://www.youtube.com/watch?v=xhgoxFFcaOQ",
+      "youtube_id": "xhgoxFFcaOQ",
+      "webpage_url": "https://www.youtube.com/watch?v=xhgoxFFcaOQ",
+      "title": "Tomoe Nage to Juji Gatame & Balloon Sweep",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_tomoe_nage",
+      "category": "takedown",
+      "tree_id": "takedown_tomoe_nage",
+      "tree_name": "Tomoe Nage",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "takedown_tomoe_nage"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Tomoe Nage"
+      ],
+      "tree_candidates_tried": [
+        "takedown_tomoe_nage"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Tomoe Nage BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 48,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=r5x_6IfWEUk",
+      "canonical_url": "https://www.youtube.com/watch?v=r5x_6IfWEUk",
+      "youtube_id": "r5x_6IfWEUk",
+      "webpage_url": "https://www.youtube.com/watch?v=r5x_6IfWEUk",
+      "title": "FREE LESSON: ULTIMATE UCHIMATA: GI - Sticker to Uchimata",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "takedown_uchi_mata_gi",
+      "category": "takedown",
+      "tree_id": "takedown_uchi_mata_gi",
+      "tree_name": "Uchi Mata with Gi Grips",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "takedown_uchi_mata_gi"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Uchi Mata with Gi Grips"
+      ],
+      "tree_candidates_tried": [
+        "takedown_uchi_mata_gi"
+      ],
+      "primary_position": "standing",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Uchi Mata with Gi Grips BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 49,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "canonical_url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "youtube_id": "SehIaBibwYY",
+      "webpage_url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "title": "3 Attacks From BJJ Collar & Sleeve Guard",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "guard_pull_collar_sleeve",
+      "category": "guard_pull",
+      "tree_id": "guard_pull_collar_sleeve",
+      "tree_name": "Guard Pull from Collar-Sleeve",
+      "tree_type": "guard_pull",
+      "tree_subtype": "gi_guard_pull",
+      "tree_app": "gi_only",
+      "tree_top_branch": "",
+      "tree_parent_id": "category_gi_takedowns",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_gi_only",
+        "category_gi_takedowns",
+        "guard_pull_collar_sleeve"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Guard Pull from Collar-Sleeve"
+      ],
+      "tree_candidates_tried": [
+        "guard_pull_collar_sleeve"
+      ],
+      "primary_position": "gi_guard_pull",
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Guard Pull from Collar-Sleeve BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    },
+    {
+      "row": 50,
+      "status": "candidate_ok",
+      "reasons": [],
+      "url": "https://www.youtube.com/watch?v=jKQk6uOfv3A",
+      "canonical_url": "https://www.youtube.com/watch?v=jKQk6uOfv3A",
+      "youtube_id": "jKQk6uOfv3A",
+      "webpage_url": "https://www.youtube.com/watch?v=jKQk6uOfv3A",
+      "title": "The Gi Bodylock Butterfly Guard Pass",
+      "duration_seconds": null,
+      "uploader": null,
+      "thumbnail": null,
+      "extractor": null,
+      "technique": "pass_body_lock",
+      "category": "pass",
+      "tree_id": "pass_body_lock",
+      "tree_name": "Body Lock Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_app": "common",
+      "tree_top_branch": "Guard Passing",
+      "tree_parent_id": "category_guard_passing",
+      "tree_path_ids": [
+        "root_bjj_app",
+        "category_guard_passing",
+        "pass_body_lock"
+      ],
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Body Lock Pass"
+      ],
+      "tree_candidates_tried": [
+        "pass_body_lock"
+      ],
+      "primary_position": "",
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "notes": "discovered query: Body Lock Pass BJJ technique short",
+      "duplicate_matches": [],
+      "approved": false
+    }
+  ]
+}

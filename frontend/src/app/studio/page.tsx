@@ -418,7 +418,6 @@ export default function StudioPage() {
                     {pub.status}
                   </span>
                   {pub.status === "COMPLETED" && (
-                    <>
                       <button
                         onClick={() => publishMutation.mutate(pub.id)}
                         disabled={publishMutation.isPending}
@@ -427,14 +426,13 @@ export default function StudioPage() {
                         <span className="material-symbols-outlined" style={{ fontSize: 10 }}>{pub.published ? "visibility_off" : "publish"}</span>
                         {pub.published ? "Unpublish" : "Publish"}
                       </button>
-                      <button
-                        onClick={() => router.push(`/analysis/${pub.id}`)}
-                        style={{ background: "none", border: "1px solid rgba(61,73,67,0.3)", color: "#87948c", fontFamily: "'Manrope', sans-serif", fontWeight: 700, fontSize: "0.5625rem", textTransform: "uppercase", letterSpacing: "0.1em", padding: "0.3rem 0.6rem", borderRadius: 2, cursor: "pointer" }}
-                      >
-                        View
-                      </button>
-                    </>
                   )}
+                  <button
+                    onClick={() => router.push(`/analysis/${pub.id}`)}
+                    style={{ background: "none", border: "1px solid rgba(61,73,67,0.3)", color: "#87948c", fontFamily: "'Manrope', sans-serif", fontWeight: 700, fontSize: "0.5625rem", textTransform: "uppercase", letterSpacing: "0.1em", padding: "0.3rem 0.6rem", borderRadius: 2, cursor: "pointer" }}
+                  >
+                    View
+                  </button>
                 </div>
               </div>
             ))}

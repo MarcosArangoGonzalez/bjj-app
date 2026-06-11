@@ -1,0 +1,34 @@
+\chapter{Conclusiones y futuras líneas de trabajo}
+\label{chap:conclusions}
+
+\section{Conclusiones}
+
+El trabajo ha producido una plataforma web que integra gestión social de vídeos, procesamiento visual, búsqueda y asistencia basada en conocimiento. La aportación principal no es un clasificador aislado, sino la conexión entre el análisis de un vídeo y su reutilización posterior como una fuente consultable.
+
+La separación entre Spring Boot y FastAPI mantiene en Java la seguridad, las transacciones y el estado, y en Python las bibliotecas de visión, embeddings y modelos de lenguaje. El webhook autenticado y la máquina de estados desacoplan una petición web de un análisis prolongado.
+
+El prototipo cumplió su función como mecanismo de reducción de riesgo. Sus componentes útiles se migraron al servicio final, mientras la aplicación principal añadió persistencia, seguridad, tolerancia a fallos, RAG y experiencia de usuario. Mantener el prototipo ejecutable conserva un entorno adecuado para experimentos controlados.
+
+La evaluación preliminar muestra la limitación principal: procesar todos los vídeos no equivale a reconocer correctamente todas las técnicas. La oclusión, la cobertura limitada de clases y la falta de contexto temporal suficiente generan discrepancias. La validación experta es, por tanto, una parte necesaria de la arquitectura.
+
+\section{Cumplimiento de objetivos}
+
+La arquitectura en capas, la aplicación web, los roles, el pipeline, el tutor y la línea temporal están implementados. La búsqueda relacional y la infraestructura vectorial existen, aunque la generación del vector de consulta para publicaciones debe consolidarse. La evaluación dispone de scripts y conjuntos de datos, pero requiere una ejecución final reproducible. La adaptación a otros deportes se sostiene arquitectónicamente, pero no ha sido validada.
+
+\section{Aprendizajes}
+
+El proyecto ha requerido integrar competencias de la mención de Ingeniería del Software: diseño por capas, contratos entre servicios, seguridad, persistencia, pruebas, despliegue y gestión de fallos. También ha mostrado la necesidad de distinguir la calidad del software de la calidad estadística de un modelo: un pipeline puede ser robusto y reproducible aunque sus predicciones necesiten mejorar.
+
+\section{Futuras líneas de trabajo}
+
+\begin{enumerate}
+  \item Ampliar y equilibrar el conjunto de vídeos validados.
+  \item Entrenar modelos temporales que utilicen secuencias.
+  \item Completar la búsqueda híbrida de publicaciones.
+  \item Incorporar reordenación y evaluación continua del RAG.
+  \item Persistir memoria conversacional y añadir respuestas progresivas.
+  \item Mejorar la visualización de puntos corporales y la observabilidad.
+  \item Desplegar colas de trabajo y escalado independiente.
+  \item Estudiar un grafo de conocimiento para relaciones entre posiciones y técnicas.
+  \item Validar la modularidad sustituyendo la taxonomía por la de otro deporte.
+\end{enumerate}

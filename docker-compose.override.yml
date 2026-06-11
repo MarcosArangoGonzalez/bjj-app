@@ -17,7 +17,7 @@ services:
 
   postgres:
     ports:
-      - "5432:5432"   # acceso directo desde DBeaver, psql, etc.
+      - "5433:5432"   # acceso directo desde DBeaver, psql, etc. sin chocar con Postgres local
 
   backend:
     environment:

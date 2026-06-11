@@ -1,10 +1,10 @@
 "use client";
 
-import React, { use, useEffect, useState, useCallback, useRef } from "react";
+import React, { use, useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/store/authStore";
-import { getPublication, startAnalysis, deletePublication, getCombatStory, getAnnotations, updatePublication, publishPublication } from "@/lib/publicationService";
+import { getPublication, startAnalysis, deletePublication, getCombatStory, getAnnotations, updatePublication, publishPublication, getMyPublications } from "@/lib/publicationService";
 import type { PublicationDto, CombatBlock, AnnotationDto, PracticeType } from "@/lib/types";
 import { buildPublicationTags, normalizeTag, splitMetadataTags } from "@/lib/tagTaxonomy";
 import { extractYouTubeVideoId } from "@/lib/videoSources";
@@ -61,9 +61,55 @@ const SUBMISSION_TAGS = new Set([
   "inside_heel_hook",
   "outside_heel_hook",
 ]);
+const CHOKE_TAGS = new Set([
+  "choke",
+  "strangle",
+  "triangle",
+  "triangle_choke",
+  "rear_naked_choke",
+  "rnc",
+  "guillotine",
+  "guillotine_choke",
+  "brabo_lapel_choke",
+  "lapel_triangle_choke",
+  "cross_collar_choke",
+  "baseball_bat_choke",
+  "bow_and_arrow",
+  "bow_and_arrow_choke",
+  "bow_arrow",
+  "bow_arrow_choke",
+  "clock_choke",
+  "loop_choke",
+  "ezekiel",
+]);
+const LEG_LOCK_TAGS = new Set([
+  "leg_lock",
+  "heel_hook",
+  "inside_heel_hook",
+  "outside_heel_hook",
+  "straight_foot_lock",
+  "ankle_lock",
+  "straight_ankle_lock",
+  "toe_hold",
+  "kneebar",
+]);
+const JOINT_LOCK_TAGS = new Set([
+  "armbar",
+  "kimura",
+  "americana",
+  "omoplata",
+  "shoulder_lock",
+  "wrist_lock",
+]);
 const TRANSITION_TAGS = new Set([
   "pass",
   "guard_pass",
+  "back_take",
+  "crab_ride",
+  "back_take_crab_ride",
+  "berimbolo",
+  "back_take_berimbolo",
+  "back_take_berimbolo_gi",
   "sweep",
   "reversal",
   "takedown",
@@ -73,16 +119,68 @@ const TRANSITION_TAGS = new Set([
   "roll",
   "triangle_choke_setup",
 ]);
+const PASS_TAGS = new Set(["pass", "guard_pass", "knee_cut", "toreando", "leg_drag", "stack_pass", "body_lock_pass"]);
+const SWEEP_TAGS = new Set(["sweep", "reversal", "tripod_sweep", "scissor_sweep", "lasso_sweep"]);
+const ESCAPE_TAGS = new Set(["escape", "defense", "grip_break", "unwrap", "clear"]);
+const THROW_TAGS = new Set([
+  "throw",
+  "harai_goshi",
+  "osoto_gari",
+  "ouchi_gari",
+  "uchi_mata",
+  "sumi_gaeshi",
+  "tomoe_nage",
+]);
+const FEINT_TAGS = new Set([
+  "fake",
+  "feint",
+  "fake_high_crotch",
+  "fake_high_crotch_to_single_leg",
+  "high_crotch_fake",
+  "single_leg_fake",
+]);
+const TAKEDOWN_TAGS = new Set([
+  "takedown",
+  "single_leg",
+  "double_leg",
+  "sweep_single_leg",
+  "sweep_single",
+  "sweep_single_takedown",
+  "ankle_pick",
+  "knee_pick",
+  "snap_down",
+  "collar_drag",
+  "inside_trip",
+  "outside_trip",
+  "body_lock_takedown",
+]);
+const GUARD_PULL_TAGS = new Set(["guard_pull", "pull_guard"]);
 const POSITION_TAGS = new Set([
   "mount",
   "side_control",
   "back_control",
+  "5050_guard",
   "closed_guard",
   "open_guard",
   "half_guard",
   "leg_entanglement",
   "ashi_garami",
+  "single_leg_x",
+  "single_leg_x_guard",
   "standing",
+]);
+const GRIP_TAGS = new Set([
+  "arm_drag",
+  "collar_tie",
+  "control_collar_tie",
+  "collar_grip",
+  "sleeve_grip",
+  "pant_grip",
+  "lapel_grip",
+  "underhook",
+  "overhook",
+  "wrist_control",
+  "gift_wrap",
 ]);
 
 function normalizeTechniqueTag(value?: string): string | null {
@@ -176,27 +274,81 @@ function shouldAutofillDescription(description: string): boolean {
   return /^(POSITION|TRANSITION|SUBMISSION)\s*:/.test(value);
 }
 
-function labelToCategory(label?: string): "POSITION" | "SUBMISSION" | "TRANSITION" {
+function labelToCategory(label?: string): string {
   const normalized = normalizeTag(label ?? "");
-  if (SUBMISSION_TAGS.has(normalized)) {
-    return "SUBMISSION";
-  }
-  if (TRANSITION_TAGS.has(normalized)) {
-    return "TRANSITION";
-  }
   if (POSITION_TAGS.has(normalized)) {
     return "POSITION";
   }
-
-  const lowered = normalized.toLowerCase();
-  if (/(armbar|kimura|triangle|choke|guillotine|heel_hook|ankle_lock|toe_hold|americana|omoplata|kneebar|lock)/.test(lowered)) {
-    return "SUBMISSION";
+  if (FEINT_TAGS.has(normalized) || /(^|_)(fake|feint|bait|fakeout)(_|$)/.test(normalized)) {
+    return "FEINT";
   }
-  if (/(pass|sweep|reversal|takedown|transition|entry|escape|roll|setup)/.test(lowered)) {
+  if (TAKEDOWN_TAGS.has(normalized) || /(^|_)(single_leg|double_leg|ankle_pick|knee_pick|snap_down|collar_drag|inside_trip|outside_trip|body_lock_takedown)(_|$)/.test(normalized)) {
+    return "TAKEDOWN";
+  }
+  if (SWEEP_TAGS.has(normalized) || normalized.includes("sweep")) {
+    return "SWEEP";
+  }
+  if (GRIP_TAGS.has(normalized)) {
+    return "GRIP";
+  }
+  if (CHOKE_TAGS.has(normalized)) {
+    return "CHOKE";
+  }
+  if (LEG_LOCK_TAGS.has(normalized)) {
+    return "LEG_LOCK";
+  }
+  if (JOINT_LOCK_TAGS.has(normalized)) {
+    return "JOINT_LOCK";
+  }
+  if (SUBMISSION_TAGS.has(normalized)) return "SUBMISSION";
+  if (PASS_TAGS.has(normalized)) return "PASS";
+  if (SWEEP_TAGS.has(normalized)) return "SWEEP";
+  if (ESCAPE_TAGS.has(normalized)) return "ESCAPE";
+  if (THROW_TAGS.has(normalized)) return "THROW";
+  if (GUARD_PULL_TAGS.has(normalized)) return "GUARD_PULL";
+  if (TRANSITION_TAGS.has(normalized)) {
+    return "TRANSITION";
+  }
+  const lowered = normalized.toLowerCase();
+  if (/(grip|tie|arm_drag|underhook|overhook|wrist_control|gift_wrap)/.test(lowered)) {
+    return "GRIP";
+  }
+  if (/(single_leg_x|single_leg_x_guard)/.test(lowered)) return "POSITION";
+  if (/sweep/.test(lowered)) return "SWEEP";
+  if (/(choke|strangle|triangle|guillotine|rnc|rear_naked|bow_and_arrow|bow_arrow)/.test(lowered)) return "CHOKE";
+  if (/(leg_lock|heel_hook|ankle_lock|foot_lock|toe_hold|kneebar)/.test(lowered)) return "LEG_LOCK";
+  if (/(armbar|kimura|americana|omoplata|shoulder_lock|wrist_lock)/.test(lowered)) return "JOINT_LOCK";
+  if (/(harai_goshi|osoto_gari|ouchi_gari|uchi_mata|sumi_gaeshi|tomoe_nage|throw)/.test(lowered)) return "THROW";
+  if (/(fake|feint|bait|fakeout)/.test(lowered)) return "FEINT";
+  if (/(single_leg|double_leg|ankle_pick|knee_pick|snap_down|collar_drag|inside_trip|outside_trip|body_lock_takedown)/.test(lowered)) return "TAKEDOWN";
+  if (/(guard_pull|pull_guard)/.test(lowered)) return "GUARD_PULL";
+  if (/(pass|knee_cut|toreando|leg_drag|stack|body_lock)/.test(lowered)) return "PASS";
+  if (/(sweep|reversal|tripod|scissor)/.test(lowered)) return "SWEEP";
+  if (/(escape|defense|grip_break|unwrap|clear)/.test(lowered)) return "ESCAPE";
+  if (/(pass|sweep|reversal|takedown|transition|entry|escape|roll|setup|back_take|crab_ride|berimbolo)/.test(lowered)) {
     return "TRANSITION";
   }
   return "POSITION";
 }
+
+const VERDICT_CATEGORY_ORDER = [
+  "GRIP",
+  "POSITION",
+  "TRANSITION",
+  "PASS",
+  "SWEEP",
+  "FEINT",
+  "THROW",
+  "TAKEDOWN",
+  "GUARD_PULL",
+  "ESCAPE",
+  "CHOKE",
+  "JOINT_LOCK",
+  "LEG_LOCK",
+  "SUBMISSION",
+];
+
+const ATTACK_CATEGORIES = new Set(["SUBMISSION", "CHOKE", "JOINT_LOCK", "LEG_LOCK"]);
 
 function humanizeTechnique(label?: string): string {
   return (label ?? "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -248,6 +400,51 @@ function buildVerdictBlocksFromStory(story: CombatBlock[]): CombatBlock[] {
   }
   return ["POSITION", "SUBMISSION", "TRANSITION"]
     .map((category) => bestByCategory.get(category))
+    .filter((block): block is CombatBlock => Boolean(block));
+}
+
+function makeVerdictBlock(category: string, technique: string): CombatBlock {
+  return {
+    category,
+    technique,
+    label: technique,
+    status: category === "POSITION" ? "Secured" : ATTACK_CATEGORIES.has(category) ? "Attempted" : "Identified",
+    description: "",
+    duration: 1,
+  };
+}
+
+function buildCanonicalVerdictBlocks(pub: PublicationDto): CombatBlock[] {
+  const tags = new Set((pub.tags ?? []).map(normalizeTag).filter(Boolean));
+  const primaryTechnique = normalizeTag(pub.primaryTechnique ?? pub.treeId ?? "");
+  const treeType = normalizeTag(pub.treeType ?? "");
+  const treeSubtype = normalizeTag(pub.treeSubtype ?? "");
+  const blocks: CombatBlock[] = [];
+  const add = (category: string, technique?: string | null) => {
+    const normalized = normalizeTechniqueTag(technique ?? "");
+    if (!normalized || blocks.some(block => block.category === category && block.technique === normalized)) {
+      return;
+    }
+    blocks.push(makeVerdictBlock(category, normalized));
+  };
+
+  if (tags.has("arm_drag") || normalizeTag(pub.primaryTechnique ?? "").includes("arm_drag")) {
+    add("GRIP", "arm_drag");
+  }
+  if (tags.has("back_take") || normalizeTag(pub.primaryTechnique ?? "").startsWith("back_take")) {
+    add("TRANSITION", "back_take");
+  } else {
+    const canonicalCategory = labelToCategory([primaryTechnique, treeType, treeSubtype].filter(Boolean).join("_"));
+    add(canonicalCategory, pub.primaryTechnique);
+  }
+  if (tags.has("back_control") || normalizeTag(pub.primaryPosition ?? "") === "back_control") {
+    add("POSITION", "back_control");
+  } else {
+    add(labelToCategory(pub.primaryPosition), pub.primaryPosition);
+  }
+
+  return VERDICT_CATEGORY_ORDER
+    .map(category => blocks.find(block => block.category === category))
     .filter((block): block is CombatBlock => Boolean(block));
 }
 
@@ -427,8 +624,19 @@ function CombatTimeline({ story, onSeek }: { story: CombatBlock[]; onSeek?: (t: 
 // ── Category chip colors ──────────────────────────────────────────────────
 const CATEGORY_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   SUBMISSION: { bg: "rgba(220,38,38,0.12)",  text: "#f87171", border: "rgba(220,38,38,0.35)" },
+  CHOKE:      { bg: "rgba(190,18,60,0.12)",  text: "#fb7185", border: "rgba(190,18,60,0.35)" },
+  JOINT_LOCK: { bg: "rgba(220,38,38,0.12)",  text: "#f87171", border: "rgba(220,38,38,0.35)" },
+  LEG_LOCK:   { bg: "rgba(153,27,27,0.14)",  text: "#fca5a5", border: "rgba(153,27,27,0.38)" },
   TRANSITION: { bg: "rgba(234,88,12,0.12)",  text: "#fb923c", border: "rgba(234,88,12,0.35)" },
+  PASS:       { bg: "rgba(234,88,12,0.12)",  text: "#fdba74", border: "rgba(234,88,12,0.35)" },
+  SWEEP:      { bg: "rgba(245,158,11,0.12)", text: "#fbbf24", border: "rgba(245,158,11,0.35)" },
+  FEINT:      { bg: "rgba(14,165,233,0.12)", text: "#38bdf8", border: "rgba(14,165,233,0.35)" },
+  THROW:      { bg: "rgba(217,119,6,0.12)",  text: "#f59e0b", border: "rgba(217,119,6,0.35)" },
+  TAKEDOWN:   { bg: "rgba(217,119,6,0.12)",  text: "#f59e0b", border: "rgba(217,119,6,0.35)" },
+  GUARD_PULL: { bg: "rgba(168,85,247,0.12)", text: "#c084fc", border: "rgba(168,85,247,0.35)" },
+  ESCAPE:     { bg: "rgba(16,185,129,0.12)", text: "#34d399", border: "rgba(16,185,129,0.35)" },
   POSITION:   { bg: "rgba(37,99,235,0.12)",  text: "#60a5fa", border: "rgba(37,99,235,0.35)" },
+  GRIP:       { bg: "rgba(20,184,166,0.12)", text: "#2dd4bf", border: "rgba(20,184,166,0.35)" },
 };
 function catColors(cat?: string) {
   return CATEGORY_COLORS[(cat ?? "").toUpperCase()] ?? { bg: "rgba(71,70,76,0.3)", text: "#9ca3af", border: "rgba(71,70,76,0.5)" };
@@ -992,7 +1200,14 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
     enabled: mounted && !!user && pub?.status === "COMPLETED",
   });
 
+  const { data: myPublications } = useQuery({
+    queryKey: ["my-publications", "analysis-navigation"],
+    queryFn: getMyPublications,
+    enabled: mounted && !!user,
+  });
+
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoLoadError, setVideoLoadError] = useState(false);
   const handleSeek = useCallback((t: number) => {
     if (videoRef.current) {
       videoRef.current.currentTime = t;
@@ -1001,9 +1216,11 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
   }, []);
 
   const startMutation = useMutation({
-    mutationFn: () => startAnalysis(publicationId),
+    mutationFn: () => startAnalysis(publicationId, true, false, pub?.status === "COMPLETED"),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["publication", publicationId] });
+      queryClient.invalidateQueries({ queryKey: ["story", publicationId] });
+      queryClient.invalidateQueries({ queryKey: ["annotations", publicationId] });
     },
   });
 
@@ -1043,6 +1260,26 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
 
   const isOwnPublication = pub?.authorId === user?.id;
 
+  const reviewNavigation = useMemo(() => {
+    if (!pub || !myPublications?.length) {
+      return { previous: undefined as PublicationDto | undefined, next: undefined as PublicationDto | undefined };
+    }
+    const items = myPublications
+      .filter(item => {
+        if (!pub.datasetBatchId) {
+          return true;
+        }
+        return item.datasetBatchId === pub.datasetBatchId;
+      })
+      .slice()
+      .sort((a, b) => a.id - b.id);
+    const index = items.findIndex(item => item.id === publicationId);
+    return {
+      previous: index > 0 ? items[index - 1] : undefined,
+      next: index >= 0 && index < items.length - 1 ? items[index + 1] : undefined,
+    };
+  }, [myPublications, pub, publicationId]);
+
   if (!mounted || !user) return null;
 
   const ytId = extractYouTubeVideoId(pub?.videoUrl);
@@ -1053,8 +1290,8 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
   const detailedBlocks = combatStory && combatStory.length > 0
     ? combatStory
     : (annotations ? annotationsToBlocks(annotations) : []);
-  const verdictBlocks = combatStory && combatStory.length > 0
-    ? buildVerdictBlocksFromStory(combatStory)
+  const verdictBlocks = pub && combatStory && combatStory.length > 0
+    ? buildCanonicalVerdictBlocks(pub)
     : (annotations ? buildVerdictBlocksFromAnnotations(annotations) : []);
 
   return (
@@ -1070,8 +1307,29 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
             {pubLoading ? "Loading…" : (pub?.title ?? "Analysis")}
           </span>
         </div>
-        {isOwnPublication && pub && (
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          {pub && (
+            <div style={{ display: "flex", gap: 4, alignItems: "center", paddingRight: isOwnPublication ? 8 : 0, borderRight: isOwnPublication ? "1px solid rgba(61,73,67,0.25)" : "none" }}>
+              <button
+                onClick={() => reviewNavigation.previous && router.push(`/analysis/${reviewNavigation.previous.id}`)}
+                disabled={!reviewNavigation.previous}
+                title={reviewNavigation.previous ? `Previous: ${reviewNavigation.previous.title}` : "No previous session"}
+                style={{ width: 34, height: 34, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#1b1b1d", border: "1px solid rgba(61,73,67,0.35)", color: reviewNavigation.previous ? "#bccac1" : "#47464c", borderRadius: 4, cursor: reviewNavigation.previous ? "pointer" : "not-allowed", opacity: reviewNavigation.previous ? 1 : 0.55 }}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }}>chevron_left</span>
+              </button>
+              <button
+                onClick={() => reviewNavigation.next && router.push(`/analysis/${reviewNavigation.next.id}`)}
+                disabled={!reviewNavigation.next}
+                title={reviewNavigation.next ? `Next: ${reviewNavigation.next.title}` : "No next session"}
+                style={{ width: 34, height: 34, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "#1b1b1d", border: "1px solid rgba(61,73,67,0.35)", color: reviewNavigation.next ? "#bccac1" : "#47464c", borderRadius: 4, cursor: reviewNavigation.next ? "pointer" : "not-allowed", opacity: reviewNavigation.next ? 1 : 0.55 }}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }}>chevron_right</span>
+              </button>
+            </div>
+          )}
+          {isOwnPublication && pub && (
+            <>
             {(pub.status === "UPLOADED" || pub.status === "ERROR") && (
               <button
                 onClick={() => startMutation.mutate()}
@@ -1105,8 +1363,9 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
             >
               <span className="material-symbols-outlined" style={{ fontSize: 18 }}>delete</span>
             </button>
-          </div>
-        )}
+            </>
+          )}
+        </div>
       </header>
 
       {/* ── Main ── */}
@@ -1143,13 +1402,21 @@ export default function AnalysisPage({ params }: { params: Promise<{ id: string 
                 </div>
               ) : localVideoStreamUrl ? (
                 <div style={{ aspectRatio: "16/9", background: "#0e0e10", borderRadius: 4, overflow: "hidden", marginBottom: "1.5rem" }}>
-                  <video
-                    ref={videoRef}
-                    src={localVideoStreamUrl}
-                    controls
-                    preload="metadata"
-                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                  />
+                  {videoLoadError ? (
+                    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 12, color: "#87948c" }}>
+                      <span className="material-symbols-outlined" style={{ fontSize: 48 }}>video_file</span>
+                      <span style={{ fontSize: "0.875rem" }}>Archivo de vídeo no disponible</span>
+                    </div>
+                  ) : (
+                    <video
+                      ref={videoRef}
+                      src={localVideoStreamUrl}
+                      controls
+                      preload="metadata"
+                      onError={() => setVideoLoadError(true)}
+                      style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                    />
+                  )}
                 </div>
               ) : pub.videoUrl && !pub.videoUrl.startsWith("local:") ? (
                 <div style={{ aspectRatio: "16/9", background: "#0e0e10", borderRadius: 4, overflow: "hidden", marginBottom: "1.5rem" }}>

@@ -10,9 +10,9 @@ spring:
       max-file-size: 500MB
       max-request-size: 500MB
   datasource:
-    url: @dataSource.url@
-    username: @dataSource.user@
-    password: @dataSource.password@
+    url: ${DATASOURCE_URL:@dataSource.url@}
+    username: ${DATASOURCE_USERNAME:@dataSource.user@}
+    password: ${DATASOURCE_PASSWORD:@dataSource.password@}
     hikari:
       maximum-pool-size: 4
   devtools:
@@ -32,7 +32,7 @@ spring:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 project:
   jwt:
-    signKey: W27sJe29ATI7dR3juV5lWkT9WgS2C8RT
+    signKey: ${JWT_SIGN_KEY:W27sJe29ATI7dR3juV5lWkT9WgS2C8RT}
     expirationMinutes: 1440
   ai-service:
     url: ${AI_SERVICE_URL:http://host.docker.internal:8082}
@@ -41,3 +41,10 @@ project:
     internal-secret: ${AI_INTERNAL_SECRET:dev-internal-secret-change-in-prod}
   storage:
     videos-dir: ${VIDEOS_STORAGE_DIR:/tmp/storage/videos}
+    provider: ${STORAGE_PROVIDER:local}
+  r2:
+    endpoint: ${R2_ENDPOINT:}
+    access-key-id: ${R2_ACCESS_KEY_ID:}
+    secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+    bucket: ${R2_BUCKET:}
+    public-base-url: ${R2_PUBLIC_BASE_URL:}

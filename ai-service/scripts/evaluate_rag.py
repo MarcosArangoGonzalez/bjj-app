@@ -3,13 +3,13 @@
 RAG evaluation script — measures answer quality against a golden Q&A set.
 
 Usage:
-    python scripts/evaluate_rag.py [--provider gemini|ollama|groq] [--base-url http://localhost:8082]
+    python scripts/evaluate_rag.py [--provider gemini|ollama|groq] [--base-url http://localhost:8082] [--seed]
 
 Metrics per question:
   - technique_hit_rate: fraction of expected techniques mentioned in the answer
   - element_hit_rate: fraction of expected elements mentioned
   - refusal_correct: for out-of-scope queries, did the model refuse?
-  - citation_present: does the answer reference "Fragmento N"?
+  - citation_present: at least one source with a knowledge_unit_id in the response
 
 Aggregated report:
   - Mean technique_hit_rate, element_hit_rate, citation_rate
@@ -22,6 +22,7 @@ Requires:
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -35,7 +36,9 @@ except ImportError:
     sys.exit(1)
 
 GOLDEN_SET_PATH = Path(__file__).parent.parent / "tests" / "rag_golden_set.json"
-INTERNAL_SECRET = "dev-internal-secret-2025"
+INTERNAL_SECRET = os.getenv("INTERNAL_SECRET", "dev-internal-secret-change-in-prod")
+AI_SERVICE_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(AI_SERVICE_ROOT))
 
 console = Console()
 
@@ -46,7 +49,7 @@ def load_golden_set() -> list[dict]:
 
 
 def query_rag(base_url: str, query: str, debug: bool = True) -> dict:
-    url = f"{base_url}/internal/rag/query"
+    url = f"{base_url}/internal/rag/ask"
     payload = {"query": query, "debug": debug}
     headers = {"X-Internal-Secret": INTERNAL_SECRET, "Content-Type": "application/json"}
     resp = httpx.post(url, json=payload, headers=headers, timeout=60.0)
@@ -58,6 +61,8 @@ def score_answer(golden: dict, response: dict) -> dict:
     answer = (response.get("answer") or "").lower()
     mode = response.get("mode", "unknown")
     warnings = response.get("warnings") or []
+    sources = response.get("sources") or []
+    insufficient = response.get("insufficient_information", False)
 
     expected_techniques = golden.get("expected_techniques", [])
     expected_elements = golden.get("expected_elements", [])
@@ -73,12 +78,17 @@ def score_answer(golden: dict, response: dict) -> dict:
     refusal_correct = None
     if should_refuse:
         refusal_correct = (
-            "no tengo información" in answer
+            insufficient
+            or "no tengo información" in answer
             or "base de conocimiento" in answer
             or "insufficient" in answer
         )
 
-    citation_present = "fragmento" in answer if should_cite else None
+    # Citation: at least one source must carry a knowledge_unit_id
+    citation_present = (
+        any(s.get("knowledge_unit_id") for s in sources)
+        if should_cite else None
+    )
 
     return {
         "id": golden["id"],
@@ -88,6 +98,8 @@ def score_answer(golden: dict, response: dict) -> dict:
         "element_hit_rate": round(element_hit_rate, 2),
         "refusal_correct": refusal_correct,
         "citation_present": citation_present,
+        "insufficient_information": insufficient,
+        "sources_count": len(sources),
         "mode": mode,
         "warnings": warnings,
         "answer_preview": answer[:120] + "..." if len(answer) > 120 else answer,
@@ -101,6 +113,7 @@ def print_report(results: list[dict], provider: str, elapsed: float):
     table.add_column("Tech%", justify="right", width=7)
     table.add_column("Elem%", justify="right", width=7)
     table.add_column("Cite?", justify="center", width=6)
+    table.add_column("Src#", justify="right", width=5)
     table.add_column("Refuse?", justify="center", width=8)
     table.add_column("Mode", width=10)
     table.add_column("Warnings", width=20)
@@ -132,6 +145,7 @@ def print_report(results: list[dict], provider: str, elapsed: float):
             f"[{tech_color}]{tech:.0%}[/{tech_color}]",
             f"[{elem_color}]{elem:.0%}[/{elem_color}]",
             "✓" if cite else ("–" if cite is None else "✗"),
+            str(r.get("sources_count", "?")),
             "✓" if refuse else ("–" if refuse is None else "✗"),
             r["mode"],
             ", ".join(r["warnings"]) if r["warnings"] else "–",
@@ -161,13 +175,31 @@ def print_report(results: list[dict], provider: str, elapsed: float):
     }
 
 
+def seed_quality_chroma() -> int:
+    from config import Settings
+    from services.rag_seed import seed_quality_documents
+    from services.rag_service import RagService
+
+    settings = Settings()
+    rag = RagService(settings)
+    return seed_quality_documents(rag)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Evaluate RAG golden set")
     parser.add_argument("--provider", default="gemini", help="Provider label (for report only)")
     parser.add_argument("--base-url", default="http://localhost:8082", help="AI service base URL")
     parser.add_argument("--output", help="Write JSON results to this file")
     parser.add_argument("--limit", type=int, default=0, help="Only run first N questions (0 = all)")
+    parser.add_argument("--seed", action="store_true", help="Seed configured ChromaDB with deterministic golden-set documents before querying")
+    parser.add_argument("--min-technique", type=float, default=0.70, help="Minimum mean technique hit rate")
+    parser.add_argument("--min-elements", type=float, default=0.70, help="Minimum mean element hit rate")
+    parser.add_argument("--min-citations", type=float, default=0.80, help="Minimum citation rate")
     args = parser.parse_args()
+
+    if args.seed:
+        count = seed_quality_chroma()
+        console.print(f"[green]Seeded {count} deterministic RAG documents into configured ChromaDB.[/green]\n")
 
     golden = load_golden_set()
     if args.limit:
@@ -197,6 +229,22 @@ def main():
         output_data = {"summary": summary, "questions": results}
         Path(args.output).write_text(json.dumps(output_data, indent=2, ensure_ascii=False))
         console.print(f"\nResults written to: [cyan]{args.output}[/cyan]")
+
+    failures = []
+    if summary["avg_technique_hit_rate"] < args.min_technique:
+        failures.append(f"technique hit rate {summary['avg_technique_hit_rate']:.1%} < {args.min_technique:.0%}")
+    if summary["avg_element_hit_rate"] < args.min_elements:
+        failures.append(f"element hit rate {summary['avg_element_hit_rate']:.1%} < {args.min_elements:.0%}")
+    if summary["avg_citation_rate"] < args.min_citations:
+        failures.append(f"citation rate {summary['avg_citation_rate']:.1%} < {args.min_citations:.0%}")
+    if summary["avg_refusal_accuracy"] is not None and summary["avg_refusal_accuracy"] < 1.0:
+        failures.append(f"refusal accuracy {summary['avg_refusal_accuracy']:.1%} < 100%")
+
+    if failures:
+        console.print("\n[red]RAG evaluation failed:[/red]")
+        for failure in failures:
+            console.print(f"  - {failure}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

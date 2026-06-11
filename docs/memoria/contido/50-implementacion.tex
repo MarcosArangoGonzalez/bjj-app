@@ -1,0 +1,47 @@
+\chapter{Implementación}
+\label{chap:implementacion}
+
+\section{Software requerido}
+
+El entorno de desarrollo requiere Docker y Docker Compose. Para ejecutar cada subsistema por separado se utilizan Java 25 y Maven, Node.js 24 y npm, y Python 3.12. PostgreSQL 16 debe incluir la extensión pgvector.
+
+\section{Estructura del repositorio}
+
+\begin{lstlisting}
+backend/       Spring Boot, dominio, persistencia y seguridad
+frontend/      Next.js, paginas, componentes y clientes HTTP
+ai-service/    FastAPI, vision, RAG, agentes y evaluacion
+scripts/       desarrollo, despliegue y procesamiento por lotes
+docs/          documentacion y memoria
+\end{lstlisting}
+
+\section{Implementación del pipeline}
+
+La entrada del análisis contiene el identificador de publicación y la referencia al vídeo. El servicio adquiere el contenido y procesa una frecuencia de frames configurable. YOLO produce puntos corporales y confianza. El clasificador Random Forest recibe 35 características normalizadas: dos coordenadas por cada uno de los 17 puntos y la confianza media.
+
+Los ángulos se calculan únicamente cuando los puntos necesarios superan el umbral. Los valores no observables se representan como nulos. Los clasificadores de técnica y las reglas geométricas complementan la posición. Cuando existe baja confianza o contradicción, el router puede solicitar una predicción visual remota. La fusión produce una clase, confianza, etiquetas sugeridas y alertas.
+
+Los frames cercanos se agregan para evitar que una predicción aislada genere un bloque completo. La salida incluye anotaciones y una \gls{combatstory} que el frontend representa como línea temporal.
+
+\section{Implementación de la búsqueda}
+
+La búsqueda textual tokeniza las palabras y combina coincidencias sobre título, descripción y etiquetas. La rama vectorial utiliza el operador de distancia coseno de pgvector. El flujo actual permite caer en la búsqueda textual cuando no existe un vector de consulta, por lo que la conexión completa de la generación de embeddings para publicaciones queda identificada como mejora pendiente.
+
+\section{Implementación del tutor}
+
+El servicio RAG genera unidades de conocimiento para el resumen y para cada segmento temporal. La recuperación aplica filtros, umbral de similitud, deduplicación y prioridad para contenido validado. El grafo de agentes conserva el contrato básico de respuesta y fuentes, y añade opcionalmente confianza, advertencias, modo y métricas.
+
+\section{Tolerancia a fallos}
+
+El pipeline visual continúa si falla el modelo generativo. Los errores de adquisición o procesamiento cambian el estado a \texttt{ERROR}. Las comunicaciones internas validan secretos y los resultados del webhook se procesan transaccionalmente. Los trabajos y checkpoints permiten auditar procesos por lotes.
+
+\section{Compilación y ejecución}
+
+El stack completo se inicia mediante:
+
+\begin{lstlisting}[language=bash]
+docker compose up -d --build
+docker compose ps
+\end{lstlisting}
+
+Backend y frontend también pueden ejecutarse en modo de desarrollo mediante Maven y npm. Las variables se documentan en \texttt{.env.example}; las claves reales no forman parte del repositorio.

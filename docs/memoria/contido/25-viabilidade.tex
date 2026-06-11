@@ -1,0 +1,68 @@
+\chapter{Análisis de viabilidad}
+\label{chap:viabilidade}
+
+La viabilidad se analiza desde las dimensiones técnica, funcional, operativa, temporal, económica, legal y ética. El criterio no es determinar si puede desplegarse inmediatamente un producto comercial, sino si el alcance del TFG puede implementarse y evaluarse con los recursos disponibles.
+
+\section{Viabilidad técnica}
+
+El proyecto es técnicamente realizable porque sus responsabilidades se apoyan en herramientas maduras. Spring Boot proporciona seguridad, persistencia y transacciones; FastAPI permite integrar bibliotecas de visión y modelos de lenguaje; Next.js ofrece la interfaz web; y PostgreSQL, pgvector y ChromaDB cubren almacenamiento relacional y vectorial.
+
+La principal incertidumbre no es la disponibilidad del \textit{stack}, sino la calidad del reconocimiento en vídeos no controlados. El BJJ combina oclusiones, orientación variable, iluminación heterogénea y clases con diferencias visuales pequeñas. La arquitectura mitiga estos riesgos mediante fusión de modelos, valores ausentes para medidas no observables, agregación temporal, degradación controlada y revisión humana. Estas medidas limitan el impacto de un fallo, pero no garantizan precisión deportiva.
+
+El prototipo \textit{bjj-video-recognition-poc} redujo riesgo antes de la integración. Permitió validar formatos, transformaciones, clasificadores y reglas geométricas en un entorno aislado. Posteriormente, los componentes útiles se migraron al servicio de IA, manteniendo separado el dominio transaccional.
+
+\section{Viabilidad funcional}
+
+La propuesta responde a un flujo reconocible: publicar un vídeo, iniciar su análisis, revisar la línea temporal, buscar contenido relacionado y formular una consulta. Las bibliotecas de BJJ existentes validan el vídeo como soporte de aprendizaje, mientras que el proyecto estudia una interacción diferente: analizar material aportado por el usuario y reutilizar el resultado como conocimiento.
+
+El alcance funcional debe interpretarse como prototipo. La carga, el procesamiento, la consulta y los flujos RAG existen; la precisión visual y la utilidad pedagógica necesitan más validación con usuarios y expertos. La capa social y la gamificación forman parte de la evolución del producto, pero no se consideran resultados terminados del TFG.
+
+\section{Viabilidad operativa}
+
+La división en frontend, backend y servicio de IA facilita desplegar y observar cada componente. El análisis es asíncrono: el usuario puede abandonar la vista mientras el trabajo continúa y consultar posteriormente su estado. Los webhooks autenticados permiten devolver resultados sin mantener una conexión abierta durante todo el vídeo.
+
+La operación depende de la disponibilidad de almacenamiento, base de datos y modelos. El sistema aplica fallbacks para que un fallo generativo no invalide el análisis visual y conserva estados \texttt{UPLOADED}, \texttt{PROCESSING}, \texttt{COMPLETED} y \texttt{ERROR}. Para un entorno de producción serían necesarias colas, reintentos persistentes, copias de seguridad, monitorización y políticas de capacidad.
+
+La calidad de los datos constituye otra dependencia. Un conjunto reducido permite validar el flujo, pero no representa todas las cámaras, cuerpos, vestimentas y técnicas. La curación por \texttt{PROFESSOR} o \texttt{ADMIN} evita incorporar automáticamente cualquier salida al conocimiento habilitado para el tutor.
+
+\section{Viabilidad temporal}
+
+El desarrollo iterativo permite producir incrementos verificables y aislar las tareas de mayor incertidumbre. La secuencia seguida prioriza primero el prototipo visual y la plataforma transaccional; después integra análisis, búsqueda y RAG; y finalmente aborda evaluación y documentación.
+
+Esta estrategia hace viable un TFG individual, pero obliga a controlar el alcance. Funciones como entrenamiento temporal propio, gamificación completa, aplicación móvil y despliegue de alta disponibilidad se posponen porque competirían con la evaluación del núcleo. \ifdefined\memoriaresumida La planificación detallada y sus desviaciones quedan documentadas en la memoria completa.\else La planificación y sus desviaciones se detallan en el capítulo \ref{chap:planificacion}.\fi
+
+\section{Viabilidad económica}
+
+El desarrollo utiliza principalmente software libre y se ejecuta sobre el equipo del autor. Durante el prototipo pueden emplearse cuotas gratuitas o consumo limitado de servicios externos. Por tanto, el coste directo de validación es contenido, aunque el coste del trabajo realizado debe cuantificarse como parte del proyecto.
+
+Un despliegue estable introduciría costes variables: almacenamiento y transferencia de vídeo, CPU o GPU para inferencia, base de datos, copias de seguridad, observabilidad y llamadas a modelos externos. La arquitectura desacoplada permite sustituir proveedores y ejecutar componentes locales, pero no elimina estos costes. \ifdefined\memoriaresumida El cálculo detallado de horas, amortización y consumo corresponde a la planificación de la memoria completa.\else El capítulo \ref{chap:planificacion} debe calcular horas reales, amortización y consumo, evitando extrapolar un coste comercial sin datos de carga.\fi
+
+\section{Viabilidad legal}
+
+Los vídeos pueden contener imagen personal, voz y material protegido. El Reglamento General de Protección de Datos exige una base jurídica, información al interesado, limitación de finalidad, minimización y conservación proporcionada \cite{gdpr}. La consideración de una imagen como dato biométrico de categoría especial depende de que exista tratamiento técnico específico dirigido a identificar de manera unívoca a una persona; el sistema no debe asumir que todo vídeo sea biometría ni ignorar que sigue conteniendo datos personales.
+
+Una explotación real debe definir consentimiento o base aplicable, retirada de publicaciones, plazos de conservación, control de acceso y respuesta ante incidentes. También debe verificar los derechos de uso del vídeo y de los materiales incorporados a la base de conocimiento. Para el TFG se emplearán únicamente recursos autorizados o adecuados para experimentación y se evitará publicar datos personales innecesarios.
+
+El Reglamento europeo de inteligencia artificial establece obligaciones distintas según el uso y el nivel de riesgo del sistema \cite{aiact}. Aunque un tutor deportivo experimental no puede clasificarse automáticamente como sistema de alto riesgo, deben mantenerse transparencia, documentación y supervisión humana, especialmente si en el futuro se incorporan recomendaciones relacionadas con salud o lesiones.
+
+\section{Viabilidad ética}
+
+El feedback automático puede ser incorrecto y una técnica mal interpretada puede generar una falsa sensación de seguridad. La interfaz debe presentar el resultado como apoyo al análisis, mostrar fuentes y confianza y recordar que no sustituye la supervisión de un profesor ni constituye asesoramiento médico.
+
+También pueden aparecer sesgos por la composición del conjunto de datos: determinadas posiciones, tipos de cuerpo, vestimenta o ángulos pueden estar sobrerrepresentados. La evaluación debe documentar la procedencia y cobertura de los vídeos, conservar errores y evitar usar correcciones manuales como aciertos automáticos.
+
+\section{Riesgos y medidas de mitigación}
+
+\begin{longtable}{p{0.20\textwidth}p{0.22\textwidth}p{0.32\textwidth}}
+\toprule
+\textbf{Riesgo} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+Oclusión y baja cobertura de clases & Predicciones incorrectas o ausencia de resultado & Fusión de señales, incertidumbre explícita, validación experta y ampliación del conjunto \\
+Recuperación RAG deficiente & Respuesta irrelevante o no fundamentada & Umbrales, fuentes visibles, rechazo sin evidencia y conjunto dorado \\
+Latencia y coste de modelos & Esperas y consumo no controlado & Procesamiento asíncrono, fallbacks, límites y modelos locales cuando proceda \\
+Pérdida o exposición de vídeos & Daño a usuarios y responsabilidad legal & Acceso controlado, minimización, copias de seguridad y política de borrado \\
+Ampliación excesiva del alcance & Falta de evaluación del núcleo & Priorización del MVP y traslado explícito de gamificación y escalado a trabajo futuro \\
+\bottomrule
+\end{longtable}
+
+En conjunto, el proyecto es viable como prototipo académico de integración. Su evolución a producto requeriría cerrar la evaluación, validar la experiencia con usuarios, cuantificar costes bajo carga y formalizar las medidas legales y operativas.

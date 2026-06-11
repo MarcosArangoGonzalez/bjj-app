@@ -1,0 +1,71 @@
+\chapter{Estado del arte}
+\label{chap:arte}
+
+\lettrine{L}{a} propuesta se sitúa en la intersección entre plataformas de aprendizaje, tecnología deportiva, análisis de vídeo, recuperación semántica y asistentes basados en modelos de lenguaje. La revisión se organiza por ámbitos para determinar qué resuelven las alternativas actuales, qué limitaciones mantienen y qué espacio ocupa la solución desarrollada.
+
+\section{Plataformas digitales de aprendizaje}
+
+Los sistemas de gestión del aprendizaje integran habitualmente materiales, comunicación, actividades y seguimiento. Esta evolución supera el modelo de repositorio pasivo, pero las funciones suelen organizarse alrededor de cursos, documentos y evaluaciones generales. Cuando el objeto de estudio es una acción deportiva grabada, resulta necesario representar además el instante temporal, la posición, el rol del deportista y la relación entre técnicas.
+
+La incorporación de IA permite generar explicaciones, adaptar contenido y proporcionar retroalimentación. Estas posibilidades no eliminan la necesidad de supervisión: la calidad depende de los datos empleados, de la preparación del usuario y de la capacidad para detectar respuestas incorrectas \cite{woo2021ailearning}. En un dominio técnico, la personalización debe conservar la procedencia de la información y permitir que un experto revise el conocimiento utilizado.
+
+\section{Plataformas de aprendizaje para BJJ}
+
+La oferta digital de BJJ incluye bibliotecas y cursos bajo demanda como Submeta, Grappler's Guide, BJJ Fanatics, Atos BJJ On Demand y AOJ+ \cite{submeta,grapplersguide,bjjfanatics,atosondemand,aojplus}. Estas plataformas muestran la madurez del vídeo como formato de enseñanza y permiten acceder a contenido producido por instructores especializados.
+
+Su objetivo principal es distribuir y organizar material formativo. La funcionalidad exacta varía y puede cambiar con el tiempo, pero el modelo dominante parte de vídeos previamente preparados y clasificados por sus autores. Esta aproximación es adecuada para cursos estructurados; no resuelve por sí sola el análisis de una grabación aportada por el usuario ni la extracción automática de una línea temporal técnica.
+
+\begin{table}[H]
+\centering
+\caption{Comparación funcional de enfoques relacionados}
+\label{tab:comparacion-plataformas}
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.09\textwidth}p{0.09\textwidth}p{0.11\textwidth}p{0.11\textwidth}p{0.12\textwidth}}
+\toprule
+\textbf{Enfoque} & \textbf{Vídeo} & \textbf{Progreso} & \textbf{Análisis auto.} & \textbf{Búsqueda sem.} & \textbf{Fuentes} \\
+\midrule
+Bibliotecas BJJ bajo demanda & Sí & Variable & No observado & Variable & Contenido editorial \\
+Redes y vídeo generalista & Sí & No & Genérico & Limitada & Publicación completa \\
+Analítica deportiva especializada & Sí & Variable & Sí & No habitual & Métricas del sistema \\
+\textit{bjj-app} & Sí & Parcial & Sí, experimental & Sí & Fragmentos recuperados \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La tabla \ref{tab:comparacion-plataformas} compara enfoques, no certifica todas las funciones comerciales de cada producto. La diferencia perseguida por \textit{bjj-app} es conectar una publicación aportada por el usuario con su análisis temporal y con una capa posterior de recuperación y asistencia.
+
+\section{Análisis deportivo y reconocimiento de actividad}
+
+La aplicación de IA al deporte comprende seguimiento, análisis táctico, modelado del rendimiento y prevención de riesgos. La literatura reciente muestra un crecimiento de trabajos relacionados con analítica y deporte, aunque también señala la fragmentación de datos, la dependencia del contexto y la necesidad de validación específica \cite{mishra2025sportsai}.
+
+La estimación de pose representa una persona mediante puntos anatómicos y sus conexiones. El formato de 17 puntos de COCO proporciona referencias para hombros, codos, muñecas, caderas, rodillas y tobillos \cite{lin2014coco}. A partir de estas coordenadas pueden construirse características normalizadas e inferirse ángulos articulares.
+
+En BJJ, la proximidad de los deportistas reduce la confianza de puntos concretos. Los cuerpos cambian de orientación, se entrelazan y ocultan articulaciones durante intervalos prolongados. Por ello, una caja delimitadora o una pose aislada no bastan para caracterizar de forma robusta una transición. El sistema conserva como ausentes las medidas no observables y combina varias fuentes, pero no puede reconstruir información que no está presente en la imagen.
+
+Hudovernik y Skočaj proponen la detección de posiciones de combate y la puntuación automática en jiu-jitsu \cite{hudovernik2022bjj}. El conjunto ViCoS asociado contiene más de 120.000 imágenes y clases que distinguen posición y rol. Este trabajo constituye la referencia más próxima al problema visual abordado y demuestra que el dominio admite clasificación automática, al mismo tiempo que evidencia la importancia del conjunto de datos y de la definición de clases.
+
+\section{Detección híbrida y contexto temporal}
+
+Los detectores de la familia YOLO realizan inferencia en una única pasada sobre la imagen \cite{redmon2016yolo}. Frente a una dependencia exclusiva de un modelo, una estrategia híbrida puede combinar estimación de pose, un clasificador local, reglas geométricas y un modelo visual de respaldo. La ventaja es la degradación controlada: si una fuente presenta baja confianza, el sistema puede conservar incertidumbre o consultar otra. El inconveniente es que aumenta la complejidad de integración y hace necesario evaluar cada etapa y la fusión final.
+
+El contexto temporal reduce cambios espurios entre fotogramas consecutivos. Una técnica no se define únicamente por una postura instantánea, sino por la evolución de posiciones, controles y ángulos. En este TFG se emplea agregación temporal y una \gls{combatstory}; el entrenamiento de un modelo secuencial específico queda fuera del alcance.
+
+\section{Búsqueda semántica y almacenamiento vectorial}
+
+Las búsquedas relacionales son adecuadas cuando el usuario conoce la etiqueta exacta. Sin embargo, consultas como ``salir de control lateral'' pueden no coincidir literalmente con una publicación descrita como ``escape de side control''. Las representaciones vectoriales aproximan similitud semántica y permiten recuperar contenido con vocabulario diferente.
+
+PostgreSQL con pgvector almacena vectores junto con datos transaccionales \cite{pgvector}. El índice \gls{hnsw} aproxima la búsqueda de vecinos mediante un grafo jerárquico navegable \cite{malkov2020hnsw}. ChromaDB proporciona una colección vectorial independiente para el tutor. La combinación de filtros exactos, texto y distancia vectorial evita depender de un único mecanismo: los filtros conservan restricciones explícitas y la similitud amplía la recuperación.
+
+\section{Generación aumentada mediante recuperación}
+
+La \gls{rag} condiciona la generación con documentos recuperados de una colección externa \cite{lewis2020rag}. Frente a un asistente basado únicamente en el conocimiento paramétrico del modelo, permite incorporar información del dominio y devolver referencias a las fuentes utilizadas.
+
+Esta arquitectura no elimina las respuestas incorrectas. Un recuperador puede seleccionar fragmentos irrelevantes y un generador puede interpretar mal evidencia correcta. Las evaluaciones deben separar calidad de recuperación, relevancia, exactitud y fidelidad de la respuesta \cite{yu2024rageval}. También deben considerar latencia, coste, privacidad y comportamiento cuando no existe evidencia suficiente.
+
+En la plataforma, las publicaciones analizadas se transforman en unidades de conocimiento con técnica, categoría, intervalo temporal, procedencia y estado de validación. El tutor distingue consultas técnicas, planes de entrenamiento y depuración de vídeos. Un verificador controla la presencia de evidencia y puede reducir la confianza o rechazar una respuesta sin soporte.
+
+\section{Síntesis y oportunidad identificada}
+
+Las soluciones examinadas cubren partes del problema: las plataformas educativas organizan aprendizaje; las bibliotecas de BJJ distribuyen contenido especializado; la visión artificial extrae señales de movimiento; y RAG conecta modelos de lenguaje con fuentes externas. La carencia identificada no es la ausencia de cada tecnología por separado, sino su integración alrededor de un vídeo de BJJ aportado por el usuario.
+
+\textit{bjj-app} propone convertir ese vídeo en una publicación consultable, generar anotaciones y bloques temporales, indexar el resultado y reutilizarlo como evidencia del tutor. La aportación debe valorarse como integración experimental de ingeniería. La evaluación actual no permite afirmar que supere a sistemas especializados en precisión visual ni que sustituya a una plataforma educativa consolidada; permite estudiar la viabilidad y las limitaciones de conectar ambos ámbitos.

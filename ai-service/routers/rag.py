@@ -23,9 +23,30 @@ class RagQueryRequest(BaseModel):
 
 
 class RagSource(BaseModel):
+    knowledge_unit_id: Optional[str] = None
     publication_id: Optional[str] = None
     title: Optional[str] = None
-    block_index: Optional[int] = None
+
+    source_type: Optional[str] = None
+    unit_type: Optional[str] = None
+    segment_type: Optional[str] = None
+
+    technique: Optional[str] = None
+    category: Optional[str] = None
+
+    timestamp_start_ms: Optional[int] = None
+    timestamp_end_ms: Optional[int] = None
+    page: Optional[int] = None
+
+    relevance_score: Optional[float] = None
+    confidence: Optional[float] = None
+
+    visuals: Optional[List[str]] = None
+    evidence_text: Optional[str] = None
+    context_prev: Optional[str] = None
+    context_next: Optional[str] = None
+
+    is_primary_evidence: bool = False
 
 
 class RagQueryResponse(BaseModel):
@@ -68,9 +89,24 @@ async def rag_query(
         )
         sources = [
             RagSource(
+                knowledge_unit_id=src.get("knowledge_unit_id"),
                 publication_id=src.get("publication_id"),
                 title=src.get("title"),
-                block_index=src.get("block_index"),
+                source_type=src.get("source_type"),
+                unit_type=src.get("unit_type"),
+                segment_type=src.get("segment_type"),
+                technique=src.get("technique"),
+                category=src.get("category"),
+                timestamp_start_ms=src.get("timestamp_start_ms"),
+                timestamp_end_ms=src.get("timestamp_end_ms"),
+                page=src.get("page"),
+                relevance_score=src.get("relevance_score"),
+                confidence=src.get("confidence"),
+                visuals=src.get("visuals"),
+                evidence_text=src.get("evidence_text"),
+                context_prev=src.get("context_prev"),
+                context_next=src.get("context_next"),
+                is_primary_evidence=src.get("is_primary_evidence", False),
             )
             for src in result.get("sources", [])
         ]
@@ -103,10 +139,21 @@ async def rag_query(
         )
     sources = [
         RagSource(
+            knowledge_unit_id=doc.metadata.get("knowledge_unit_id"),
             publication_id=doc.metadata.get("publication_id"),
             title=doc.metadata.get("title"),
-            block_index=doc.metadata.get("block_index"),
+            source_type=doc.metadata.get("source_type") or doc.metadata.get("source"),
+            unit_type=doc.metadata.get("unit_type"),
+            segment_type=doc.metadata.get("document_type"),
+            technique=doc.metadata.get("technique"),
+            category=doc.metadata.get("category"),
+            timestamp_start_ms=doc.metadata.get("start_ms"),
+            timestamp_end_ms=doc.metadata.get("end_ms"),
+            confidence=doc.metadata.get("confidence"),
+            visuals=doc.metadata.get("visuals"),
+            evidence_text=doc.page_content[:500],
+            is_primary_evidence=(i == 0),
         )
-        for doc in docs
+        for i, doc in enumerate(docs)
     ]
     return RagQueryResponse(answer=docs[0].page_content[:500], sources=sources)

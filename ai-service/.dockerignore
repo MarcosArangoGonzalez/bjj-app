@@ -16,7 +16,10 @@ models/*.onnx
 # ChromaDB — populated at runtime via volume mount, not baked into the image
 chroma_db/
 
-# Video files
+# Videos — populated at runtime via volume mount
+videos/
+
+# Video files (catch any stragglers outside videos/)
 *.mp4
 *.avi
 *.mov
@@ -44,6 +47,7 @@ tests/__pycache__/
 .ipynb_checkpoints/
 
 # Logs & secrets
+logs/
 *.log
 .env
 .env.*

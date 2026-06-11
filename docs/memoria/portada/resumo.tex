@@ -1,0 +1,14 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}\thispagestyle{empty}
+El Brazilian Jiu-Jitsu genera una cantidad creciente de material audiovisual, pero gran parte permanece en repositorios pasivos, con metadatos escasos y sin herramientas para localizar momentos técnicos concretos. La oclusión entre deportistas, el contacto continuado y la similitud visual entre posiciones dificultan además la aplicación directa de técnicas convencionales de visión artificial.
+
+Este trabajo presenta una plataforma web para publicar, analizar y consultar vídeos de Brazilian Jiu-Jitsu. La solución se divide en un frontend desarrollado con Next.js, un backend transaccional con Spring Boot y un servicio de inteligencia artificial con FastAPI. El análisis combina detección de puntos corporales, clasificación mediante Random Forest, reglas geométricas y modelos visuales de respaldo. Los resultados se transforman en anotaciones temporales, etiquetas y una narración estructurada del combate. El sistema incorpora también búsqueda relacional, almacenamiento vectorial y un tutor basado en generación aumentada mediante recuperación, con respuestas vinculadas a las publicaciones utilizadas como fuente.
+
+El desarrollo partió de un prototipo independiente de reconocimiento de vídeo. Sus modelos, transformaciones y heurísticas se evaluaron y migraron progresivamente al servicio de inteligencia artificial de la plataforma principal. La arquitectura resultante mantiene separadas la gestión transaccional, la inferencia visual y la recuperación de conocimiento. La evaluación preliminar confirma el funcionamiento de los flujos principales y muestra las limitaciones actuales del reconocimiento en vídeos no controlados. Sobre un lote de 22 vídeos se obtuvieron 6 coincidencias parciales y 16 discrepancias respecto a las etiquetas esperadas, lo que justifica el mecanismo de validación por usuarios expertos y delimita el trabajo futuro.
+
+\vspace*{25pt}
+\input{portada/palabras_chave}
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

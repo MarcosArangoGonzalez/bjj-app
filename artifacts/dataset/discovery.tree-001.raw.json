@@ -1,0 +1,2837 @@
+{
+  "batch_id": "canon-tree-discovery-001",
+  "source_tree": "ai-service/config/dataset/bjj_tree_source_v0_6.json",
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=iyYsHv4flz0",
+      "technique": "back_take_arm_drag_to_back",
+      "category": "back_take",
+      "tree_id": "back_take_arm_drag_to_back",
+      "tree_name": "Arm Drag to Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "arm_drag",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Arm Drag to Back Take"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Arm drag to back | Bjj takedown",
+      "notes": "discovered query: Arm Drag to Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=AeJcCzK-IXg",
+      "technique": "back_take_chair_sit",
+      "category": "back_take",
+      "tree_id": "back_take_chair_sit",
+      "tree_name": "Chair Sit Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "transition",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Chair Sit Back Take"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Chair Sit Series",
+      "notes": "discovered query: Chair Sit Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IM0mc2StZl4",
+      "technique": "back_take_crab_ride",
+      "category": "back_take",
+      "tree_id": "back_take_crab_ride",
+      "tree_name": "Crab Ride Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "modern",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Crab Ride Back Take"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Crab Ride Hook Option by Giancarlo Bodoni",
+      "notes": "discovered query: Crab Ride Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=OfTtst4gxu8",
+      "technique": "back_take_berimbolo_gi",
+      "category": "back_take",
+      "tree_id": "back_take_berimbolo_gi",
+      "tree_name": "Gi Berimbolo Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "gi_back_take",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Gi Berimbolo Back Take"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ Guard Pass Idea #6 - Berimbolo Back Take Pass - demonstrated by Mason  ||  We Shall Pass !!",
+      "notes": "discovered query: Gi Berimbolo Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=G0PyHbMyyR4",
+      "technique": "back_take_dlr_gi",
+      "category": "back_take",
+      "tree_id": "back_take_dlr_gi",
+      "tree_name": "Gi DLR Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "gi_back_take",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Gi DLR Back Take"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Best Reverse De La Riva Jiu Jitsu No Gi BJJ  2022 #shorts",
+      "notes": "discovered query: Gi DLR Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tSS_rEP6acg",
+      "technique": "back_take_gift_wrap",
+      "category": "back_take",
+      "tree_id": "back_take_gift_wrap",
+      "tree_name": "Gift Wrap Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "pin",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Gift Wrap Back Take"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "GIFT WRAP to Take the Back (Sitting Method) - No Gi BJJ/Jiu-Jitsu",
+      "notes": "discovered query: Gift Wrap Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ddPgYkA55rc",
+      "technique": "back_take_matrix",
+      "category": "back_take",
+      "tree_id": "back_take_matrix",
+      "tree_name": "Matrix Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "modern",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Matrix Back Take"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Bjj technique: breaking the De la riva guard and taking the back",
+      "notes": "discovered query: Matrix Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=bC5_zvXCtlY",
+      "technique": "back_take_turtle",
+      "category": "back_take",
+      "tree_id": "back_take_turtle",
+      "tree_name": "Turtle Back Take",
+      "tree_type": "back_take",
+      "tree_subtype": "turtle",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Back Takes",
+        "Turtle Back Take"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Take the Back From Turtle Like a Black Belt!",
+      "notes": "discovered query: Turtle Back Take BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=d8U2OoDyR8w",
+      "technique": "escape_baseball_bat_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_baseball_bat_choke_defense",
+      "tree_name": "Baseball Bat Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Baseball Bat Choke Defense"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Bjj jiujitsu baseball choke counter",
+      "notes": "discovered query: Baseball Bat Choke Defense BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=bW8pS1y1YJo",
+      "technique": "escape_bow_and_arrow_defense",
+      "category": "escape",
+      "tree_id": "escape_bow_and_arrow_defense",
+      "tree_name": "Bow-and-Arrow Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Bow-and-Arrow Defense"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BOW AND ARROW DEFENCE",
+      "notes": "discovered query: Bow-and-Arrow Defense BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=5DnhNOvP66I",
+      "technique": "escape_clock_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_clock_choke_defense",
+      "tree_name": "Clock Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Clock Choke Defense"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Clock choke escape",
+      "notes": "discovered query: Clock Choke Defense BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+      "technique": "escape_cross_collar_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_cross_collar_choke_defense",
+      "tree_name": "Cross Collar Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Cross Collar Choke Defense"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "A Better Way to Do the Cross Collar Choke-  Greg Melita",
+      "notes": "discovered query: Cross Collar Choke Defense BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1lbwYvtzu_I",
+      "technique": "escape_gi_ezekiel_defense",
+      "category": "escape",
+      "tree_id": "escape_gi_ezekiel_defense",
+      "tree_name": "Gi Ezekiel Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Gi Ezekiel Defense"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Combat Applications of the Back Ezekiel by John Danaher",
+      "notes": "discovered query: Gi Ezekiel Defense BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xwERZYBqP9Q",
+      "technique": "escape_lapel_guard_unwrap",
+      "category": "escape",
+      "tree_id": "escape_lapel_guard_unwrap",
+      "tree_name": "Lapel Guard Unwrap",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Lapel Guard Unwrap"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Best Lapel Guard For Beginners in Jiu Jitsu (with Daniel Maira)",
+      "notes": "discovered query: Lapel Guard Unwrap BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=WWcXzbt-BRE",
+      "technique": "escape_lasso_guard_clear",
+      "category": "escape",
+      "tree_id": "escape_lasso_guard_clear",
+      "tree_name": "Lasso Guard Clear",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Lasso Guard Clear"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Pass The Lasso Guard ( Deep or Shallow )",
+      "notes": "discovered query: Lasso Guard Clear BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=iv2YYbzYl-s",
+      "technique": "escape_loop_choke_defense",
+      "category": "escape",
+      "tree_id": "escape_loop_choke_defense",
+      "tree_name": "Loop Choke Defense",
+      "tree_type": "escape",
+      "tree_subtype": "gi_submission_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Loop Choke Defense"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Cross Collar Loop Choke Defense by Stephen Whittier",
+      "notes": "discovered query: Loop Choke Defense BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QLFDlCZqHlU",
+      "technique": "escape_spider_guard_grip_break",
+      "category": "escape",
+      "tree_id": "escape_spider_guard_grip_break",
+      "tree_name": "Spider Guard Grip Break",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Spider Guard Grip Break"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Marcelo Garcia Spider Guard Grip Break",
+      "notes": "discovered query: Spider Guard Grip Break BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LrcdkHwbHK8",
+      "technique": "escape_worm_guard_lapel_clear",
+      "category": "escape",
+      "tree_id": "escape_worm_guard_lapel_clear",
+      "tree_name": "Worm Guard Lapel Clear",
+      "tree_type": "escape",
+      "tree_subtype": "gi_guard_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Escapes / Defenses",
+        "Worm Guard Lapel Clear"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Passing Worm Guard Tarikoplata",
+      "notes": "discovered query: Worm Guard Lapel Clear BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XmWFh5XVYiE",
+      "technique": "pass_collar_sleeve_knee_cut",
+      "category": "pass",
+      "tree_id": "pass_collar_sleeve_knee_cut",
+      "tree_name": "Collar-Sleeve Knee Cut",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Collar-Sleeve Knee Cut"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "RTC BJJ Technique | Back Take From Collar/Sleeve Guard Series",
+      "notes": "discovered query: Collar-Sleeve Knee Cut BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=icuK0tHL9uk",
+      "technique": "pass_double_under_lapel_control",
+      "category": "pass",
+      "tree_id": "pass_double_under_lapel_control",
+      "tree_name": "Double-Under Pass with Lapel Control",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Double-Under Pass with Lapel Control"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Double under pass - lapel variation",
+      "notes": "discovered query: Double-Under Pass with Lapel Control BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fY7YZXHbfhg",
+      "technique": "pass_lapel_pin",
+      "category": "pass",
+      "tree_id": "pass_lapel_pin",
+      "tree_name": "Lapel Pin Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Lapel Pin Pass"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Jiu Jitsu Pin Pass",
+      "notes": "discovered query: Lapel Pin Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ijd6fWw2ZsU",
+      "technique": "pass_lasso_smash",
+      "category": "pass",
+      "tree_id": "pass_lasso_smash",
+      "tree_name": "Lasso Smash Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Lasso Smash Pass"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Hip Smash Pass from HQ against Lasso recover",
+      "notes": "discovered query: Lasso Smash Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=lkR5f575Ly8",
+      "technique": "pass_leg_drag_pant_grip",
+      "category": "pass",
+      "tree_id": "pass_leg_drag_pant_grip",
+      "tree_name": "Leg Drag with Pant Grip",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Leg Drag with Pant Grip"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Switching to an Inside Leg Pant Grip by John Danaher",
+      "notes": "discovered query: Leg Drag with Pant Grip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QSZEm0Y0KIg",
+      "technique": "pass_pant_grip_toreando",
+      "category": "pass",
+      "tree_id": "pass_pant_grip_toreando",
+      "tree_name": "Pant Grip Toreando Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Pant Grip Toreando Pass"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Passing De La Riva When Your Pant is Controlled",
+      "notes": "discovered query: Pant Grip Toreando Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "technique": "pass_sleeve_drag",
+      "category": "pass",
+      "tree_id": "pass_sleeve_drag",
+      "tree_name": "Sleeve Drag Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Sleeve Drag Pass"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown - 2021 IBJJF World Championship",
+      "notes": "discovered query: Sleeve Drag Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=sPGPaB-sZCo",
+      "technique": "pass_spider_leg_drag",
+      "category": "pass",
+      "tree_id": "pass_spider_leg_drag",
+      "tree_name": "Spider Guard Leg Drag Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Spider Guard Leg Drag Pass"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Spider Guard Pass - Foot Stomp to Leg Drag",
+      "notes": "discovered query: Spider Guard Leg Drag Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=qtO3frksolA",
+      "technique": "pass_stack_collar_grip",
+      "category": "pass",
+      "tree_id": "pass_stack_collar_grip",
+      "tree_name": "Stack Pass with Collar Grip",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Stack Pass with Collar Grip"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "De La Riva stack pass with options. #bjj #bjjlifestyle #stackpass",
+      "notes": "discovered query: Stack Pass with Collar Grip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0_EwAeYREEg",
+      "technique": "pass_worm_guard_lapel_clear",
+      "category": "pass",
+      "tree_id": "pass_worm_guard_lapel_clear",
+      "tree_name": "Worm Guard Lapel-Clear Pass",
+      "tree_type": "pass",
+      "tree_subtype": "gi_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Guard Passing",
+        "Worm Guard Lapel-Clear Pass"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The HISTORY OF THE LAPEL Guard, Lapel Passing and now WORM WRESTLING",
+      "notes": "discovered query: Worm Guard Lapel-Clear Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=eA39gVlrXNg",
+      "technique": "submission_brabo_lapel_choke",
+      "category": "submission",
+      "tree_id": "submission_brabo_lapel_choke",
+      "tree_name": "Brabo Choke with Lapel",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Chokes",
+        "Brabo Choke with Lapel"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Lapel Brabo Choke From Top Half Guard",
+      "notes": "discovered query: Brabo Choke with Lapel BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=W8XDwj8zLcU",
+      "technique": "submission_lapel_triangle_choke",
+      "category": "submission",
+      "tree_id": "submission_lapel_triangle_choke",
+      "tree_name": "Lapel-Assisted Triangle Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Chokes",
+        "Lapel-Assisted Triangle Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Lapel Triangle Choke set up",
+      "notes": "discovered query: Lapel-Assisted Triangle Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=MDAaN70bf1M",
+      "technique": "submission_gi_armbar_sleeve_control",
+      "category": "submission",
+      "tree_id": "submission_gi_armbar_sleeve_control",
+      "tree_name": "Armbar with Sleeve Control",
+      "tree_type": "submission",
+      "tree_subtype": "gi_joint_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Joint Locks / Grip-assisted Locks",
+        "Armbar with Sleeve Control"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Quick Armbar Finisher from Guard - NoGi Armbar Juji Gatame from Neck Tie Sleeve Controll.Grip",
+      "notes": "discovered query: Armbar with Sleeve Control BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xwERZYBqP9Q",
+      "technique": "submission_lapel_americana",
+      "category": "submission",
+      "tree_id": "submission_lapel_americana",
+      "tree_name": "Lapel-Assisted Americana",
+      "tree_type": "submission",
+      "tree_subtype": "gi_joint_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Joint Locks / Grip-assisted Locks",
+        "Lapel-Assisted Americana"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Best Lapel Guard For Beginners in Jiu Jitsu (with Daniel Maira)",
+      "notes": "discovered query: Lapel-Assisted Americana BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=OGq21nmoG1g",
+      "technique": "submission_gi_omoplata_sleeve_control",
+      "category": "submission",
+      "tree_id": "submission_gi_omoplata_sleeve_control",
+      "tree_name": "Omoplata with Sleeve Control",
+      "tree_type": "submission",
+      "tree_subtype": "gi_joint_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "GI Joint Locks / Grip-assisted Locks",
+        "Omoplata with Sleeve Control"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Chaining Together Triangle and Omoplata  by Mikey Musumeci",
+      "notes": "discovered query: Omoplata with Sleeve Control BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cKVDW14rwPY",
+      "technique": "submission_collar_sleeve_omoplata",
+      "category": "submission",
+      "tree_id": "submission_collar_sleeve_omoplata",
+      "tree_name": "Collar-Sleeve Omoplata",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Collar-Sleeve Omoplata"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Omaplata Options Preview: Collar Sleeve Attack",
+      "notes": "discovered query: Collar-Sleeve Omoplata BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "technique": "submission_collar_sleeve_triangle",
+      "category": "submission",
+      "tree_id": "submission_collar_sleeve_triangle",
+      "tree_name": "Collar-Sleeve Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Collar-Sleeve Triangle"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "3 Attacks From BJJ Collar & Sleeve Guard",
+      "notes": "discovered query: Collar-Sleeve Triangle BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kmBrrpJvhLA",
+      "technique": "submission_lasso_omoplata",
+      "category": "submission",
+      "tree_id": "submission_lasso_omoplata",
+      "tree_name": "Lasso to Omoplata",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Lasso to Omoplata"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Lasso guard series. Omoplata sweep.",
+      "notes": "discovered query: Lasso to Omoplata BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dj2EaNWYqgU",
+      "technique": "submission_spider_triangle",
+      "category": "submission",
+      "tree_id": "submission_spider_triangle",
+      "tree_name": "Spider Guard Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "gi_submission_setup",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Submissions",
+        "Spider Guard Triangle"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Triangle choke from spider guard",
+      "notes": "discovered query: Spider Guard Triangle BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=kO_o370twIA",
+      "technique": "sweep_collar_sleeve_ankle_pick",
+      "category": "sweep",
+      "tree_id": "sweep_collar_sleeve_ankle_pick",
+      "tree_name": "Collar-Sleeve Ankle Pick Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Collar-Sleeve Ankle Pick Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Collar Sleeve X Guard sweep",
+      "notes": "discovered query: Collar-Sleeve Ankle Pick Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=BnXmzD4WjpA",
+      "technique": "sweep_dlr_tripod_gi",
+      "category": "sweep",
+      "tree_id": "sweep_dlr_tripod_gi",
+      "tree_name": "Gi DLR Tripod Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Gi DLR Tripod Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "De La Riva Guard: Tripod Sweep setup drill",
+      "notes": "discovered query: Gi DLR Tripod Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-7eJ-TWebkI",
+      "technique": "sweep_lasso",
+      "category": "sweep",
+      "tree_id": "sweep_lasso",
+      "tree_name": "Lasso Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Lasso Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Nine Lives Technique: Lasso Sweep with Mike Short",
+      "notes": "discovered query: Lasso Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ZeUaxiYUCek",
+      "technique": "sweep_spider_scissor",
+      "category": "sweep",
+      "tree_id": "sweep_spider_scissor",
+      "tree_name": "Spider Guard Scissor Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Spider Guard Scissor Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "scissor sweep from spider guard stepping outside",
+      "notes": "discovered query: Spider Guard Scissor Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=vtpnCTYoLRk",
+      "technique": "sweep_spider_tripod",
+      "category": "sweep",
+      "tree_id": "sweep_spider_tripod",
+      "tree_name": "Spider Guard Tripod Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Spider Guard Tripod Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Spider Guard: The Tripod Sweep",
+      "notes": "discovered query: Spider Guard Tripod Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LGdHkPQFTXw",
+      "technique": "sweep_worm_guard",
+      "category": "sweep",
+      "tree_id": "sweep_worm_guard",
+      "tree_name": "Worm Guard Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "gi_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Sweeps",
+        "Worm Guard Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Lapel guard (worm guard) sweep ,backtake and submission : Moncaio Brothers JiuJitsu",
+      "notes": "discovered query: Worm Guard Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "technique": "takedown_collar_drag",
+      "category": "takedown",
+      "tree_id": "takedown_collar_drag",
+      "tree_name": "Collar Drag",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_takedown",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Collar Drag"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown - 2021 IBJJF World Championship",
+      "notes": "discovered query: Collar Drag BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "technique": "takedown_collar_sleeve_foot_sweep",
+      "category": "takedown",
+      "tree_id": "takedown_collar_sleeve_foot_sweep",
+      "tree_name": "Collar-Sleeve Foot Sweep",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_takedown",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Collar-Sleeve Foot Sweep"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "3 Attacks From BJJ Collar & Sleeve Guard",
+      "notes": "discovered query: Collar-Sleeve Foot Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VFhmXHQEVOI",
+      "technique": "takedown_harai_goshi_gi",
+      "category": "takedown",
+      "tree_id": "takedown_harai_goshi_gi",
+      "tree_name": "Harai Goshi with Gi Grips",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Harai Goshi with Gi Grips"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Harai Goshi | Brazilian Jiu Jitsu",
+      "notes": "discovered query: Harai Goshi with Gi Grips BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6UDBScgy7fU",
+      "technique": "takedown_osoto_gari_gi",
+      "category": "takedown",
+      "tree_id": "takedown_osoto_gari_gi",
+      "tree_name": "Osoto Gari with Collar Grip",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Osoto Gari with Collar Grip"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Krasniqi's Osoto-Gari",
+      "notes": "discovered query: Osoto Gari with Collar Grip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=mlHm-hNWyQE",
+      "technique": "takedown_ouchi_gari_gi",
+      "category": "takedown",
+      "tree_id": "takedown_ouchi_gari_gi",
+      "tree_name": "Ouchi Gari with Lapel Grip",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Ouchi Gari with Lapel Grip"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Waist-Grip Ouchi Gari",
+      "notes": "discovered query: Ouchi Gari with Lapel Grip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nWAYLfQLaR0",
+      "technique": "takedown_sumi_gaeshi_gi",
+      "category": "takedown",
+      "tree_id": "takedown_sumi_gaeshi_gi",
+      "tree_name": "Sumi Gaeshi with Gi Grip",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Sumi Gaeshi with Gi Grip"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Sumi Gaeshi (Corner Reversal)",
+      "notes": "discovered query: Sumi Gaeshi with Gi Grip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=xhgoxFFcaOQ",
+      "technique": "takedown_tomoe_nage",
+      "category": "takedown",
+      "tree_id": "takedown_tomoe_nage",
+      "tree_name": "Tomoe Nage",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Tomoe Nage"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Tomoe Nage to Juji Gatame & Balloon Sweep",
+      "notes": "discovered query: Tomoe Nage BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=r5x_6IfWEUk",
+      "technique": "takedown_uchi_mata_gi",
+      "category": "takedown",
+      "tree_id": "takedown_uchi_mata_gi",
+      "tree_name": "Uchi Mata with Gi Grips",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Uchi Mata with Gi Grips"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "FREE LESSON: ULTIMATE UCHIMATA: GI - Sticker to Uchimata",
+      "notes": "discovered query: Uchi Mata with Gi Grips BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SehIaBibwYY",
+      "technique": "guard_pull_collar_sleeve",
+      "category": "guard_pull",
+      "tree_id": "guard_pull_collar_sleeve",
+      "tree_name": "Guard Pull from Collar-Sleeve",
+      "tree_type": "guard_pull",
+      "tree_subtype": "gi_guard_pull",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "GI Only / Gi-Specific Techniques",
+        "GI Takedowns / Throws",
+        "Guard Pull from Collar-Sleeve"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "3 Attacks From BJJ Collar & Sleeve Guard",
+      "notes": "discovered query: Guard Pull from Collar-Sleeve BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jKQk6uOfv3A",
+      "technique": "pass_body_lock",
+      "category": "pass",
+      "tree_id": "pass_body_lock",
+      "tree_name": "Body Lock Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Body Lock Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Gi Bodylock Butterfly Guard Pass",
+      "notes": "discovered query: Body Lock Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=K2TBRyqT9Ps",
+      "technique": "pass_double_under",
+      "category": "pass",
+      "tree_id": "pass_double_under",
+      "tree_name": "Double-Under Stack Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Double-Under Stack Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "HOW TO Double Under Pass (Plus BONUS Armlock)",
+      "notes": "discovered query: Double-Under Stack Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=jTtgkXjGUwE",
+      "technique": "pass_headquarters",
+      "category": "pass",
+      "tree_id": "pass_headquarters",
+      "tree_name": "Headquarters Passing",
+      "tree_type": "pass",
+      "tree_subtype": "system",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Headquarters Passing"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Lucas Lepri's Guard Passing System is a thing of Beauty - BJJ Study",
+      "notes": "discovered query: Headquarters Passing BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=FlFf_b0sHvE",
+      "technique": "pass_knee_cut",
+      "category": "pass",
+      "tree_id": "pass_knee_cut",
+      "tree_name": "Knee Cut / Knee Slice Pass",
+      "tree_type": "pass",
+      "tree_subtype": "standing_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Knee Cut / Knee Slice Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ Guard Pass Idea #2 - Buzzsaw Knee Cut Pass - demonstrated by Pete  ||  We Shall Pass !!",
+      "notes": "discovered query: Knee Cut / Knee Slice Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4xplJQ-FFvI",
+      "technique": "pass_leg_drag",
+      "category": "pass",
+      "tree_id": "pass_leg_drag",
+      "tree_name": "Leg Drag Pass",
+      "tree_type": "pass",
+      "tree_subtype": "standing_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Leg Drag Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ Guard Pass Idea #7 - Leg Drag to Back Take Pass - demonstrated by Ben  ||  We Shall Pass !!",
+      "notes": "discovered query: Leg Drag Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aRpubM-K7Gc",
+      "technique": "pass_north_south",
+      "category": "pass",
+      "tree_id": "pass_north_south",
+      "tree_name": "North-South Pass",
+      "tree_type": "pass",
+      "tree_subtype": "directional_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "North-South Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Toreando North South by Jay Rodriguez",
+      "notes": "discovered query: North-South Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=4hAY12ghrGk",
+      "technique": "pass_over_under",
+      "category": "pass",
+      "tree_id": "pass_over_under",
+      "tree_name": "Over-Under Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Over-Under Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Pass With Over Under by Bernardo Faria",
+      "notes": "discovered query: Over-Under Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_l_u3jIJaY4",
+      "technique": "pass_stack",
+      "category": "pass",
+      "tree_id": "pass_stack",
+      "tree_name": "Stack Pass",
+      "tree_type": "pass",
+      "tree_subtype": "pressure_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Stack Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Stack Pass to Back Control",
+      "notes": "discovered query: Stack Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XrTTVy4-s0k",
+      "technique": "pass_basic_standing_closed_guard_escape",
+      "category": "pass",
+      "tree_id": "pass_basic_standing_closed_guard_escape",
+      "tree_name": "Standing Closed Guard Break / Escape",
+      "tree_type": "pass",
+      "tree_subtype": "guard_opening",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Standing Closed Guard Break / Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "If You Struggle Breaking Closed Guard as White Belt, Then Watch This Video",
+      "notes": "discovered query: Standing Closed Guard Break / Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pAy0X9gn6Rw",
+      "technique": "pass_toreando",
+      "category": "pass",
+      "tree_id": "pass_toreando",
+      "tree_name": "Toreando / Bullfighter Pass",
+      "tree_type": "pass",
+      "tree_subtype": "standing_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "Toreando / Bullfighter Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "TOREANDO / BULLFIGHTER PASS SERIES: Basic Hip & Knee Twist with Professor Kris Kim",
+      "notes": "discovered query: Toreando / Bullfighter Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=zJkr3PfYDMI",
+      "technique": "pass_x_pass",
+      "category": "pass",
+      "tree_id": "pass_x_pass",
+      "tree_name": "X-Pass",
+      "tree_type": "pass",
+      "tree_subtype": "standing_pass",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Guard Passing",
+        "X-Pass"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "X Pass To Knee Slice by Aidan Sericolo",
+      "notes": "discovered query: X-Pass BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3Jd2llamfl8",
+      "technique": "escape_basic_back_escape",
+      "category": "escape",
+      "tree_id": "escape_basic_back_escape",
+      "tree_name": "Basic Back Escape",
+      "tree_type": "escape",
+      "tree_subtype": "back_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Basic Back Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Explain back control escape like I'm 5 years old",
+      "notes": "discovered query: Basic Back Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cuXq-k__9lQ",
+      "technique": "escape_basic_side_control",
+      "category": "escape",
+      "tree_id": "escape_basic_side_control",
+      "tree_name": "Basic Side Control Escape",
+      "tree_type": "escape",
+      "tree_subtype": "side_control_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Basic Side Control Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How To Do The Perfect BJJ Side Control Escape by John Danaher",
+      "notes": "discovered query: Basic Side Control Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=SjVcQ6SaiKA",
+      "technique": "escape_mount_elbow_knee",
+      "category": "escape",
+      "tree_id": "escape_mount_elbow_knee",
+      "tree_name": "Elbow-Knee Mount Escape",
+      "tree_type": "escape",
+      "tree_subtype": "mount_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Elbow-Knee Mount Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "3rd stripe - Elbow Knee escape from Mount",
+      "notes": "discovered query: Elbow-Knee Mount Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6ZKFobk8vOQ",
+      "technique": "escape_ghost_escape",
+      "category": "escape",
+      "tree_id": "escape_ghost_escape",
+      "tree_name": "Ghost Escape",
+      "tree_type": "escape",
+      "tree_subtype": "side_control_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Ghost Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Ghost ESCAPE is UNSTOPPABLE!!!",
+      "notes": "discovered query: Ghost Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=TgbtWmzrT_E",
+      "technique": "escape_kipping_mount_escape",
+      "category": "escape",
+      "tree_id": "escape_kipping_mount_escape",
+      "tree_name": "Kipping Mount Escape",
+      "tree_type": "escape",
+      "tree_subtype": "mount_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Kipping Mount Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ \"kipping\" mount escape",
+      "notes": "discovered query: Kipping Mount Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tj4ss9_M2EQ",
+      "technique": "escape_mount_trap_and_roll",
+      "category": "escape",
+      "tree_id": "escape_mount_trap_and_roll",
+      "tree_name": "Trap and Roll / Upa Escape",
+      "tree_type": "escape",
+      "tree_subtype": "mount_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Trap and Roll / Upa Escape"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Upa Escape",
+      "notes": "discovered query: Trap and Roll / Upa Escape BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=3Yg6J_ShaQY",
+      "technique": "escape_turtle_recover_guard",
+      "category": "escape",
+      "tree_id": "escape_turtle_recover_guard",
+      "tree_name": "Turtle Recover Guard",
+      "tree_type": "escape",
+      "tree_subtype": "turtle_escape",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Positional Escapes",
+        "Turtle Recover Guard"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "101 Retention - Rolling to Guard, Turtle A/B Escapes",
+      "notes": "discovered query: Turtle Recover Guard BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=D9eBGVemI7A",
+      "technique": "submission_americana",
+      "category": "submission",
+      "tree_id": "submission_americana",
+      "tree_name": "Americana",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Americana"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Americana Trap by Thomas Lisboa",
+      "notes": "discovered query: Americana BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=oUib2H2bOMQ",
+      "technique": "submission_anaconda",
+      "category": "submission",
+      "tree_id": "submission_anaconda",
+      "tree_name": "Anaconda Choke",
+      "tree_type": "submission",
+      "tree_subtype": "front_headlock_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Anaconda Choke"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Super-Fast BJJ Technique: Basic Anaconda Choke",
+      "notes": "discovered query: Anaconda Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XMN6eFY0u-g",
+      "technique": "submission_arm_triangle",
+      "category": "submission",
+      "tree_id": "submission_arm_triangle",
+      "tree_name": "Arm Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Arm Triangle"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How To Do The PERFECT Arm Triangle... It's All In The Bite | BJJ Technique",
+      "notes": "discovered query: Arm Triangle BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=wockILvofu8",
+      "technique": "submission_armbar",
+      "category": "submission",
+      "tree_id": "submission_armbar",
+      "tree_name": "Armbar",
+      "tree_type": "submission",
+      "tree_subtype": "arm_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Armbar"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "S Mount Short Arm Bar! - BJJ No Gi Techniques",
+      "notes": "discovered query: Armbar BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=S5cCruCLnDw",
+      "technique": "submission_baseball_bat_choke",
+      "category": "submission",
+      "tree_id": "submission_baseball_bat_choke",
+      "tree_name": "Baseball Bat Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Baseball Bat Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Baseball Bat Choke from Half Guard",
+      "notes": "discovered query: Baseball Bat Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dr5vyEj4K-Q",
+      "technique": "submission_bow_and_arrow",
+      "category": "submission",
+      "tree_id": "submission_bow_and_arrow",
+      "tree_name": "Bow-and-Arrow Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Bow-and-Arrow Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BOW & ARROW BJJ Collar Choke From The Back | Brazilian Jiu Jitsu Technique",
+      "notes": "discovered query: Bow-and-Arrow Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=-CVON2EReRc",
+      "technique": "submission_calf_slicer",
+      "category": "submission",
+      "tree_id": "submission_calf_slicer",
+      "tree_name": "Calf Slicer",
+      "tree_type": "submission",
+      "tree_subtype": "leg_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Calf Slicer"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Kaizen Tampa || Wrestling technique - Calf Slicer",
+      "notes": "discovered query: Calf Slicer BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Sb-atqD_TqQ",
+      "technique": "submission_clock_choke",
+      "category": "submission",
+      "tree_id": "submission_clock_choke",
+      "tree_name": "Clock Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Clock Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Short Choke from Back Position (Jiu Jitsu)",
+      "notes": "discovered query: Clock Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pQ43Oy5k9yQ",
+      "technique": "submission_closed_guard_armbar",
+      "category": "submission",
+      "tree_id": "submission_closed_guard_armbar",
+      "tree_name": "Closed Guard Armbar",
+      "tree_type": "submission",
+      "tree_subtype": "arm_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Closed Guard Armbar"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ Moves: Arm Bar From Guard by John Danaher",
+      "notes": "discovered query: Closed Guard Armbar BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pIfEymMlxos",
+      "technique": "submission_closed_guard_guillotine",
+      "category": "submission",
+      "tree_id": "submission_closed_guard_guillotine",
+      "tree_name": "Closed Guard Guillotine",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Closed Guard Guillotine"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Difference between the arm in and arm out guillotine!",
+      "notes": "discovered query: Closed Guard Guillotine BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cHDEKkTfTE0",
+      "technique": "submission_closed_guard_triangle",
+      "category": "submission",
+      "tree_id": "submission_closed_guard_triangle",
+      "tree_name": "Closed Guard Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Closed Guard Triangle"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ Quick and Easy Triangle from closed Guard Tutorial",
+      "notes": "discovered query: Closed Guard Triangle BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VEC_0S4DcDA",
+      "technique": "submission_cross_collar_choke",
+      "category": "submission",
+      "tree_id": "submission_cross_collar_choke",
+      "tree_name": "Cross Collar Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Cross Collar Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "A Better Way to Do the Cross Collar Choke-  Greg Melita",
+      "notes": "discovered query: Cross Collar Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=6d6Wkgh9imU",
+      "technique": "submission_darce",
+      "category": "submission",
+      "tree_id": "submission_darce",
+      "tree_name": "D’Arce Choke",
+      "tree_type": "submission",
+      "tree_subtype": "front_headlock_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "D’Arce Choke"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Difference Between The ANACONDA CHOKE and D’ARCE CHOKE in Jiu Jitsu!",
+      "notes": "discovered query: D’Arce Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UkvCs430fXg",
+      "technique": "submission_ezekiel_gi",
+      "category": "submission",
+      "tree_id": "submission_ezekiel_gi",
+      "tree_name": "Ezekiel Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Ezekiel Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Season Three - Episode Four - Ezekiel Choke",
+      "notes": "discovered query: Ezekiel Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=pIfEymMlxos",
+      "technique": "submission_guillotine",
+      "category": "submission",
+      "tree_id": "submission_guillotine",
+      "tree_name": "Guillotine",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Guillotine"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Difference between the arm in and arm out guillotine!",
+      "notes": "discovered query: Guillotine BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_J_isfR1y9E",
+      "technique": "submission_inside_heel_hook",
+      "category": "submission",
+      "tree_id": "submission_inside_heel_hook",
+      "tree_name": "Inside Heel Hook",
+      "tree_type": "submission",
+      "tree_subtype": "leg_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Inside Heel Hook"
+      ],
+      "practice_types": [
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Inside Heel Hook Tip - 1 Minute Jiu Jitsu Hack - bmac",
+      "notes": "discovered query: Inside Heel Hook BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+      "technique": "submission_kimura",
+      "category": "submission",
+      "tree_id": "submission_kimura",
+      "tree_name": "Kimura",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Kimura"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Do a Kimura from Side Control | MMA Submissions",
+      "notes": "discovered query: Kimura BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=12rNXPlqVXo",
+      "technique": "submission_kneebar",
+      "category": "submission",
+      "tree_id": "submission_kneebar",
+      "tree_name": "Kneebar",
+      "tree_type": "submission",
+      "tree_subtype": "leg_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Kneebar"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "BJJ No-Gi Kneebar Technique 🥋 | Jiu Jitsu Matrix Tutorial 🏆",
+      "notes": "discovered query: Kneebar BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=YI9o3-UIAOo",
+      "technique": "submission_loop_choke",
+      "category": "submission",
+      "tree_id": "submission_loop_choke",
+      "tree_name": "Loop Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Loop Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Easiest Way to Submit Strong Stalling Opponents",
+      "notes": "discovered query: Loop Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=tc-XXMg7v48",
+      "technique": "submission_mount_arm_triangle",
+      "category": "submission",
+      "tree_id": "submission_mount_arm_triangle",
+      "tree_name": "Mount Arm Triangle",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Mount Arm Triangle"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "TMG Clips #128 - The Mounted Arm Triangle",
+      "notes": "discovered query: Mount Arm Triangle BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=73ukcOj5s74",
+      "technique": "submission_no_gi_ezekiel",
+      "category": "submission",
+      "tree_id": "submission_no_gi_ezekiel",
+      "tree_name": "No-Gi Ezekiel",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "No-Gi Ezekiel"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "SUPER SNEAKY & EASY EZEKIEL CHOKE",
+      "notes": "discovered query: No-Gi Ezekiel BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HuwV3-g2knA",
+      "technique": "submission_north_south_choke",
+      "category": "submission",
+      "tree_id": "submission_north_south_choke",
+      "tree_name": "North-South Choke",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "North-South Choke"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "North/South Strangle - Finishing With 2 Hands by John Danaher",
+      "notes": "discovered query: North-South Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=JMMj8pp375g",
+      "technique": "submission_omoplata",
+      "category": "submission",
+      "tree_id": "submission_omoplata",
+      "tree_name": "Omoplata",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Omoplata"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "\"Every Triangle Choke Is Also An Omoplata\" (Triangles with Short Legs)",
+      "notes": "discovered query: Omoplata BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=ganIovdvZtE",
+      "technique": "submission_outside_heel_hook",
+      "category": "submission",
+      "tree_id": "submission_outside_heel_hook",
+      "tree_name": "Outside Heel Hook",
+      "tree_type": "submission",
+      "tree_subtype": "leg_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Outside Heel Hook"
+      ],
+      "practice_types": [
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Outside Heel Hook Finishing details",
+      "notes": "discovered query: Outside Heel Hook BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=XC1mRBs5EM8",
+      "technique": "submission_paper_cutter_choke",
+      "category": "submission",
+      "tree_id": "submission_paper_cutter_choke",
+      "tree_name": "Paper Cutter Choke",
+      "tree_type": "submission",
+      "tree_subtype": "gi_choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Paper Cutter Choke"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Paper Cutter Choke | Jiu Jitsu Technique | Mohler MMA",
+      "notes": "discovered query: Paper Cutter Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Sb-atqD_TqQ",
+      "technique": "submission_rear_naked_choke",
+      "category": "submission",
+      "tree_id": "submission_rear_naked_choke",
+      "tree_name": "Rear Naked Choke",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Rear Naked Choke"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Short Choke from Back Position (Jiu Jitsu)",
+      "notes": "discovered query: Rear Naked Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=D9eBGVemI7A",
+      "technique": "submission_side_control_americana",
+      "category": "submission",
+      "tree_id": "submission_side_control_americana",
+      "tree_name": "Side Control Americana",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Side Control Americana"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Americana Trap by Thomas Lisboa",
+      "notes": "discovered query: Side Control Americana BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+      "technique": "submission_side_control_kimura",
+      "category": "submission",
+      "tree_id": "submission_side_control_kimura",
+      "tree_name": "Side Control Kimura",
+      "tree_type": "submission",
+      "tree_subtype": "shoulder_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Side Control Kimura"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Do a Kimura from Side Control | MMA Submissions",
+      "notes": "discovered query: Side Control Kimura BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=5ZAqUQpsus8",
+      "technique": "submission_straight_ankle_lock",
+      "category": "submission",
+      "tree_id": "submission_straight_ankle_lock",
+      "tree_name": "Straight Ankle Lock",
+      "tree_type": "submission",
+      "tree_subtype": "leg_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Straight Ankle Lock"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Straight Ankle Lock for White Belts (Powerful Details for More Finishes)",
+      "notes": "discovered query: Straight Ankle Lock BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nsPDIO1oswQ",
+      "technique": "submission_toe_hold",
+      "category": "submission",
+      "tree_id": "submission_toe_hold",
+      "tree_name": "Toe Hold",
+      "tree_type": "submission",
+      "tree_subtype": "leg_lock",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Toe Hold"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Leg System | Basic Toe Hold Finishing Mechanics",
+      "notes": "discovered query: Toe Hold BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=DOjT8k4HhQU",
+      "technique": "submission_triangle",
+      "category": "submission",
+      "tree_id": "submission_triangle",
+      "tree_name": "Triangle Choke",
+      "tree_type": "submission",
+      "tree_subtype": "choke",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Submissions",
+        "Triangle Choke"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Free Instructional: Nicky Ryan's Triangles for Short Guys | B-Team Technique",
+      "notes": "discovered query: Triangle Choke BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=0WIUYjHky_Q",
+      "technique": "sweep_butterfly",
+      "category": "sweep",
+      "tree_id": "sweep_butterfly",
+      "tree_name": "Butterfly Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "butterfly_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Butterfly Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "3 Butterfly Guard Concepts That’ll Make Your Sweeps More Technical",
+      "notes": "discovered query: Butterfly Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=K7U2uBUfq-c",
+      "technique": "sweep_dogfight_knee_tap",
+      "category": "sweep",
+      "tree_id": "sweep_dogfight_knee_tap",
+      "tree_name": "Dogfight Knee Tap Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "half_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Dogfight Knee Tap Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Half Guard - Primary Attack - Kneeshield to Underhook to Dogfight to Knee Tap",
+      "notes": "discovered query: Dogfight Knee Tap Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=28M-0l70nP8",
+      "technique": "sweep_flower_pendulum",
+      "category": "sweep",
+      "tree_id": "sweep_flower_pendulum",
+      "tree_name": "Flower / Pendulum Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "closed_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Flower / Pendulum Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Failed Armbar to Pendulum Sweep (Super Basic Combination for Brazilian Jiujisu White Belts)",
+      "notes": "discovered query: Flower / Pendulum Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dU-7jW-blOU",
+      "technique": "sweep_hip_bump",
+      "category": "sweep",
+      "tree_id": "sweep_hip_bump",
+      "tree_name": "Hip Bump Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "closed_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Hip Bump Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "TRUEJitsu - Hip bump sweep ➡️ Kimura ➡️ Triangle transitions",
+      "notes": "discovered query: Hip Bump Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Ck9f8uI8LlA",
+      "technique": "sweep_k_guard",
+      "category": "sweep",
+      "tree_id": "sweep_k_guard",
+      "tree_name": "K-Guard Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "modern_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "K-Guard Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "What to Do When Your Opponent STANDS IN CLOSED GUARD - K Guard to X Guard Sweep",
+      "notes": "discovered query: K-Guard Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=fjDBmFzfhgI",
+      "technique": "sweep_old_school",
+      "category": "sweep",
+      "tree_id": "sweep_old_school",
+      "tree_name": "Old School Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "half_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Old School Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "DOG FIGHT BASICS (Plan B & Oldschool Sweep)",
+      "notes": "discovered query: Old School Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nxdE2JUOlSY",
+      "technique": "sweep_scissor",
+      "category": "sweep",
+      "tree_id": "sweep_scissor",
+      "tree_name": "Scissor Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "closed_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Scissor Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Short and Sweet Closed Guard Scissor Sweep Lesson",
+      "notes": "discovered query: Scissor Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=gzDOmnLaPrg",
+      "technique": "sweep_sickle",
+      "category": "sweep",
+      "tree_id": "sweep_sickle",
+      "tree_name": "Sickle Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "open_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Sickle Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Opponent Standing Sweep - Sickle Sweep (Cosens Martial Arts)",
+      "notes": "discovered query: Sickle Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aoyScppYR1E",
+      "technique": "sweep_single_leg_x",
+      "category": "sweep",
+      "tree_id": "sweep_single_leg_x",
+      "tree_name": "Single-Leg X Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "leg_entanglement_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Single-Leg X Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Single leg X transition to X guard sweep",
+      "notes": "discovered query: Single-Leg X Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=t5Dta_ffw2c",
+      "technique": "sweep_tripod",
+      "category": "sweep",
+      "tree_id": "sweep_tripod",
+      "tree_name": "Tripod Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "open_guard_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "Tripod Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Tripod Sweep | BJJ Technique",
+      "notes": "discovered query: Tripod Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=rgg7K3_i9T0",
+      "technique": "sweep_x_guard",
+      "category": "sweep",
+      "tree_id": "sweep_x_guard",
+      "tree_name": "X-Guard Technical Stand-Up Sweep",
+      "tree_type": "sweep",
+      "tree_subtype": "leg_entanglement_sweep",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Sweeps / Reversals",
+        "X-Guard Technical Stand-Up Sweep"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Technical Stand-up Sweep - From Butterfly Guard to X-Guard",
+      "notes": "discovered query: X-Guard Technical Stand-Up Sweep BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=194gqX41S0Q",
+      "technique": "takedown_ankle_pick",
+      "category": "takedown",
+      "tree_id": "takedown_ankle_pick",
+      "tree_name": "Ankle Pick",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Ankle Pick"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "David Taylor Technique: Outside Step Outside Reach Ankle Pick",
+      "notes": "discovered query: Ankle Pick BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=VQYSuO61VsA",
+      "technique": "takedown_arm_drag_to_single_leg",
+      "category": "takedown",
+      "tree_id": "takedown_arm_drag_to_single_leg",
+      "tree_name": "Arm Drag to Single Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Arm Drag to Single Leg"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Arm Drag to Single Leg Snag - Cary Kolat Wrestling Moves",
+      "notes": "discovered query: Arm Drag to Single Leg BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=Us3OqvjOgw4",
+      "technique": "takedown_body_lock",
+      "category": "takedown",
+      "tree_id": "takedown_body_lock",
+      "tree_name": "Body Lock Takedown",
+      "tree_type": "takedown",
+      "tree_subtype": "clinch",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Body Lock Takedown"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "THE KING OF ALL TAKEDOWNS: THE BODY LOCK TAKEDOWN FOR ALL GRAPPLING SYSTEMS.",
+      "notes": "discovered query: Body Lock Takedown BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=aMsjNgnx_Mc",
+      "technique": "takedown_collardrag",
+      "category": "takedown",
+      "tree_id": "takedown_collardrag",
+      "tree_name": "Collar Drag",
+      "tree_type": "takedown",
+      "tree_subtype": "gi_entry",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Collar Drag"
+      ],
+      "practice_types": [
+        "gi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "The Merge Ep. 78 - Gabrieli Pessanha's Collar Drag Breakdown - 2021 IBJJF World Championship",
+      "notes": "discovered query: Collar Drag BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=dhZgpDHCARw",
+      "technique": "takedown_double_leg",
+      "category": "takedown",
+      "tree_id": "takedown_double_leg",
+      "tree_name": "Double Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Double Leg"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Double Leg Takedown Technique - MMA Manchester",
+      "notes": "discovered query: Double Leg BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nl0ptH3Q5TQ",
+      "technique": "takedown_harai_goshi",
+      "category": "takedown",
+      "tree_id": "takedown_harai_goshi",
+      "tree_name": "Harai Goshi",
+      "tree_type": "takedown",
+      "tree_subtype": "judo_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Harai Goshi"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Technique Breakdown: Ali Aliev Harai Goshi",
+      "notes": "discovered query: Harai Goshi BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=UDsUynhPvZQ",
+      "technique": "takedown_inside_trip",
+      "category": "takedown",
+      "tree_id": "takedown_inside_trip",
+      "tree_name": "Inside Trip",
+      "tree_type": "takedown",
+      "tree_subtype": "trip",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Inside Trip"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Henry Cejudo Teaches Demetrious Johnson \"The Inside Trip\": Technique Of The Week",
+      "notes": "discovered query: Inside Trip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=YTwpxcWcq0U",
+      "technique": "takedown_knee_pick",
+      "category": "takedown",
+      "tree_id": "takedown_knee_pick",
+      "tree_name": "Knee Pick",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Knee Pick"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Takedown in MMA Using the Knee Pick with Jamie Crowder",
+      "notes": "discovered query: Knee Pick BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=HiHGWG9wJbU",
+      "technique": "takedown_outside_trip",
+      "category": "takedown",
+      "tree_id": "takedown_outside_trip",
+      "tree_name": "Outside Trip",
+      "tree_type": "takedown",
+      "tree_subtype": "trip",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Outside Trip"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Inside & Outside Leg Trip Takedowns - Brazilian Jiu-Jitsu - Lesson 11",
+      "notes": "discovered query: Outside Trip BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=livVKE7i19Y",
+      "technique": "takedown_single_leg",
+      "category": "takedown",
+      "tree_id": "takedown_single_leg",
+      "tree_name": "Single Leg",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Single Leg"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Renzo Gracie Northern Valley - Single Leg Takedown",
+      "notes": "discovered query: Single Leg BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=40C3CFPxoEQ",
+      "technique": "takedown_snap_down",
+      "category": "takedown",
+      "tree_id": "takedown_snap_down",
+      "tree_name": "Snap Down",
+      "tree_type": "takedown",
+      "tree_subtype": "wrestling",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Snap Down"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Front Headlock Snap Down | Austin Martial Arts",
+      "notes": "discovered query: Snap Down BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=_oz_t6B0Ctw",
+      "technique": "takedown_uchi_mata",
+      "category": "takedown",
+      "tree_id": "takedown_uchi_mata",
+      "tree_name": "Uchi Mata",
+      "tree_type": "takedown",
+      "tree_subtype": "judo_throw",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Takedowns / Standing Entries",
+        "Uchi Mata"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Uchi Mata Instructional: Trailer",
+      "notes": "discovered query: Uchi Mata BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=nwHGAwRtKRI",
+      "technique": "transition_false_reap_to_saddle",
+      "category": "transition",
+      "tree_id": "transition_false_reap_to_saddle",
+      "tree_name": "False Reap to Saddle",
+      "tree_type": "transition",
+      "tree_subtype": "modern_leg_entry",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "False Reap to Saddle"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Craig Jones Fixes his ADCC False Reap Mistake | B-Team Technique",
+      "notes": "discovered query: False Reap to Saddle BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1DiA3n7-zfs",
+      "technique": "transition_k_guard_to_backside_50_50",
+      "category": "transition",
+      "tree_id": "transition_k_guard_to_backside_50_50",
+      "tree_name": "K-Guard to Backside 50/50",
+      "tree_type": "transition",
+      "tree_subtype": "modern_leg_entry",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "K-Guard to Backside 50/50"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "K Guard to Backside 50/50 Heel Hook",
+      "notes": "discovered query: K-Guard to Backside 50/50 BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cnPGpacC0Xc",
+      "technique": "transition_k_guard_to_matrix",
+      "category": "transition",
+      "tree_id": "transition_k_guard_to_matrix",
+      "tree_name": "K-Guard to Matrix",
+      "tree_type": "transition",
+      "tree_subtype": "modern_backtake_entry",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "K-Guard to Matrix"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "K  Guard to Taking the Back | 6",
+      "notes": "discovered query: K-Guard to Matrix BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=1fGNEy3HIrA",
+      "technique": "transition_mount_to_back",
+      "category": "transition",
+      "tree_id": "transition_mount_to_back",
+      "tree_name": "Mount to Back",
+      "tree_type": "transition",
+      "tree_subtype": "positional",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "Mount to Back"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "Tips and Tricks for Controls and Submissions from Back Mount | Jiu-Jitsu Techniques",
+      "notes": "discovered query: Mount to Back BJJ technique short"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=QT0TqceznpQ",
+      "technique": "transition_side_control_to_mount",
+      "category": "transition",
+      "tree_id": "transition_side_control_to_mount",
+      "tree_name": "Side Control to Mount",
+      "tree_type": "transition",
+      "tree_subtype": "positional",
+      "tree_path_names": [
+        "BJJ App Technical Dictionary",
+        "Transitions",
+        "Side Control to Mount"
+      ],
+      "practice_types": [
+        "gi",
+        "nogi"
+      ],
+      "level_target": "all_levels",
+      "language": "en",
+      "title_override": "How to Do a Kimura from Side Control | MMA Submissions",
+      "notes": "discovered query: Side Control to Mount BJJ technique short"
+    }
+  ]
+}
