@@ -33,7 +33,7 @@
         <!-- Package versions -->
         <jjwt.version>0.13.0</jjwt.version>
         <mapstruct.version>1.6.3</mapstruct.version>
-        <springdoc.version>3.0.3</springdoc.version>
+        <springdoc.version>3.1.0</springdoc.version>
         <testcontainers.version>1.21.4</testcontainers.version>
         
         <!-- Plugin versions -->
